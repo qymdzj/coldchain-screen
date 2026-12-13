@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冷链断链风险实时预警 · 监测大屏</title>
+<script src="https://fastly.jsdelivr.net/npm/mqtt@5.3.5/dist/mqtt.min.js"></script>
+<style>
+:root{
+  --bg:#05070C;
+  --text:#E9EFF7;
+  --muted:#7A8AA1;
+  --line:rgba(255,255,255,.075);
+  --mint:#3BE8A5;
+  --blue:#5AA9FF;
+  --amber:#FFBE3D;
+  --violet:#A78BFA;
+  --red:#FF5F6D;
+  --r:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:"HarmonyOS Sans SC",-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.mono{font-family:"Bahnschrift","DIN Alternate",Consolas,monospace;font-variant-numeric:tabular-nums}
+.bgfx{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 460px at 6% -10%,rgba(59,232,165,.13),transparent 62%),
+    radial-gradient(820px 420px at 97% -8%,rgba(90,169,255,.15),transparent 62%),
+    radial-gradient(760px 520px at 50% 112%,rgba(59,232,165,.055),transparent 70%);}
+.bgfx::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:64px 64px;opacity:.5;
+  -webkit-mask-image:radial-gradient(closest-side at 50% 38%,#000 30%,transparent 88%);
+  mask-image:radial-gradient(closest-side at 50% 38%,#000 30%,transparent 88%);}
+header{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;
+  padding:13px 26px;border-bottom:1px solid var(--line);
+  background:rgba(5,7,12,.74);backdrop-filter:blur(16px) saturate(150%);
+}
+.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(150deg,rgba(59,232,165,.24),rgba(90,169,255,.18));
+  border:1px solid rgba(59,232,165,.35);box-shadow:0 0 26px -8px rgba(59,232,165,.8)}
+.brand h1{margin:0;font-size:16.5px;font-weight:600;letter-spacing:.6px}
+.brand p{margin:3px 0 0;font-size:10px;letter-spacing:2.6px;color:var(--muted);text-transform:uppercase}
+.spacer{flex:1}
+.hstat{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12px;color:var(--muted);white-space:nowrap}
+.hstat b{color:var(--text);font-weight:600}
+.dot{width:7px;height:7px;border-radius:50%;background:#4A5568}
+.hstat[data-s="online"]{border-color:rgba(59,232,165,.35);color:#B9F5DE}
+.hstat[data-s="online"] .dot{background:var(--mint);animation:pulse 1.8s infinite}
+.hstat[data-s="connecting"] .dot,.hstat[data-s="reconnect"] .dot{background:var(--amber);animation:pulse 1s infinite}
+.hstat[data-s="error"] .dot,.hstat[data-s="offline"] .dot{background:var(--red)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 currentColor;opacity:1}70%{box-shadow:0 0 0 7px transparent;opacity:.6}100%{opacity:1}}
+.clock{font-size:13px;color:#C6D2E2;letter-spacing:.8px;min-width:78px;text-align:right}
+.btn{height:32px;padding:0 14px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:#D8E2EF;font-size:12.5px;cursor:pointer;
+  transition:.18s;font-family:inherit;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18)}
+.btn.primary{background:linear-gradient(160deg,rgba(59,232,165,.9),rgba(32,196,138,.85));
+  border-color:rgba(59,232,165,.55);color:#04120C;font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+.btn.sm{height:30px;padding:0 12px;font-size:12px}
+.btn.warn{color:var(--amber);border-color:rgba(255,190,61,.3)}
+input{height:34px;width:100%;padding:0 11px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(0,0,0,.35);color:var(--text);font-size:12.5px;font-family:inherit;outline:none}
+input:focus{border-color:rgba(59,232,165,.5);box-shadow:0 0 0 3px rgba(59,232,165,.1)}
+main{position:relative;z-index:1;padding:18px 26px 30px;max-width:1720px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(165deg,rgba(255,255,255,.052),rgba(255,255,255,.014));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 48px -28px rgba(0,0,0,.9);
+  overflow:hidden;transition:.25s}
+.card::before{content:"";position:absolute;inset:0;border-radius:var(--r);pointer-events:none;
+  background:radial-gradient(420px 180px at 0% 0%,rgba(255,255,255,.05),transparent 70%)}
+.card-hd{display:flex;align-items:center;gap:10px;padding:15px 18px 0}
+.card-hd h2{margin:0;font-size:13px;font-weight:600;letter-spacing:1.2px;color:#C9D6E6}
+.card-hd em{font-style:normal;font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+.kpi{grid-column:span 3;padding:16px 17px 13px}
+.kpi .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kpi .lab{font-size:12.5px;color:#9DAEC4;letter-spacing:.6px}
+.kpi .src{font-size:9.5px;letter-spacing:1.1px;color:#5C6B80;border:1px solid var(--line);
+  padding:2px 6px;border-radius:5px;text-transform:uppercase}
+.kpi .val{display:flex;align-items:baseline;gap:5px;margin:10px 0 4px}
+.kpi .num{font-size:42px;line-height:1;font-weight:600;letter-spacing:-1.2px;
+  font-family:"Bahnschrift","DIN Alternate",Consolas,monospace;font-variant-numeric:tabular-nums;transition:.3s}
+.kpi .unit{font-size:13px;color:var(--muted)}
+.kpi .spark{display:block;width:100%;height:44px;margin:2px 0 8px}
+.kpi .ft{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:#6C7C92}
+.kpi .st{display:inline-flex;align-items:center;gap:5px}
+.kpi .st i{width:5px;height:5px;border-radius:50%;background:currentColor}
+.kpi[data-tone="ok"] .st{color:var(--mint)}
+.kpi[data-tone="bad"] .st{color:var(--red)}
+.kpi[data-tone="idle"] .st{color:#5C6B80}
+.kpi[data-tone="bad"] .num{color:var(--red);text-shadow:0 0 26px rgba(255,95,109,.45)}
+.cam{grid-column:span 7;display:flex;flex-direction:column}
+.stage{position:relative;margin:14px 18px 0;border-radius:14px;overflow:hidden;
+  aspect-ratio:16/9;background:radial-gradient(circle at 50% 45%,#0C1320,#05080E 70%);
+  border:1px solid rgba(255,255,255,.07)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#04070B;display:none}
+.stage[data-live="1"] img{display:block}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;padding:18px}
+.stage[data-live="1"] .ph{display:none}
+.ph .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;
+  border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.03);margin-bottom:2px}
+.ph b{font-size:13px;font-weight:600;color:#B9C7D9}
+.ph small{font-size:11.5px;color:#66768C;line-height:1.7;max-width:420px}
+.ph small code{color:#8FDCC0;background:rgba(59,232,165,.08);padding:1px 5px;border-radius:4px;font-size:11px}
+.scan{position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background:repeating-linear-gradient(to bottom,rgba(255,255,255,.05) 0 1px,transparent 1px 4px)}
+.osd{position:absolute;font-size:10.5px;letter-spacing:1.4px;color:rgba(230,245,255,.75);
+  text-shadow:0 1px 6px rgba(0,0,0,.9);pointer-events:none;font-family:Consolas,monospace}
+.osd.tl{top:10px;left:12px}.osd.tr{top:10px;right:12px;display:flex;align-items:center;gap:6px}
+.osd.bl{bottom:10px;left:12px;color:rgba(200,220,240,.55)}
+.osd .live{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
+.cambar{display:flex;gap:8px;padding:12px 18px 0}
+.cambar input{flex:1;font-family:Consolas,monospace;font-size:12px}
+.how{margin:12px 18px 16px;border-top:1px dashed var(--line);padding-top:10px;font-size:11.5px;color:#8496AB;line-height:1.85}
+.how summary{cursor:pointer;color:#A6B7CB;font-size:12px;outline:none;margin-bottom:6px}
+.how ol{margin:6px 0 0;padding-left:18px}
+.how li{margin:3px 0}
+.how code{background:rgba(90,169,255,.1);color:#9CC8FF;padding:1px 5px;border-radius:4px;font-size:11px}
+.risk{grid-column:span 5;padding-bottom:16px}
+.ringWrap{position:relative;display:grid;place-items:center;margin:6px 0 2px}
+.ring{width:172px;height:172px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .bg{stroke:rgba(255,255,255,.06)}
+.ring .fg{stroke:var(--mint);stroke-dasharray:351.86;stroke-dashoffset:351.86;
+  transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1),stroke .4s}
+.ringTxt{position:absolute;text-align:center}
+.ringTxt b{display:block;font-size:15px;font-weight:600;letter-spacing:1px;margin-top:2px}
+.ringTxt span{display:block;font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:.5px}
+.ringTxt em{font-style:normal;font-size:34px;font-weight:600;color:var(--mint);
+  font-family:"Bahnschrift",Consolas,monospace}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px 18px 0}
+.mini{border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:rgba(0,0,0,.22)}
+.mini small{display:block;font-size:10.5px;color:#6C7C92;letter-spacing:.5px}
+.mini b{display:block;font-size:15px;font-weight:600;margin-top:4px;letter-spacing:.3px}
+.mini b i{font-style:normal;font-size:10.5px;color:var(--muted);margin-left:3px;font-weight:400}
+.bars{padding:12px 18px 0}
+.bar{margin-top:10px}
+.bar .bh{display:flex;justify-content:space-between;font-size:10.5px;color:#6C7C92;margin-bottom:6px}
+.bar .bh em{font-style:normal;color:#B6C4D6;font-family:Consolas,monospace}
+.track{position:relative;height:7px;border-radius:99px;background:rgba(255,255,255,.07)}
+.track .zone{position:absolute;top:0;bottom:0;border-radius:99px;
+  background:linear-gradient(90deg,rgba(59,232,165,.45),rgba(59,232,165,.18));
+  border-left:1px solid rgba(59,232,165,.7);border-right:1px solid rgba(59,232,165,.7)}
+.track .mk{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#fff;
+  transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(255,255,255,.12),0 0 14px rgba(255,255,255,.6);
+  transition:left .45s cubic-bezier(.2,.8,.2,1)}
+.trend{grid-column:span 8;padding-bottom:12px}
+.tabs{display:flex;gap:4px;padding:2px;border-radius:9px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+.tabs button{height:26px;padding:0 11px;border:0;border-radius:7px;background:transparent;color:#7E8EA4;
+  font-size:11.5px;cursor:pointer;font-family:inherit;transition:.15s}
+.tabs button.on{background:rgba(255,255,255,.1);color:#fff}
+.chartWrap{position:relative;margin:10px 12px 0}
+#trend{display:block;width:100%;height:246px}
+.tip{position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-118%);
+  background:rgba(9,14,22,.96);border:1px solid rgba(255,255,255,.14);border-radius:9px;
+  padding:6px 9px;font-size:11px;white-space:nowrap;transition:opacity .12s;box-shadow:0 10px 24px rgba(0,0,0,.6)}
+.tip b{color:#fff;font-family:Consolas,monospace}
+.tip span{color:#93A4B9;margin-right:5px}
+.events{grid-column:span 4;display:flex;flex-direction:column;max-height:340px}
+.evlist{padding:10px 14px 14px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:6px}
+.evlist::-webkit-scrollbar{width:5px}
+.evlist::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:9px}
+.ev{display:grid;grid-template-columns:8px 52px 1fr;gap:9px;align-items:start;
+  padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.028);
+  border-left:2px solid transparent;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.ev i{width:6px;height:6px;border-radius:50%;margin-top:5px;background:#5A6879}
+.ev time{font-size:10.5px;color:#66768C;font-family:Consolas,monospace;letter-spacing:.3px}
+.ev p{margin:0;font-size:11.8px;color:#B7C5D6;line-height:1.5}
+.ev[data-l="ok"]{border-left-color:rgba(59,232,165,.65)}
+.ev[data-l="ok"] i{background:var(--mint)}
+.ev[data-l="warn"]{border-left-color:rgba(255,190,61,.7);background:rgba(255,190,61,.05)}
+.ev[data-l="warn"] i{background:var(--amber)}
+.ev[data-l="alarm"]{border-left-color:rgba(255,95,109,.8);background:rgba(255,95,109,.06)}
+.ev[data-l="alarm"] i{background:var(--red)}
+.ev[data-l="alarm"] p{color:#FFC3C8}
+.evNone{color:#5C6B80;font-size:11.5px;text-align:center;padding:26px 0}
+.mask{position:fixed;inset:0;background:rgba(3,5,9,.62);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.mask.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:392px;max-width:92vw;z-index:50;
+  background:linear-gradient(180deg,#0A0F18,#070A11);border-left:1px solid var(--line);
+  transform:translateX(100%);transition:.32s cubic-bezier(.3,.9,.2,1);
+  padding:20px 20px 26px;overflow-y:auto}
+.drawer.on{transform:none}
+.drawer h3{margin:0 0 4px;font-size:15px}
+.drawer .sub{font-size:11px;color:var(--muted);margin-bottom:14px;letter-spacing:.5px}
+.drawer label{display:block;font-size:11.5px;color:#8C9CB0;margin:14px 0 6px;letter-spacing:.4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.presets{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.hintbox{margin-top:16px;padding:11px 12px;border-radius:10px;background:rgba(90,169,255,.07);
+  border:1px solid rgba(90,169,255,.22);font-size:11.3px;color:#9CBBDD;line-height:1.8}
+.hintbox code{color:#BBD8F7}
+.drawer .foot{display:flex;gap:10px;margin-top:22px}
+.badge-demo{position:fixed;left:26px;bottom:16px;z-index:35;font-size:10.5px;letter-spacing:1.5px;
+  color:var(--amber);border:1px solid rgba(255,190,61,.35);background:rgba(255,190,61,.08);
+  padding:4px 10px;border-radius:99px;display:none}
+.badge-demo.on{display:block}
+@media (max-width:1240px){
+  .kpi{grid-column:span 6}.cam,.risk,.trend,.events{grid-column:span 12}
+  #trend{height:220px}
+}
+@media (max-width:720px){
+  main{padding:14px 14px 24px}header{padding:12px 14px;gap:10px}.clock,.hstat.pk{display:none}
+  .kpi{grid-column:span 12}.kpi .num{font-size:36px}
+}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+
+<header>
+  <div class="brand">
+    <div class="mark">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3BE8A5" stroke-width="1.7" stroke-linecap="round">
+        <path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/>
+        <circle cx="12" cy="12" r="2.6" fill="#3BE8A5" stroke="none" opacity=".85"/>
+      </svg>
+    </div>
+    <div>
+      <h1>冷链断链风险实时预警</h1>
+      <p>Cold-chain Break Risk · Monitor</p>
+    </div>
+  </div>
+  <div class="spacer"></div>
+  <div class="hstat" id="netPill" data-s="idle"><span class="dot"></span><span id="netTxt">未连接</span></div>
+  <div class="hstat pk"><span class="mono" id="pkTxt" style="color:#E9EFF7">0</span>&nbsp;包</div>
+  <div class="clock mono" id="clock">--:--:--</div>
+  <button class="btn primary sm" id="btnConn">连接</button>
+  <button class="btn ghost sm" id="btnDemo">演示</button>
+  <button class="btn ghost sm" id="btnSet">设置</button>
+</header>
+
+<main>
+  <div class="grid">
+
+    <section class="card kpi" id="kpi-temp" data-tone="idle">
+      <div class="top"><span class="lab">箱内温度</span><span class="src">AHT20</span></div>
+      <div class="val"><span class="num" id="v-temp">--</span><span class="unit">℃</span></div>
+      <canvas class="spark" data-spark="temp"></canvas>
+      <div class="ft"><span id="r-temp">阈值 -- – -- ℃</span><span class="st"><i></i><span id="s-temp">待数据</span></span></div>
+    </section>
+
+    <section class="card kpi" id="kpi-hum" data-tone="idle">
+      <div class="top"><span class="lab">相对湿度</span><span class="src">AHT20</span></div>
+      <div class="val"><span class="num" id="v-hum">--</span><span class="unit">%</span></div>
+      <canvas class="spark" data-spark="hum"></canvas>
+      <div class="ft"><span>参考区 40 – 70 %</span><span class="st"><i></i><span id="s-hum">待数据</span></span></div>
+    </section>
+
+    <section class="card kpi" id="kpi-lux" data-tone="idle">
+      <div class="top"><span class="lab">舱内光照</span><span class="src">BH1750</span></div>
+      <div class="val"><span class="num" id="v-lux">--</span><span class="unit">lx</span></div>
+      <canvas class="spark" data-spark="lux"></canvas>
+      <div class="ft"><span id="r-lux">暗场阈值 &lt; -- lx</span><span class="st"><i></i><span id="s-lux">待数据</span></span></div>
+    </section>
+
+    <section class="card kpi" id="kpi-tilt" data-tone="idle">
+      <div class="top"><span class="lab">箱体倾角</span><span class="src">MPU6050</span></div>
+      <div class="val"><span class="num" id="v-tilt">--</span><span class="unit">°</span></div>
+      <canvas class="spark" data-spark="tilt"></canvas>
+      <div class="ft"><span id="r-tilt">预警 &gt; -- °</span><span class="st"><i></i><span id="s-tilt">待数据</span></span></div>
+    </section>
+
+    <section class="card cam">
+      <div class="card-hd">
+        <h2>视觉监控</h2><em>ESP32-CAM · MJPEG</em>
+        <div class="spacer"></div>
+        <span class="hstat" id="camPill" data-s="idle" style="height:24px;font-size:11px;padding:0 10px">
+          <span class="dot"></span><span id="camTxt">未接入</span>
+        </span>
+      </div>
+      <div class="stage" id="stage" data-live="0">
+        <img id="camImg" alt="ESP32-CAM 实时画面">
+        <div class="scan"></div>
+        <div class="ph">
+          <div class="ic">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+              <rect x="2.5" y="6.5" width="13" height="11" rx="2.4" stroke="#5F7288"/>
+              <path d="M15.5 10.5l5-2.6v8.2l-5-2.6z" stroke="#5F7288" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <b id="camPhTitle">ESP32-CAM 尚未接入</b>
+          <small id="camPhMsg">开发板还没连上。烧好固件后串口会打印一个 IP，把 <code>http://IP:81/stream</code> 填到下面的输入框，点「接入」即可。</small>
+        </div>
+        <div class="osd tl">CAM-01 · 冷链舱内</div>
+        <div class="osd tr"><span class="live"></span><span id="camTs">--:--:--</span></div>
+        <div class="osd bl">ESP32-CAM · MJPEG</div>
+      </div>
+      <div class="cambar">
+        <input id="camUrl" placeholder="http://192.168.4.1:81/stream" spellcheck="false">
+        <button class="btn primary sm" id="camBtn">接入</button>
+        <button class="btn ghost sm" id="camFull">全屏</button>
+      </div>
+      <details class="how">
+        <summary>摄像头还没连上？三步接入</summary>
+        <ol>
+          <li>Arduino IDE 打开示例 <code>ESP32 → Camera → CameraWebServer</code>，板型选 <code>AI Thinker ESP32-CAM</code>。</li>
+          <li>把代码里的 <code>ssid / password</code> 改成电脑当前所连的 2.4G WiFi；开发板必须 <b>5V 独立供电</b>，不要从 XIAO 的 3V3 取电。</li>
+          <li>上传后打开串口（115200），看到 <code>Camera Ready! Use 'http://172.20.x.x'</code>，把这个 IP 填进来。</li>
+        </ol>
+        <div style="margin-top:6px;color:#6E8098">注：用本地 <code>file://</code> 打开本页面时才能加载 <code>http://</code> 视频流；通过 https 网页访问会被浏览器当作混合内容拦截。</div>
+      </details>
+    </section>
+
+    <section class="card risk">
+      <div class="card-hd"><h2>风险状态</h2><em>Risk Score</em><div class="spacer"></div>
+        <span class="hstat" id="devPill" style="height:24px;font-size:11px;padding:0 10px"><span class="dot" style="background:#5AA9FF"></span><span id="devTxt">设备 --</span></span>
+      </div>
+      <div class="ringWrap">
+        <svg class="ring" viewBox="0 0 132 132">
+          <circle class="bg" cx="66" cy="66" r="56"></circle>
+          <circle class="fg" id="ringFg" cx="66" cy="66" r="56"></circle>
+        </svg>
+        <div class="ringTxt">
+          <em id="ringNum">--</em>
+          <b id="ringLv" style="color:#7A8AA1">待机</b>
+          <span id="ringSub">等待板子上报</span>
+        </div>
+      </div>
+      <div class="minis">
+        <div class="mini"><small>舱门状态</small><b id="mDoor">-- <i>未上电</i></b></div>
+        <div class="mini"><small>冲击次数</small><b id="mImp">0 <i>次</i></b></div>
+        <div class="mini"><small>数据包</small><b id="mPk" class="mono">0 <i>条</i></b></div>
+        <div class="mini"><small>上报间隔</small><b id="mInt">-- <i>s</i></b></div>
+      </div>
+      <div class="bars">
+        <div class="bar">
+          <div class="bh"><span>温度区间</span><em id="bTempV">--</em></div>
+          <div class="track"><div class="zone" id="bTempZone" style="left:30%;right:30%"></div><div class="mk" id="bTempMk" style="left:50%"></div></div>
+        </div>
+        <div class="bar">
+          <div class="bh"><span>光照暗场</span><em id="bLuxV">--</em></div>
+          <div class="track"><div class="zone" id="bLuxZone" style="left:0;right:70%"></div><div class="mk" id="bLuxMk" style="left:0"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card trend">
+      <div class="card-hd">
+        <h2>数据趋势</h2><em>Last 180 Samples</em>
+        <div class="spacer"></div>
+        <div class="tabs" id="tabs">
+          <button data-tab="temp" class="on">箱温</button>
+          <button data-tab="hum">湿度</button>
+          <button data-tab="lux">光照</button>
+        </div>
+      </div>
+      <div class="chartWrap" id="chartWrap">
+        <canvas id="trend"></canvas>
+        <div class="tip" id="tip"></div>
+      </div>
+    </section>
+
+    <section class="card events">
+      <div class="card-hd">
+        <h2>事件流</h2><em>Events</em>
+        <div class="spacer"></div>
+        <button class="btn ghost sm" id="btnCsv">导出 CSV</button>
+        <button class="btn ghost sm" id="btnClear">清空</button>
+      </div>
+      <div class="evlist" id="evList"><div class="evNone">暂无事件，等待板子上报…</div></div>
+    </section>
+
+  </div>
+</main>
+
+<div class="mask" id="mask"></div>
+<aside class="drawer" id="drawer">
+  <h3>连接与阈值</h3>
+  <div class="sub">配置保存在本机浏览器，刷新不丢</div>
+
+  <label>MQTT Broker（浏览器必须 wss）</label>
+  <input id="cfgBroker" spellcheck="false">
+  <label>订阅主题（支持 + 通配）</label>
+  <input id="cfgTopic" spellcheck="false">
+  <label>ESP32-CAM 视频流地址</label>
+  <input id="cfgCam" placeholder="http://192.168.x.x:81/stream" spellcheck="false">
+
+  <div class="row2">
+    <div><label>温度下限 ℃</label><input id="cfgTLow" type="number" step="0.5"></div>
+    <div><label>温度上限 ℃</label><input id="cfgTHigh" type="number" step="0.5"></div>
+  </div>
+  <div class="row2">
+    <div><label>光照暗场 lx</label><input id="cfgLux" type="number" step="10"></div>
+    <div><label>倾角预警 °</label><input id="cfgTilt" type="number" step="1"></div>
+  </div>
+  <label>门开报警延时 s</label>
+  <input id="cfgDoor" type="number" step="5">
+
+  <div class="presets">
+    <button class="btn ghost sm" data-preset="desk">桌面调试档</button>
+    <button class="btn ghost sm" data-preset="cold">冷链 2–8℃ 档</button>
+  </div>
+
+  <div class="hintbox">
+    板子与网页必须连同一个 broker。板子代码里 <code>MQTT_HOST="broker.emqx.io"</code>、端口 1883；网页填 <code>wss://broker.emqx.io:8084/mqtt</code>。这两个端口已实测可达。
+  </div>
+
+  <div class="foot">
+    <button class="btn primary" id="cfgSave" style="flex:1">保存并重连</button>
+    <button class="btn ghost" id="cfgCancel">取消</button>
+  </div>
+</aside>
+<div class="badge-demo" id="demoBadge">演示数据 · 非真实读数</div>
+
+<script>
+(function(){
+'use strict';
+
+/* 工具函数 */
+var q  = function(s,r){ return (r||document).querySelector(s); };
+var qa = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+var clamp = function(v,a,b){ return Math.min(b, Math.max(a,v)); };
+var pad2 = function(n){ return String(n).padStart(2,'0'); };
+var hms  = function(d){ return pad2(d.getHours())+':'+pad2(d.getMinutes())+':'+pad2(d.getSeconds()); };
+var has  = function(v){ return v!==null && v!==undefined && !Number.isNaN(+v); };
+var num  = function(v,dd){ return has(v)? (+v).toFixed(dd) : '--'; };
+function rgba(hex,a){
+  var n=parseInt(hex.slice(1),16);
+  return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')';
+}
+var COL={temp:'#3BE8A5',hum:'#5AA9FF',lux:'#FFBE3D',tilt:'#A78BFA',red:'#FF5F6D',amber:'#FFBE3D',mint:'#3BE8A5'};
+
+/* 配置 */
+var CFG_KEY='coldchain.dash.v2';
+var DEF={broker:'wss://broker.emqx.io:8084/mqtt',topic:'coldchain/+/data',cam:'',
+         tLow:15,tHigh:20,luxDark:150,tiltWarn:15,doorAlarm:30};
+var CFG=Object.assign({},DEF);
+try{ var raw=localStorage.getItem(CFG_KEY); if(raw) CFG=Object.assign(CFG,JSON.parse(raw)); }catch(e){}
+function saveCfg(){ try{ localStorage.setItem(CFG_KEY,JSON.stringify(CFG)); }catch(e){} }
+
+/* 运行时状态 */
+var S={
+  client:null, net:'idle',
+  dev:'--', last:null, lastAt:0, packets:0, lastUp:null, interval:null,
+  hist:{t:[],temp:[],hum:[],lux:[],tilt:[]}, max:180,
+  level:0, issueSig:'', doorSince:0, prevDoor:null,
+  tab:'temp', hover:null, demo:false, demoTimer:null
+};
+
+/* ============ 指标卡 ============ */
+var KPIS={
+  temp:{el:'kpi-temp',v:'v-temp',s:'s-temp',r:'r-temp',dec:1,
+        range:function(){ return '阈值 '+CFG.tLow.toFixed(1)+' – '+CFG.tHigh.toFixed(1)+' ℃'; },
+        ok:function(v){ return v>=CFG.tLow && v<=CFG.tHigh; }, color:COL.temp,
+        txt:function(v,ok){ return ok? '区间内' : (v>CFG.tHigh? '高于上限':'低于下限'); }},
+  hum:{el:'kpi-hum',v:'v-hum',s:'s-hum',r:null,dec:1,
+       ok:function(v){ return v>=40 && v<=70; }, color:COL.hum,
+       txt:function(v,ok){ return ok? '舒适区' : (v>70? '偏湿':'偏干'); }},
+  lux:{el:'kpi-lux',v:'v-lux',s:'s-lux',r:'r-lux',dec:0,
+       range:function(){ return '暗场阈值 < '+CFG.luxDark+' lx'; },
+       ok:function(v){ return v < CFG.luxDark; }, color:COL.lux,
+       txt:function(v,ok){ return ok? '暗场' : '有光'; }},
+  tilt:{el:'kpi-tilt',v:'v-tilt',s:'s-tilt',r:'r-tilt',dec:1,
+        range:function(){ return '预警 > '+CFG.tiltWarn+' °'; },
+        ok:function(v){ return Math.abs(v) <= CFG.tiltWarn; }, color:COL.tilt,
+        txt:function(v,ok){ return ok? '平稳' : '倾斜异常'; }}
+};
+
+function drawSpark(cv, arr, color){
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var w=cv.clientWidth, h=cv.clientHeight;
+  if(!w||!h) return;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  }
+  var ctx=cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  var data=arr.filter(has).slice(-40);
+  if(data.length<2) return;
+  var mn=Math.min.apply(null,data), mx=Math.max.apply(null,data);
+  if(mx-mn<1e-6){ mn-=1; mx+=1; }
+  var pad=(mx-mn)*0.18; mn-=pad; mx+=pad;
+  var X=function(i){ return (i/(data.length-1))*(w-6)+3; };
+  var Y=function(v){ return h-5-((v-mn)/(mx-mn))*(h-10); };
+
+  var g=ctx.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,rgba(color,.32)); g.addColorStop(1,rgba(color,0));
+  ctx.beginPath(); ctx.moveTo(X(0),Y(data[0]));
+  for(var i=1;i<data.length;i++) ctx.lineTo(X(i),Y(data[i]));
+  ctx.lineTo(X(data.length-1),h); ctx.lineTo(X(0),h); ctx.closePath();
+  ctx.fillStyle=g; ctx.fill();
+
+  ctx.beginPath(); ctx.moveTo(X(0),Y(data[0]));
+  for(var j=1;j<data.length;j++) ctx.lineTo(X(j),Y(data[j]));
+  ctx.strokeStyle=color; ctx.lineWidth=1.6; ctx.lineJoin='round'; ctx.lineCap='round';
+  ctx.shadowColor=rgba(color,.55); ctx.shadowBlur=7; ctx.stroke(); ctx.shadowBlur=0;
+
+  var lx=X(data.length-1), ly=Y(data[data.length-1]);
+  ctx.beginPath(); ctx.arc(lx,ly,5.4,0,Math.PI*2); ctx.fillStyle=rgba(color,.22); ctx.fill();
+  ctx.beginPath(); ctx.arc(lx,ly,2.6,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill();
+}
+
+function renderKPI(){
+  var d=S.last||{};
+  Object.keys(KPIS).forEach(function(k){
+    var cfg=KPIS[k], card=q('#'+cfg.el), v=d[k];
+    var valEl=q('#'+cfg.v), stEl=q('#'+cfg.s);
+    if(has(v)){
+      valEl.textContent=num(v,cfg.dec);
+      var ok=cfg.ok(+v);
+      stEl.textContent=cfg.txt(+v,ok);
+      card.setAttribute('data-tone', ok?'ok':'bad');
+      valEl.style.color = ok?'#E9EFF7':COL.red;
+    }else{
+      valEl.textContent='--'; stEl.textContent='待数据';
+      card.setAttribute('data-tone','idle'); valEl.style.color='#5A6A80';
+    }
+    if(cfg.r) q('#'+cfg.r).textContent=cfg.range();
+    var cv=card.querySelector('canvas[data-spark]');
+    if(cv) drawSpark(cv, S.hist[k]||[], cfg.color);
+  });
+}
+
+/* ============ 风险状态 ============ */
+var LV=[{t:'待机',c:'#7A8AA1'},{t:'正常',c:'#3BE8A5'},{t:'预警',c:'#FFBE3D'},{t:'报警',c:'#FF5F6D'}];
+
+function renderRisk(){
+  var d=S.last||{};
+  var lv=LV[S.level];
+
+  var recent=S.hist.temp.slice(-60).filter(has);
+  var rate=0;
+  if(recent.length) rate=recent.filter(function(v){ return v>=CFG.tLow&&v<=CFG.tHigh; }).length/recent.length;
+  var circ=2*Math.PI*56;
+  var fg=q('#ringFg');
+  fg.style.stroke=lv.c;
+  fg.style.strokeDashoffset=String(circ*(1-(recent.length?rate:0)));
+  q('#ringNum').textContent = recent.length? Math.round(rate*100)+'%' : '--';
+  q('#ringNum').style.color = lv.c;
+  q('#ringLv').textContent = lv.t;
+  q('#ringLv').style.color = lv.c;
+  q('#ringSub').textContent = recent.length? '温度合规 · 近 60 帧' : '等待板子上报';
+
+  if(has(d.door)){
+    var open=d.door===1;
+    var dur=(open&&S.doorSince)? Math.round((Date.now()-S.doorSince)/1000):0;
+    q('#mDoor').innerHTML = (open?'<span style="color:'+COL.amber+'">开启</span>':'<span style="color:'+COL.mint+'">关闭</span>')
+      + ' <i>'+(open? (dur? dur+'s':'刚刚'):'密封')+'</i>';
+  }else{ q('#mDoor').innerHTML='-- <i>未上电</i>'; }
+
+  q('#mImp').innerHTML = (has(d.imp)? d.imp : 0) + ' <i>次</i>';
+  q('#mPk').innerHTML  = S.packets + ' <i>条</i>';
+  q('#mInt').innerHTML = (S.interval? S.interval.toFixed(1):'--') + ' <i>s</i>';
+  q('#pkTxt').textContent = S.packets;
+  q('#devTxt').textContent = '设备 '+S.dev;
+
+  var lo=CFG.tLow-6, hi=CFG.tHigh+6, span=hi-lo;
+  q('#bTempZone').style.left = ((CFG.tLow-lo)/span*100)+'%';
+  q('#bTempZone').style.right= (100-(CFG.tHigh-lo)/span*100)+'%';
+  if(has(d.temp)){
+    q('#bTempMk').style.left=clamp((d.temp-lo)/span,0,1)*100+'%';
+    q('#bTempMk').style.background=(d.temp>=CFG.tLow&&d.temp<=CFG.tHigh)?'#fff':COL.red;
+    q('#bTempV').textContent=num(d.temp,1)+' ℃';
+  }else{ q('#bTempV').textContent='--'; }
+
+  var lmax=Math.max(CFG.luxDark*1.6,50);
+  q('#bLuxZone').style.right=(100-CFG.luxDark/lmax*100)+'%';
+  if(has(d.lux)){
+    q('#bLuxMk').style.left=clamp(d.lux/lmax,0,1)*100+'%';
+    q('#bLuxMk').style.background=d.lux<CFG.luxDark?'#fff':COL.red;
+    q('#bLuxV').textContent=num(d.lux,0)+' lx';
+  }else{ q('#bLuxV').textContent='--'; }
+}
+
+/* ============ 趋势图 ============ */
+var TABS={
+  temp:{c:COL.temp,dec:1,unit:'℃',band:function(){ return [CFG.tLow,CFG.tHigh]; }},
+  hum :{c:COL.hum ,dec:1,unit:'%',band:null},
+  lux :{c:COL.lux ,dec:0,unit:'lx',band:function(){ return [0,CFG.luxDark]; }}
+};
+
+function drawTrend(){
+  var cv=q('#trend'); if(!cv) return;
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var W=cv.clientWidth, H=cv.clientHeight;
+  if(!W||!H) return;
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  var ctx=cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+
+  var conf=TABS[S.tab];
+  var P={l:46,r:14,t:14,b:24};
+  var iw=W-P.l-P.r, ih=H-P.t-P.b;
+  var raw=S.hist[S.tab]||[], ts=S.hist.t||[];
+
+  if(raw.filter(has).length<2){
+    ctx.fillStyle='#4E5D71'; ctx.font='12px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('暂无数据 · 板子上报后自动绘制', W/2, H/2);
+    return;
+  }
+
+  var mn=Infinity, mx=-Infinity;
+  for(var i=0;i<raw.length;i++){ if(has(raw[i])){ mn=Math.min(mn,raw[i]); mx=Math.max(mx,raw[i]); } }
+  var band=conf.band? conf.band():null;
+  if(band){ mn=Math.min(mn,band[0]); mx=Math.max(mx,band[1]); }
+  if(mx-mn<1e-6){ mn-=1; mx+=1; }
+  var pad=(mx-mn)*0.15; mn-=pad; mx+=pad;
+  var X=function(i){ return P.l + (raw.length>1? i/(raw.length-1):0)*iw; };
+  var Y=function(v){ return P.t + ih - ((v-mn)/(mx-mn))*ih; };
+
+  ctx.font='10px Consolas,monospace'; ctx.textAlign='right'; ctx.textBaseline='middle';
+  for(var g1=0;g1<=4;g1++){
+    var y=P.t+ih*g1/4, val=mx-(mx-mn)*g1/4;
+    ctx.beginPath(); ctx.moveTo(P.l,y); ctx.lineTo(W-P.r,y);
+    ctx.strokeStyle='rgba(255,255,255,.055)'; ctx.lineWidth=1; ctx.stroke();
+    ctx.fillStyle='#5B6B80'; ctx.fillText(val.toFixed(conf.dec), P.l-8, y);
+  }
+
+  if(band){
+    var y1=Y(Math.max(band[1],mn)), y2=Y(band[0]);
+    ctx.fillStyle=rgba(COL.mint,.07);
+    ctx.fillRect(P.l, Math.max(y1,P.t), iw, Math.min(y2,P.t+ih)-Math.max(y1,P.t));
+    ctx.save();
+    ctx.setLineDash([4,4]); ctx.strokeStyle=rgba(COL.mint,.35); ctx.lineWidth=1;
+    [band[0],band[1]].forEach(function(v){
+      var yy=Y(v); if(yy<P.t||yy>P.t+ih) return;
+      ctx.beginPath(); ctx.moveTo(P.l,yy); ctx.lineTo(W-P.r,yy); ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  var started=false;
+  ctx.beginPath();
+  for(var a=0;a<raw.length;a++){
+    if(!has(raw[a])) continue;
+    var xa=X(a), ya=Y(raw[a]);
+    if(!started){ ctx.moveTo(xa,ya); started=true; } else ctx.lineTo(xa,ya);
+  }
+  var grad=ctx.createLinearGradient(0,P.t,0,P.t+ih);
+  grad.addColorStop(0,rgba(conf.c,.30)); grad.addColorStop(1,rgba(conf.c,0));
+  ctx.lineTo(X(raw.length-1), P.t+ih); ctx.lineTo(X(0), P.t+ih); ctx.closePath();
+  ctx.fillStyle=grad; ctx.fill();
+
+  started=false;
+  ctx.beginPath();
+  for(var b=0;b<raw.length;b++){
+    if(!has(raw[b])) continue;
+    var xb=X(b), yb=Y(raw[b]);
+    if(!started){ ctx.moveTo(xb,yb); started=true; } else ctx.lineTo(xb,yb);
+  }
+  ctx.strokeStyle=conf.c; ctx.lineWidth=2; ctx.lineJoin='round'; ctx.lineCap='round';
+  ctx.shadowColor=rgba(conf.c,.5); ctx.shadowBlur=10; ctx.stroke(); ctx.shadowBlur=0;
+
+  ctx.font='10px Consolas,monospace'; ctx.textAlign='center'; ctx.textBaseline='top';
+  ctx.fillStyle='#5B6B80';
+  var marks=[0, Math.floor(raw.length/3), Math.floor(raw.length*2/3), raw.length-1];
+  marks.forEach(function(idx,k){
+    if(!ts[idx]) return;
+    var dt=new Date(ts[idx]);
+    ctx.textAlign = k===0?'left':(k===3?'right':'center');
+    ctx.fillText(pad2(dt.getMinutes())+':'+pad2(dt.getSeconds()), clamp(X(idx),P.l+8,W-P.r-8), P.t+ih+7);
+  });
+
+  if(S.hover!==null && has(raw[S.hover])){
+    var hx=X(S.hover), hy=Y(raw[S.hover]);
+    ctx.save();
+    ctx.setLineDash([3,3]); ctx.strokeStyle='rgba(255,255,255,.28)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(hx,P.t); ctx.lineTo(hx,P.t+ih); ctx.stroke();
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(hx,hy,8,0,Math.PI*2); ctx.fillStyle=rgba(conf.c,.2); ctx.fill();
+    ctx.beginPath(); ctx.arc(hx,hy,3.4,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill();
+
+    var tip=q('#tip'), tdt=new Date(ts[S.hover]||Date.now());
+    tip.innerHTML='<span>'+hms(tdt)+'</span><b>'+num(raw[S.hover],conf.dec)+' '+conf.unit+'</b>';
+    tip.style.left=hx+'px'; tip.style.top=hy+'px'; tip.style.opacity='1';
+  }else{
+    q('#tip').style.opacity='0';
+  }
+}
+
+/* ============ 事件列表 ============ */
+function addEvent(level, text){
+  var list=q('#evList');
+  var none=list.querySelector('.evNone'); if(none) none.remove();
+  var el=document.createElement('div');
+  el.className='ev'; el.setAttribute('data-l',level);
+  el.innerHTML='<i></i><time>'+hms(new Date())+'</time><p></p>';
+  el.querySelector('p').textContent=text;
+  list.insertBefore(el, list.firstChild);
+  while(list.children.length>50) list.removeChild(list.lastChild);
+}
+
+q('#btnClear').onclick=function(){
+  q('#evList').innerHTML='<div class="evNone">暂无事件</div>';
+};
+
+q('#btnCsv').onclick=function(){
+  if(!S.hist.t.length){ addEvent('warn','还没有数据，无法导出'); return; }
+  var rows=['time,temp_c,hum_pct,lux_lx,tilt_deg'];
+  for(var i=0;i<S.hist.t.length;i++){
+    rows.push([
+      new Date(S.hist.t[i]).toISOString(),
+      num(S.hist.temp[i],2).replace('--',''),
+      num(S.hist.hum[i],1).replace('--',''),
+      num(S.hist.lux[i],0).replace('--',''),
+      num(S.hist.tilt[i],1).replace('--','')
+    ].join(','));
+  }
+  var blob=new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='coldchain_'+S.dev+'_'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'')+'.csv';
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+  addEvent('ok','已导出 '+S.hist.t.length+' 条历史数据');
+};
+
+/* ============ 数据接入与判定 ============ */
+function pushHist(d){
+  var t=Date.now(), h=S.hist;
+  h.t.push(t);
+  ['temp','hum','lux','tilt'].forEach(function(k){ h[k].push(has(d[k])? +d[k] : null); });
+  if(h.t.length>S.max){
+    h.t.shift();
+    ['temp','hum','lux','tilt'].forEach(function(k){ h[k].shift(); });
+  }
+}
+
+function evaluate(d){
+  var issues=[], lv=1;
+
+  if(has(d.temp)){
+    if(d.temp>CFG.tHigh){ lv=3; issues.push('箱温 '+num(d.temp,1)+'℃ 高于上限 '+CFG.tHigh+'℃'); }
+    else if(d.temp<CFG.tLow){ lv=3; issues.push('箱温 '+num(d.temp,1)+'℃ 低于下限 '+CFG.tLow+'℃'); }
+  }
+  if(d.door===1){
+    if(!S.doorSince) S.doorSince=Date.now();
+    var sec=(Date.now()-S.doorSince)/1000;
+    if(sec>CFG.doorAlarm){ lv=Math.max(lv,3); issues.push('舱门开启 '+Math.floor(sec)+'s，超过 '+CFG.doorAlarm+'s'); }
+  }else{ S.doorSince=0; }
+
+  if(has(d.tilt) && Math.abs(d.tilt)>CFG.tiltWarn){
+    lv=Math.max(lv,2); issues.push('箱体倾角 '+num(d.tilt,1)+'°，超过 '+CFG.tiltWarn+'°');
+  }
+  if(d.door===0 && has(d.lux) && d.lux>CFG.luxDark){
+    lv=Math.max(lv,2); issues.push('舱门关闭但光照 '+num(d.lux,0)+'lx，疑似漏光');
+  }
+
+  if(has(d.door) && S.prevDoor!==null && S.prevDoor!==d.door){
+    addEvent(d.door===1?'warn':'ok', d.door===1? '舱门被打开' : '舱门已关闭，恢复密封');
+  }
+  if(has(d.door)) S.prevDoor=d.door;
+
+  var sig=issues.join(' | ');
+  if(sig!==S.issueSig){
+    if(sig){
+      addEvent(lv>=3?'alarm':'warn', issues[0]+(issues.length>1? '（另有 '+(issues.length-1)+' 项异常）':''));
+    }else if(S.level>=2){
+      addEvent('ok','异常解除，状态恢复正常');
+    }
+    S.issueSig=sig;
+  }
+  S.level = S.lastAt? lv : 0;
+}
+
+function onData(d, dev){
+  if(!d || typeof d!=='object') return;
+  S.packets++;
+  if(dev) S.dev=dev;
+  S.lastAt=Date.now();
+  S.last=d;
+  if(has(d.up)){
+    if(S.lastUp!==null && d.up>S.lastUp) S.interval=d.up-S.lastUp;
+    S.lastUp=d.up;
+  }
+  pushHist(d);
+  evaluate(d);
+  if(S.packets===1) addEvent('ok','收到首个数据包 · 设备 '+S.dev);
+  renderAll();
+}
+
+/* ============ MQTT 连接 ============ */
+function setNet(state, msg){
+  S.net=state;
+  var pill=q('#netPill'), txt=q('#netTxt');
+  pill.setAttribute('data-s', state);
+  var map={idle:'未连接',connecting:'正在连接',online:'已连接',reconnect:'重连中',offline:'已断开',error:'连接失败'};
+  txt.textContent = msg || map[state] || state;
+  q('#btnConn').textContent = (state==='online')? '重连' : '连接';
+}
+
+function connect(){
+  if(typeof mqtt==='undefined'){
+    setNet('error','mqtt.js 未加载');
+    addEvent('alarm','mqtt.js 加载失败：检查网络后刷新页面');
+    return;
+  }
+  if(S.client){ try{ S.client.end(true); }catch(e){} S.client=null; }
+  setNet('connecting');
+  addEvent('info','正在连接 '+CFG.broker);
+
+  var client;
+  try{
+    client=mqtt.connect(CFG.broker,{
+      clientId:'coldchain_web_'+Math.random().toString(16).slice(2,8),
+      clean:true, reconnectPeriod:5000, connectTimeout:25000, keepalive:30
+    });
+  }catch(e){
+    setNet('error','地址格式错误');
+    addEvent('alarm','Broker 地址无效：'+CFG.broker);
+    return;
+  }
+  S.client=client;
+
+  client.on('connect',function(){
+    setNet('online');
+    client.subscribe(CFG.topic,{qos:0});
+    addEvent('ok','Broker 已连接，订阅 '+CFG.topic);
+  });
+  client.on('reconnect',function(){ setNet('reconnect'); });
+  client.on('offline',function(){ setNet('offline'); });
+  client.on('close',function(){ if(S.net!=='error') setNet('offline'); });
+  client.on('error',function(err){
+    setNet('error','连接失败');
+    addEvent('alarm','连接失败：'+((err&&err.message)||'未知错误'));
+  });
+  client.on('message',function(topic,payload){
+    var d=null;
+    try{ d=JSON.parse(payload.toString()); }catch(e){ return; }
+    var seg=String(topic).split('/');
+    onData(d, seg.length>=2? seg[seg.length-2] : '--');
+  });
+}
+
+/* ============ 摄像头 ============ */
+function setCam(state,msg){
+  q('#camPill').setAttribute('data-s',state);
+  q('#camTxt').textContent = msg;
+}
+
+function camConnect(){
+  var url=q('#camUrl').value.trim();
+  if(!url){ q('#camUrl').focus(); return; }
+  CFG.cam=url; saveCfg();
+  var stage=q('#stage'), img=q('#camImg');
+  stage.setAttribute('data-live','0');
+  setCam('connecting','连接中');
+  q('#camPhTitle').textContent='正在连接摄像头…';
+  q('#camPhMsg').textContent='若 10 秒内没有画面，检查 ESP32-CAM 是否上电、是否与电脑同一 WiFi、地址是否以 /stream 结尾。';
+
+  img.onload=function(){
+    stage.setAttribute('data-live','1');
+    setCam('online','已接入');
+    addEvent('ok','摄像头画面已接入');
+    q('#camTs').textContent=hms(new Date());
+  };
+  img.onerror=function(){
+    stage.setAttribute('data-live','0');
+    setCam('error','加载失败');
+    q('#camPhTitle').textContent='画面加载失败';
+    q('#camPhMsg').innerHTML='可能原因：① 开发板没上电或没连上同一 WiFi；② 地址不是 <code>http://IP:81/stream</code>；③ 页面是通过 https 打开的，浏览器拦截了 http 视频流。';
+  };
+  img.src = url + (url.indexOf('?')>=0?'&':'?') + 't=' + Date.now();
+}
+
+/* ============ 演示数据 ============ */
+function toggleDemo(){
+  S.demo=!S.demo;
+  q('#demoBadge').classList.toggle('on', S.demo);
+  q('#btnDemo').classList.toggle('warn', S.demo);
+  if(S.demo){
+    addEvent('warn','已开启演示数据（随机生成，非真实读数）');
+    var t0=Date.now();
+    S.demoTimer=setInterval(function(){
+      var el=(Date.now()-t0)/1000;
+      var base=CFG.tLow+(CFG.tHigh-CFG.tLow)*0.45;
+      var temp=base+Math.sin(el/14)*1.1+(el>42&&el<52? 3.2:0)+Math.random()*0.12;
+      var door=(el>18&&el<24)?1:0;
+      onData({
+        temp:+temp.toFixed(2),
+        hum:+(58+Math.sin(el/17)*3+(door?8:0)).toFixed(1),
+        lux:+(door? 420+Math.random()*40 : 18+Math.random()*7).toFixed(0),
+        tilt:+(4+Math.sin(el/9)*2+(el>70?14:0)).toFixed(1),
+        imp: el>60? (Math.random()<0.03?1:0):0,
+        door:door, lv:1, up:Math.round(el)
+      },'DEMO');
+    },1000);
+  }else{
+    clearInterval(S.demoTimer); S.demoTimer=null;
+    addEvent('info','演示数据已停止');
+  }
+}
+
+/* ============ 设置抽屉 ============ */
+function openDrawer(){
+  q('#cfgBroker').value=CFG.broker;
+  q('#cfgTopic').value=CFG.topic;
+  q('#cfgCam').value=CFG.cam;
+  q('#cfgTLow').value=CFG.tLow;
+  q('#cfgTHigh').value=CFG.tHigh;
+  q('#cfgLux').value=CFG.luxDark;
+  q('#cfgTilt').value=CFG.tiltWarn;
+  q('#cfgDoor').value=CFG.doorAlarm;
+  q('#drawer').classList.add('on'); q('#mask').classList.add('on');
+}
+function closeDrawer(){
+  q('#drawer').classList.remove('on'); q('#mask').classList.remove('on');
+}
+
+q('#btnSet').onclick=openDrawer;
+q('#mask').onclick=closeDrawer;
+q('#cfgCancel').onclick=closeDrawer;
+
+qa('[data-preset]').forEach(function(btn){
+  btn.onclick=function(){
+    if(btn.getAttribute('data-preset')==='desk'){
+      q('#cfgTLow').value=15; q('#cfgTHigh').value=20; q('#cfgLux').value=150; q('#cfgTilt').value=15;
+    }else{
+      q('#cfgTLow').value=2; q('#cfgTHigh').value=8; q('#cfgLux').value=30; q('#cfgTilt').value=15;
+    }
+  };
+});
+
+q('#cfgSave').onclick=function(){
+  CFG.broker=q('#cfgBroker').value.trim()||DEF.broker;
+  CFG.topic =q('#cfgTopic').value.trim()||DEF.topic;
+  CFG.cam   =q('#cfgCam').value.trim();
+  CFG.tLow  =parseFloat(q('#cfgTLow').value)||DEF.tLow;
+  CFG.tHigh =parseFloat(q('#cfgTHigh').value)||DEF.tHigh;
+  CFG.luxDark=parseFloat(q('#cfgLux').value)||DEF.luxDark;
+  CFG.tiltWarn=parseFloat(q('#cfgTilt').value)||DEF.tiltWarn;
+  CFG.doorAlarm=parseFloat(q('#cfgDoor').value)||DEF.doorAlarm;
+  saveCfg(); closeDrawer();
+  q('#camUrl').value=CFG.cam;
+  renderAll();
+  connect();
+  addEvent('ok','配置已保存并重新连接');
+};
+
+/* ============ 交互 ============ */
+q('#btnConn').onclick=connect;
+q('#btnDemo').onclick=toggleDemo;
+
+q('#camBtn').onclick=function(){
+  if(q('#stage').getAttribute('data-live')==='1'){
+    q('#stage').setAttribute('data-live','0');
+    setCam('idle','未接入');
+    q('#camImg').removeAttribute('src');
+    q('#camBtn').textContent='接入';
+    q('#camPhTitle').textContent='ESP32-CAM 尚未接入';
+    q('#camPhMsg').textContent='已断开画面，重新填地址点「接入」即可。';
+  }else{
+    q('#camBtn').textContent='断开';
+    camConnect();
+  }
+};
+
+q('#camFull').onclick=function(){
+  var st=q('#stage');
+  if(document.fullscreenElement){ document.exitFullscreen(); }
+  else if(st.requestFullscreen){ st.requestFullscreen(); }
+};
+
+q('#tabs').onclick=function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  qa('#tabs button').forEach(function(x){ x.classList.remove('on'); });
+  b.classList.add('on');
+  S.tab=b.getAttribute('data-tab');
+  S.hover=null;
+  drawTrend();
+};
+
+(function(){
+  var wrap=q('#chartWrap');
+  wrap.addEventListener('mousemove',function(e){
+    var cv=q('#trend'), r=cv.getBoundingClientRect();
+    var n=S.hist.t.length;
+    if(n<2) return;
+    var ratio=clamp((e.clientX-r.left-46)/(r.width-60),0,1);
+    S.hover=Math.round(ratio*(n-1));
+    drawTrend();
+  });
+  wrap.addEventListener('mouseleave',function(){ S.hover=null; drawTrend(); });
+})();
+
+/* ============ 总渲染 / 时钟 ============ */
+function renderAll(){ renderKPI(); renderRisk(); drawTrend(); }
+
+setInterval(function(){
+  q('#clock').textContent=hms(new Date());
+  if(q('#stage').getAttribute('data-live')==='1') q('#camTs').textContent=hms(new Date());
+},1000);
+
+setInterval(function(){
+  if(S.net==='online' && S.lastAt && Date.now()-S.lastAt>15000){
+    q('#netTxt').textContent='已连接 · 等待数据';
+  }else if(S.net==='online'){
+    q('#netTxt').textContent='已连接';
+  }
+},3000);
+
+var rz=null;
+window.addEventListener('resize',function(){
+  clearTimeout(rz); rz=setTimeout(renderAll,150);
+});
+
+/* ============ 启动 ============ */
+q('#camUrl').value=CFG.cam;
+renderAll();
+addEvent('info','大屏已就绪，正在建立 MQTT 连接…');
+connect();
+
+})();
+</script>
+</body>
+</html>
