@@ -332,6 +332,67 @@ section[id]{scroll-margin-top:86px}
   .bars{padding:10px 12px 0}
   .slist{padding:10px 12px 0}
 }
+/* ================= AI 智能研判 ================= */
+.ai{padding-bottom:0}
+.ai-body{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:14px;padding:12px 18px 16px}
+.ai-verdict{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(4,14,34,.42);display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;transition:.25s}
+.ai-verdict::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:rgba(120,170,255,.35)}
+.ai-verdict .ai-lv{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ai-verdict .ai-lv small{font-size:11px;color:#6E88AB;letter-spacing:.5px;flex:0 0 100%}
+.ai-verdict .ai-lv b{font-size:30px;font-weight:700;letter-spacing:1px;line-height:1.1;color:#8FA7C9;font-family:"HarmonyOS Sans SC","Microsoft YaHei",sans-serif}
+.ai-verdict .ai-lv span{font-size:13px;color:#9FB8D8;font-family:Consolas,monospace}
+.ai-meter{height:8px;border-radius:99px;background:rgba(120,170,255,.14);overflow:hidden}
+.ai-meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#38BDF8,#22E3A0);transition:width .6s cubic-bezier(.2,.8,.2,1),background .3s}
+.ai-verdict p{margin:0;font-size:13px;line-height:1.7;color:#D5E5FA}
+.ai-meta{font-size:10.5px;color:#6E88AB;font-family:Consolas,monospace;letter-spacing:.2px}
+.ai-verdict[data-l="low"]{border-color:rgba(34,227,160,.4);background:rgba(34,227,160,.06)}
+.ai-verdict[data-l="low"]::before{background:#22E3A0;box-shadow:0 0 16px #22E3A0}
+.ai-verdict[data-l="low"] .ai-lv b{color:#22E3A0}
+.ai-verdict[data-l="mid"]{border-color:rgba(245,185,66,.45);background:rgba(245,185,66,.07)}
+.ai-verdict[data-l="mid"]::before{background:#F5B942;box-shadow:0 0 16px #F5B942}
+.ai-verdict[data-l="mid"] .ai-lv b{color:#F5B942}
+.ai-verdict[data-l="mid"] .ai-meter i{background:linear-gradient(90deg,#F5B942,#F09A20)}
+.ai-verdict[data-l="high"]{border-color:rgba(255,90,106,.55);background:rgba(255,90,106,.09);box-shadow:0 0 26px -12px rgba(255,90,106,.8)}
+.ai-verdict[data-l="high"]::before{background:#FF5A6A;box-shadow:0 0 16px #FF5A6A}
+.ai-verdict[data-l="high"] .ai-lv b{color:#FF5A6A;text-shadow:0 0 20px rgba(255,90,106,.5)}
+.ai-verdict[data-l="high"] .ai-meter i{background:linear-gradient(90deg,#FF8A6A,#FF5A6A)}
+.ai-verdict[data-l="error"]{border-color:rgba(255,90,106,.35)}
+.ai-verdict[data-l="error"] .ai-lv b{color:#FF8E99;font-size:22px}
+.ai-verdict[data-l="error"]::before{background:#FF5A6A}
+.ai-verdict[data-l="loading"]::before{background:#38BDF8;animation:aiBar 1.1s ease-in-out infinite}
+.ai-verdict[data-l="loading"] .ai-lv b{color:#7DD3FC}
+.ai-verdict[data-l="loading"] .ai-meter i{width:35%!important;background:linear-gradient(90deg,rgba(56,189,248,.1),#38BDF8,rgba(56,189,248,.1));background-size:200% 100%;animation:aiSlide 1.2s linear infinite}
+@keyframes aiSlide{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes aiBar{0%,100%{opacity:.4}50%{opacity:1}}
+.ai-detail{min-width:0;display:flex;flex-direction:column;gap:10px}
+.ai-findings{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ai-finding{border:1px solid rgba(90,150,255,.16);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.03)}
+.ai-finding b{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#E4F0FF}
+.ai-finding b::before{content:"";width:6px;height:6px;border-radius:50%;background:#38BDF8;flex:0 0 auto}
+.ai-verdict[data-l="high"] ~ .ai-detail .ai-finding b::before,.ai-detail[data-l="high"] .ai-finding b::before{background:#FF5A6A}
+.ai-finding p{margin:5px 0 0;font-size:11.5px;color:#9FB8D8;line-height:1.65;word-break:break-word}
+.ai-finding em{display:block;font-style:normal;margin-top:5px;font-size:11.5px;color:#8FDCC0;line-height:1.6;word-break:break-word}
+.ai-actions{border:1px solid rgba(90,150,255,.16);border-radius:10px;padding:10px 14px;background:rgba(4,14,34,.36)}
+.ai-actions h4{margin:0 0 4px;font-size:12px;color:#9CC8FF;font-weight:600;letter-spacing:.5px}
+.ai-actions ol{margin:0;padding-left:18px}
+.ai-actions li{font-size:12px;color:#C9DAF2;line-height:1.85}
+.ai-empty{border:1px dashed rgba(90,150,255,.3);border-radius:10px;padding:14px 16px;font-size:12px;color:#7F9ABE;line-height:1.9}
+.ai-empty b{display:block;color:#A9C0DF;font-size:12.5px;margin-bottom:4px}
+.ai-empty code{background:rgba(56,189,248,.12);color:#9CC8FF;padding:1px 5px;border-radius:4px;font-size:11px}
+.ai-auto{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#9FB8D8;cursor:pointer;white-space:nowrap;user-select:none}
+.ai-auto input,.drawer input[type="checkbox"]{width:15px;height:15px;padding:0;accent-color:#38BDF8;flex:0 0 auto}
+.drawer h4{margin:20px 0 2px;padding-top:16px;border-top:1px dashed var(--line);font-size:13px;color:#9CC8FF;letter-spacing:.5px;font-weight:600}
+.drawer .chk{display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:12px;color:#A9C0DF}
+.ai-msg{margin-top:10px;padding:9px 11px;border-radius:10px;font-size:11.5px;line-height:1.7;display:none}
+.ai-msg.ok{display:block;background:rgba(34,227,160,.08);border:1px solid rgba(34,227,160,.35);color:#B9F5DE}
+.ai-msg.bad{display:block;background:rgba(255,90,106,.08);border:1px solid rgba(255,90,106,.4);color:#FFC3C8}
+@media (max-width:1000px){
+  .ai-body{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .ai-body{padding:10px 12px 14px}
+  .ai-verdict .ai-lv b{font-size:26px}
+}
 </style>
 </head>
 <body>
@@ -361,6 +422,10 @@ section[id]{scroll-margin-top:86px}
       <a data-target="sec-risk">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.6-3 8.2-7 9.5-4-1.3-7-4.9-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg>
         <span>风险状态</span>
+      </a>
+      <a data-target="sec-ai">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+        <span>AI 研判</span>
       </a>
       <a data-target="sec-alerts">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.8 2H4.2z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>
@@ -639,6 +704,49 @@ section[id]{scroll-margin-top:86px}
           </div>
         </section>
       </div>
+
+      <!-- ============ 第四行：AI 智能风险研判 ============ -->
+      <div class="grid" style="margin-top:16px">
+        <section class="card ai span12" id="sec-ai">
+          <div class="card-hd">
+            <h2>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+              AI 智能风险研判
+            </h2>
+            <em>AI Risk Analysis</em>
+            <div class="spacer"></div>
+            <label class="ai-auto"><input type="checkbox" id="aiAuto"> 自动研判</label>
+            <button class="btn primary sm" id="aiRun">立即研判</button>
+            <button class="btn ghost sm" id="aiSetBtn">配置接口</button>
+          </div>
+          <div class="ai-body">
+            <div class="ai-verdict" id="aiVerdict" data-l="idle">
+              <div class="ai-lv">
+                <small>AI 风险等级</small>
+                <b id="aiLevel">待研判</b>
+                <span id="aiScore">-- 分</span>
+              </div>
+              <div class="ai-meter"><i id="aiMeter"></i></div>
+              <p id="aiSummary">点击「立即研判」，AI 会结合实时读数、阈值和最近事件给出风险结论与处置建议。首次使用请先在「设置 → AI 智能研判」中填入接口与 API Key。</p>
+              <div class="ai-meta" id="aiMeta">尚未调用</div>
+            </div>
+            <div class="ai-detail" id="aiDetail">
+              <div class="ai-empty" id="aiEmpty">
+                <b>AI 能帮你做什么</b>
+                ① 把温度 / 湿度 / 光照 / 倾角 / 冲击 / 门磁的实时读数和阈值逐项对照，点名异常项；<br>
+                ② 结合最近事件流趋势（如温度持续爬升、开门超时）判断断链风险等级（低 / 中 / 高，0–100 分）；<br>
+                ③ 输出可能原因、处置建议和按优先级排序的下一步动作，可直接用于答辩演示与值守决策。<br>
+                接口采用 <code>OpenAI 兼容</code> 的 <code>POST /chat/completions</code>，API Key 只保存在本机浏览器，请求由浏览器直接发往你填写的接口地址。
+              </div>
+              <div class="ai-findings" id="aiFindings" style="display:none"></div>
+              <div class="ai-actions" id="aiActions" style="display:none">
+                <h4>建议动作</h4>
+                <ol id="aiActionList"></ol>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
   </div>
 </div>
@@ -670,6 +778,24 @@ section[id]{scroll-margin-top:86px}
     <button class="btn ghost sm" data-preset="desk">桌面调试档</button>
     <button class="btn ghost sm" data-preset="cold">冷链 2–8℃ 档</button>
   </div>
+
+  <h4>AI 智能研判（OpenAI 兼容接口）</h4>
+  <label>接口地址（POST，以 /chat/completions 结尾）</label>
+  <input id="cfgAiUrl" spellcheck="false" placeholder="https://api.deepseek.com/chat/completions">
+  <div class="presets" id="aiPresets">
+    <button class="btn ghost sm" data-ai="deepseek">DeepSeek</button>
+    <button class="btn ghost sm" data-ai="siliconflow">硅基流动</button>
+    <button class="btn ghost sm" data-ai="ark">火山方舟</button>
+  </div>
+  <label>API Key（仅保存在本机浏览器）</label>
+  <input id="cfgAiKey" type="password" spellcheck="false" autocomplete="off" placeholder="sk-...">
+  <label>模型名称</label>
+  <input id="cfgAiModel" spellcheck="false" placeholder="deepseek-chat">
+  <label class="chk"><input type="checkbox" id="cfgAiAuto"> 自动研判（每 60 秒，有实时数据时）</label>
+  <div class="foot" style="margin-top:14px">
+    <button class="btn ghost sm" id="aiTest" style="flex:1">测试接口连通性</button>
+  </div>
+  <div class="ai-msg" id="aiTestMsg"></div>
 
   <div class="hintbox">
     板子与网页必须连同一个 broker。板子代码里 <code>MQTT_HOST="broker.emqx.io"</code>、端口 1883；网页填 <code>wss://broker.emqx.io:8084/mqtt</code>。这两个端口已实测可达。
@@ -720,7 +846,8 @@ var COL={temp:'#2DE2B8',hum:'#4E9BFF',lux:'#F5B942',tilt:'#A78BFA',red:'#FF5A6A'
 /* 配置 */
 var CFG_KEY='coldchain.dash.v2';
 var DEF={broker:'wss://broker.emqx.io:8084/mqtt',topic:'coldchain/+/data',cam:'',
-         tLow:15,tHigh:20,luxDark:150,tiltWarn:15,doorAlarm:30};
+         tLow:15,tHigh:20,luxDark:150,tiltWarn:15,doorAlarm:30,
+         aiUrl:'https://api.deepseek.com/chat/completions',aiKey:'',aiModel:'deepseek-chat',aiAuto:true,aiEvery:60};
 var CFG=Object.assign({},DEF);
 try{ var raw=localStorage.getItem(CFG_KEY); if(raw) CFG=Object.assign(CFG,JSON.parse(raw)); }catch(e){}
 function saveCfg(){ try{ localStorage.setItem(CFG_KEY,JSON.stringify(CFG)); }catch(e){} }
@@ -731,7 +858,8 @@ var S={
   dev:'--', last:null, lastAt:0, packets:0, lastUp:null, interval:null,
   hist:{t:[],temp:[],hum:[],lux:[],tilt:[]}, max:180,
   level:0, issueSig:'', doorSince:0, prevDoor:null,
-  tab:'temp', hover:null, demo:false, demoTimer:null
+  tab:'temp', hover:null, demo:false, demoTimer:null,
+  evLog:[]
 };
 
 /* ============ 指标卡 ============ */
@@ -1002,6 +1130,8 @@ function addEvent(level, text){
   el.className='ev'; el.setAttribute('data-l',level);
   el.innerHTML='<i></i><time>'+hms(new Date())+'</time><p></p>';
   el.querySelector('p').textContent=text;
+  S.evLog.unshift({l:level,t:text,ts:Date.now()});
+  if(S.evLog.length>30) S.evLog.pop();
   list.insertBefore(el, list.firstChild);
   while(list.children.length>50) list.removeChild(list.lastChild);
   updateBadge();
@@ -1228,6 +1358,11 @@ function openDrawer(){
   q('#cfgLux').value=CFG.luxDark;
   q('#cfgTilt').value=CFG.tiltWarn;
   q('#cfgDoor').value=CFG.doorAlarm;
+  q('#cfgAiUrl').value=CFG.aiUrl||'';
+  q('#cfgAiKey').value=CFG.aiKey||'';
+  q('#cfgAiModel').value=CFG.aiModel||'';
+  q('#cfgAiAuto').checked=!!CFG.aiAuto;
+  var tm=q('#aiTestMsg'); if(tm){ tm.className='ai-msg'; tm.textContent=''; tm.style.display='none'; }
   q('#drawer').classList.add('on'); q('#mask').classList.add('on');
 }
 function closeDrawer(){
@@ -1257,10 +1392,16 @@ q('#cfgSave').onclick=function(){
   CFG.luxDark=parseFloat(q('#cfgLux').value)||DEF.luxDark;
   CFG.tiltWarn=parseFloat(q('#cfgTilt').value)||DEF.tiltWarn;
   CFG.doorAlarm=parseFloat(q('#cfgDoor').value)||DEF.doorAlarm;
+  CFG.aiUrl=q('#cfgAiUrl').value.trim()||DEF.aiUrl;
+  CFG.aiKey=q('#cfgAiKey').value.trim();
+  CFG.aiModel=q('#cfgAiModel').value.trim()||DEF.aiModel;
+  CFG.aiAuto=!!q('#cfgAiAuto').checked;
+  AI.lastRun=0;
   saveCfg(); closeDrawer();
   q('#camUrl').value=CFG.cam;
   renderAll();
   connect();
+  AI.err=''; renderAI();
   addEvent('ok','配置已保存并重新连接');
 };
 
@@ -1358,6 +1499,228 @@ window.addEventListener('resize',function(){
   clearTimeout(rz); rz=setTimeout(renderAll,150);
 });
 
+/* ============ AI 智能研判 ============ */
+var AI_SYS='你是冷链物流断链风险研判专家。用户会给你一份冷链监测箱的实时数据 JSON（包含实时读数 reading、阈值 thresholds、历史统计 history、本地规则等级 localRuleLevel、近期事件 recentEvents、设备在线状态 deviceOnline）。请据此判断当前断链风险并给出处置建议。\n只输出一个合法的 JSON 对象，不要输出任何解释文字，也不要用 Markdown 代码块。JSON 结构必须为：{"level":"低|中|高","score":0到100的整数,"summary":"一句话结论，不超过50字","findings":[{"title":"风险点标题","detail":"判断依据，要引用具体数值","advice":"针对该风险点的处置建议"}],"actions":["按优先级排序的下一步动作，2到4条"]}。\n判定规则：1）设备离线或关键读数缺失，要在 findings 中指出数据不完整；2）温度高于上限或低于下限属于高风险（level=高）；3）倾角超过阈值、舱门开启超过报警延时、门关闭但光照高于暗场阈值、冲击次数增加，属于中风险；4）读数都在范围内时 level=低，仍要给出至少 1 条 findings 逐项核对结论；5）score 表示断链风险分，越高越危险（正常 0-20，中风险 40-70，高风险 75-100）；6）全部使用简体中文，面向冷链值守人员，建议要具体可执行。';
+var AI_PRESETS={
+  deepseek:{url:'https://api.deepseek.com/chat/completions',model:'deepseek-chat'},
+  siliconflow:{url:'https://api.siliconflow.cn/v1/chat/completions',model:'Qwen/Qwen2.5-7B-Instruct'},
+  ark:{url:'https://ark.cn-beijing.volces.com/api/v3/chat/completions',model:'ep-xxxxxxxx-xxxxx（改成你的接入点ID）'}
+};
+var AI={loading:false,res:null,at:0,err:'',took:0,model:'',samples:0,lastRun:0};
+
+function aiConfigured(){ return !!(CFG.aiUrl && CFG.aiKey && CFG.aiModel); }
+
+function aiEndpoint(){
+  var u=String(CFG.aiUrl||'').trim();
+  if(!u) return '';
+  if(!/\/chat\/completions\/?$/.test(u)) u=u.replace(/\/+$/,'')+'/chat/completions';
+  return u;
+}
+
+function aiStat(a){
+  if(!a.length) return null;
+  var mn=Math.min.apply(null,a), mx=Math.max.apply(null,a);
+  var sum=a.reduce(function(x,y){ return x+y; },0);
+  return {min:+mn.toFixed(2), max:+mx.toFixed(2), avg:+(sum/a.length).toFixed(2), samples:a.length};
+}
+
+function buildAiPayload(){
+  var d=S.last||{}, h=S.hist;
+  var tArr=h.temp.filter(has), huArr=h.hum.filter(has), lxArr=h.lux.filter(has), tlArr=h.tilt.filter(has);
+  var okT=tArr.filter(function(v){ return v>=CFG.tLow&&v<=CFG.tHigh; }).length;
+  var fresh=S.lastAt? (Date.now()-S.lastAt<15000) : false;
+  return {
+    device:S.dev,
+    deviceOnline:fresh,
+    lastReport:S.lastAt? new Date(S.lastAt).toLocaleTimeString('zh-CN',{hour12:false}) : null,
+    reading:{
+      tempC: has(d.temp)? d.temp : null,
+      humidityPct: has(d.hum)? d.hum : null,
+      lux: has(d.lux)? d.lux : null,
+      tiltDeg: has(d.tilt)? d.tilt : null,
+      impactCount: has(d.imp)? d.imp : null,
+      door: d.door===1? 'open' : (d.door===0? 'closed' : null),
+      reportIntervalS: S.interval? +S.interval.toFixed(1) : null
+    },
+    thresholds:{ tempLowC:CFG.tLow, tempHighC:CFG.tHigh, humidityRefLowPct:40, humidityRefHighPct:70, luxDarkBelow:CFG.luxDark, tiltWarnAboveDeg:CFG.tiltWarn, doorOpenAlarmS:CFG.doorAlarm },
+    history:{ temp:aiStat(tArr), humidity:aiStat(huArr), lux:aiStat(lxArr), tilt:aiStat(tlArr), tempComplianceRatePct: tArr.length? +(okT/tArr.length*100).toFixed(1) : null },
+    localRuleLevel: LV[S.level]? LV[S.level].t : '待机',
+    recentEvents: S.evLog.slice(0,10).map(function(e){ return {time:hms(new Date(e.ts)), level:e.l, text:e.t}; })
+  };
+}
+
+function parseAiJson(txt){
+  var s=String(txt||'').trim();
+  s=s.replace(/^```[a-zA-Z]*\s*/,'').replace(/```\s*$/,'').trim();
+  var o=null;
+  try{ o=JSON.parse(s); }catch(e){
+    var a=s.indexOf('{'), b=s.lastIndexOf('}');
+    if(a>=0 && b>a){ try{ o=JSON.parse(s.slice(a,b+1)); }catch(e2){} }
+  }
+  if(!o || typeof o!=='object' || Array.isArray(o)) throw new Error('AI 返回内容不是合法 JSON');
+  var lv=String(o.level||'');
+  lv = lv.indexOf('高')>=0? '高' : (lv.indexOf('中')>=0? '中' : (lv.indexOf('低')>=0? '低' : '中'));
+  var sc = has(o.score)? clamp(Math.round(+o.score),0,100) : (lv==='高'? 85 : (lv==='中'? 50 : 15));
+  var f = Array.isArray(o.findings)? o.findings.slice(0,6).map(function(x){
+    return {title:String((x&&x.title)||'风险点'), detail:String((x&&x.detail)||''), advice:String((x&&x.advice)||'')};
+  }) : [];
+  var ac = Array.isArray(o.actions)? o.actions.slice(0,5).map(function(x){ return String(x); }) : [];
+  return {level:lv, score:sc, summary:String(o.summary||'').slice(0,180), findings:f, actions:ac};
+}
+
+function aiErrText(msg){
+  if(/Failed to fetch|NetworkError|Load failed/i.test(msg)){
+    return '网络请求失败：可能是接口不允许浏览器跨域（CORS）、接口地址写错，或当前网络不通。请检查地址是否以 /chat/completions 结尾；若接口不支持浏览器直连，可换用其他 OpenAI 兼容服务或用本地代理转发。';
+  }
+  return msg;
+}
+
+function runAiAnalysis(manual){
+  if(AI.loading) return;
+  if(!aiConfigured()){
+    AI.err='尚未配置 AI 接口：点「配置接口」填写接口地址、API Key 和模型名称。';
+    AI.res=null; renderAI(); return;
+  }
+  if(!S.lastAt){
+    AI.err='还没有收到板子数据，暂时无法研判。请先确认设备在线上报，或点顶部「演示」查看效果。';
+    AI.res=null; renderAI(); return;
+  }
+  AI.loading=true; AI.err=''; AI.lastRun=Date.now(); renderAI();
+  var t0=Date.now();
+  var endpoint=aiEndpoint();
+  var payload=buildAiPayload();
+  var body={ model:String(CFG.aiModel).trim(), temperature:0.2, stream:false,
+    messages:[ {role:'system', content:AI_SYS}, {role:'user', content:'请研判以下冷链监测数据：\n'+JSON.stringify(payload)} ] };
+  fetch(endpoint,{ method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+String(CFG.aiKey).trim()}, body:JSON.stringify(body) })
+  .then(function(r){
+    if(!r.ok){
+      return r.text().then(function(t){
+        t=String(t||'').replace(/\s+/g,' ');
+        if(t.length>200) t=t.slice(0,200)+'…';
+        throw new Error('HTTP '+r.status+(t? ' · '+t : ''));
+      });
+    }
+    return r.json();
+  })
+  .then(function(j){
+    var msg=j && j.choices && j.choices[0] && j.choices[0].message;
+    var txt=msg && (msg.content || msg.reasoning_content);
+    if(!txt) throw new Error('接口返回中没有 choices[0].message.content，请确认填写的是 OpenAI 兼容的对话接口');
+    var out=parseAiJson(txt);
+    var prevLv=AI.res? AI.res.level : null;
+    AI.res=out; AI.at=Date.now(); AI.took=Date.now()-t0;
+    AI.model=String(CFG.aiModel); AI.samples=S.hist.t.length; AI.loading=false; AI.err='';
+    renderAI();
+    if(prevLv && out.level!==prevLv && (out.level==='高' || (out.level==='中' && prevLv==='低'))){
+      addEvent(out.level==='高'? 'alarm':'warn', 'AI 研判升级为「'+out.level+'风险」：'+out.summary);
+    }
+  })
+  .catch(function(err){
+    AI.loading=false;
+    AI.err=aiErrText((err&&err.message)||String(err));
+    renderAI();
+  });
+}
+
+function renderAI(){
+  var v=q('#aiVerdict'); if(!v) return;
+  var detail=q('#aiDetail');
+  var fw=q('#aiFindings'), aw=q('#aiActions');
+  if(AI.loading){
+    v.setAttribute('data-l','loading'); detail.setAttribute('data-l','loading');
+    q('#aiLevel').textContent='研判中…'; q('#aiScore').textContent='-- 分'; q('#aiMeter').style.width='';
+    q('#aiSummary').textContent='正在把当前读数、近期统计与事件流发送给 '+CFG.aiModel+' 进行研判…';
+    q('#aiMeta').textContent='POST '+aiEndpoint();
+    q('#aiEmpty').style.display='none'; fw.style.display='none'; aw.style.display='none';
+    return;
+  }
+  if(AI.err){
+    v.setAttribute('data-l','error'); detail.setAttribute('data-l','error');
+    q('#aiLevel').textContent='未能研判'; q('#aiScore').textContent=''; q('#aiMeter').style.width='0%';
+    q('#aiSummary').textContent=AI.err;
+    q('#aiMeta').textContent= aiConfigured()? ('接口 '+aiEndpoint()) : '尚未配置接口';
+    q('#aiEmpty').style.display='none'; fw.style.display='none'; fw.innerHTML='';
+    aw.style.display='none'; q('#aiActionList').innerHTML='';
+    return;
+  }
+  if(AI.res){
+    var r=AI.res, lv=(r.level==='高')? 'high' : ((r.level==='中')? 'mid' : 'low');
+    v.setAttribute('data-l',lv); detail.setAttribute('data-l',lv);
+    q('#aiLevel').textContent=r.level+'风险';
+    q('#aiScore').textContent=r.score+' 分';
+    q('#aiMeter').style.width=r.score+'%';
+    q('#aiSummary').textContent=r.summary||'（AI 未给出结论摘要）';
+    q('#aiMeta').textContent='模型 '+AI.model+' · '+hms(new Date(AI.at))+' · 耗时 '+(AI.took/1000).toFixed(1)+'s · 依据 '+AI.samples+' 个历史样本';
+    q('#aiEmpty').style.display='none';
+    if(r.findings.length){
+      fw.style.display='grid'; fw.innerHTML='';
+      r.findings.forEach(function(f){
+        var d=document.createElement('div'); d.className='ai-finding';
+        var b=document.createElement('b'); b.textContent=f.title;
+        var p=document.createElement('p'); p.textContent=f.detail||'—';
+        d.appendChild(b); d.appendChild(p);
+        if(f.advice){ var em=document.createElement('em'); em.textContent='建议：'+f.advice; d.appendChild(em); }
+        fw.appendChild(d);
+      });
+    }else{ fw.style.display='none'; fw.innerHTML=''; }
+    if(r.actions.length){
+      aw.style.display='block';
+      var ol=q('#aiActionList'); ol.innerHTML='';
+      r.actions.forEach(function(a){ var li=document.createElement('li'); li.textContent=a; ol.appendChild(li); });
+    }else{ aw.style.display='none'; q('#aiActionList').innerHTML=''; }
+    return;
+  }
+  v.setAttribute('data-l','idle'); detail.setAttribute('data-l','idle');
+  q('#aiLevel').textContent='待研判'; q('#aiScore').textContent='-- 分'; q('#aiMeter').style.width='0%';
+  q('#aiSummary').textContent='点击「立即研判」，AI 会结合实时读数、阈值和最近事件给出风险结论与处置建议。首次使用请先在「设置 → AI 智能研判」中填入接口与 API Key。';
+  q('#aiMeta').textContent='尚未调用';
+  q('#aiEmpty').style.display='block'; fw.style.display='none'; aw.style.display='none';
+}
+
+q('#aiRun').onclick=function(){ runAiAnalysis(true); };
+q('#aiSetBtn').onclick=openDrawer;
+q('#aiAuto').onchange=function(){
+  CFG.aiAuto=!!this.checked; saveCfg(); AI.lastRun=0;
+  if(CFG.aiAuto) runAiAnalysis(false);
+};
+qa('#aiPresets [data-ai]').forEach(function(btn){
+  btn.onclick=function(){
+    var p=AI_PRESETS[btn.getAttribute('data-ai')]; if(!p) return;
+    q('#cfgAiUrl').value=p.url; q('#cfgAiModel').value=p.model;
+    var m=q('#aiTestMsg'); if(m){ m.className='ai-msg'; m.textContent=''; m.style.display='none'; }
+  };
+});
+q('#aiTest').onclick=function(){
+  var url=q('#cfgAiUrl').value.trim(), key=q('#cfgAiKey').value.trim(), model=q('#cfgAiModel').value.trim();
+  var box=q('#aiTestMsg');
+  if(!url||!key||!model){ box.className='ai-msg bad'; box.textContent='请先填写接口地址、API Key 和模型名称再测试。'; return; }
+  if(!/\/chat\/completions\/?$/.test(url)) url=url.replace(/\/+$/,'')+'/chat/completions';
+  box.className='ai-msg'; box.style.display='block'; box.textContent='正在测试 '+url+' …';
+  var t0=Date.now();
+  fetch(url,{ method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+    body:JSON.stringify({ model:model, stream:false, max_tokens:8, messages:[{role:'user', content:'只回复两个字：正常'}] }) })
+  .then(function(r){
+    if(!r.ok){ return r.text().then(function(t){ throw new Error('HTTP '+r.status+' · '+String(t||'').replace(/\s+/g,' ').slice(0,120)); }); }
+    return r.json();
+  })
+  .then(function(j){
+    var m=j && j.choices && j.choices[0] && j.choices[0].message;
+    if(!m) throw new Error('返回格式不是 OpenAI 兼容的 chat/completions');
+    box.className='ai-msg ok';
+    box.textContent='接口连通 · 模型响应正常（'+(Date.now()-t0)+'ms）：'+(String(m.content||'').trim().slice(0,30)||'（空回复）')+'。测试用的是输入框当前值，别忘了点「保存并重连」保存。';
+  })
+  .catch(function(e){
+    box.className='ai-msg bad';
+    box.textContent=aiErrText((e&&e.message)||String(e));
+  });
+};
+
+setInterval(function(){
+  if(CFG.aiAuto && aiConfigured() && !AI.loading && S.lastAt && Date.now()-S.lastAt<20000 && Date.now()-AI.lastRun>=(CFG.aiEvery||60)*1000){
+    runAiAnalysis(false);
+  }
+},4000);
+
 /* ============ 侧栏导航 ============ */
 qa('#nav a').forEach(function(a){
   a.addEventListener('click',function(e){
@@ -1371,6 +1734,8 @@ qa('#nav a').forEach(function(a){
 
 /* ============ 启动 ============ */
 q('#camUrl').value=CFG.cam;
+q('#aiAuto').checked=!!CFG.aiAuto;
+renderAI();
 renderAll();
 addEvent('info','大屏已就绪，正在建立 MQTT 连接…');
 connect();
