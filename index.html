@@ -3022,7 +3022,9 @@ function renderOverview(){
 
 function renderOvAlerts(){
   var box=q('#ovAlerts'); if(!box) return;
-  var items=S.evLog.slice(0,4);
+  var allEv=S.evLog||[];
+  var hotEv=allEv.filter(function(e){ return e.l==='alarm'||e.l==='warn'; });
+  var items=(hotEv.length>=3? hotEv : hotEv.concat(allEv.filter(function(e){ return e.l!=='alarm'&&e.l!=='warn'; }))).slice(0,4);
   if(!items.length){
     box.innerHTML='<div class="ovempty">暂无告警<br>设备上报后自动显示</div>';
     return;
