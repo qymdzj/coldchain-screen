@@ -978,6 +978,95 @@ body{background:linear-gradient(180deg,#061226 0%,#051029 55%,#040c1e 100%)}
   .vd-chartbox canvas{height:120px}
 }
 
+/* ---------- v5.3 多车筛选 / 账号 ---------- */
+.fsel.clickable{cursor:pointer;user-select:none;transition:.16s}
+.fsel.clickable:hover{background:rgba(22,60,124,.85);border-color:rgba(105,185,255,.55);color:#fff}
+.fsel .flt-txt{display:inline-block;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.fsel.sm .flt-txt{max-width:120px}
+button.fsel{font-family:inherit;line-height:1;appearance:none}
+.fsel:focus-visible{outline:2px solid rgba(80,190,255,.65);outline-offset:1px}
+.fmenu{position:fixed;z-index:400;background:linear-gradient(180deg,#0d2a58 0%,#081d40 100%);border:1px solid rgba(88,165,255,.42);border-radius:10px;
+  box-shadow:0 16px 40px rgba(0,0,0,.55);padding:5px;max-height:min(360px,70vh);overflow-y:auto}
+.fmi{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:#CFE1FB;font:inherit;font-size:12.5px;
+  padding:8px 9px;border-radius:7px;cursor:pointer;text-align:left;white-space:nowrap}
+.fmi:hover{background:rgba(64,150,255,.16);color:#fff}
+.fmi.on{background:rgba(45,130,255,.22);color:#fff;font-weight:600}
+.fmi .fml{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}
+.fmi em{font-style:normal;font-size:10.5px;color:#7f9ec8;flex:0 0 auto}
+.fmi b{color:#4fd0ff;font-size:11px;flex:0 0 auto}
+.fmdot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:#7f9ec8}
+.fmdot.ok{background:#2ce6a0;box-shadow:0 0 6px #2ce6a0}
+.fmdot.warn{background:#ffb648;box-shadow:0 0 6px #ffb648}
+.fmdot.bad{background:#ff5566;box-shadow:0 0 6px #ff5566}
+.fmdot.off{background:#5f7ca6}
+.vsel{font-family:inherit;cursor:pointer;color:#CFE1FB;line-height:1}
+.view .chip.vsel:hover{border-color:rgba(105,185,255,.55);color:#fff;background:rgba(20,56,116,.8)}
+.vs-caret{font-style:normal;font-size:10px;color:#7fa3d2;margin-left:1px}
+.ovmap .mk.hid{display:none}
+.ovmap .mk.cur:not(.sel) .halo{animation:none;transform:scale(1.26);fill:rgba(56,200,255,.42)}
+.ovmap .mk.cur:not(.sel) .mklabel{fill:#9fe2ff}
+.otab tbody tr.cur td{background:rgba(56,170,255,.10)}
+.otab tbody tr.cur td:first-child{box-shadow:inset 3px 0 0 #38c8ff}
+.otab tbody tr.sel td{background:rgba(64,150,255,.14)}
+
+/* 账号按钮 */
+.top .acct-btn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 4px 0 0;border:0;background:transparent;color:#BFD5F3;font:inherit;font-size:12.5px;cursor:pointer;border-radius:99px}
+.top .acct-btn:hover{color:#fff}
+.top .acct-btn .avatar{width:32px;height:32px;font-size:12px;display:grid;flex:0 0 auto;border:0;padding:0;
+  box-shadow:0 0 0 2px rgba(79,170,255,.25);transition:.18s}
+.top .acct-btn.on .avatar{box-shadow:0 0 0 2px rgba(44,230,160,.6),0 0 12px rgba(44,230,160,.35)}
+.top .acct-btn:hover .avatar{box-shadow:0 0 0 2px rgba(79,190,255,.65)}
+.acct-txt{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1}
+.top .acct-btn.on .acct-txt{color:#7ff0c6}
+
+/* 账号弹窗 */
+#acctWrap{position:fixed;inset:0;z-index:300;display:none}
+#acctWrap.on{display:block}
+.acct-mask{position:absolute;inset:0;background:rgba(2,8,20,.66);backdrop-filter:blur(4px)}
+.acct-modal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:376px;max-width:calc(100vw - 28px);max-height:calc(100vh - 32px);overflow-y:auto;
+  background:linear-gradient(180deg,#0d2856 0%,#081a3c 100%);border:1px solid rgba(88,165,255,.42);border-radius:16px;padding:20px 20px 16px;
+  box-shadow:0 28px 70px rgba(0,0,0,.65),inset 0 1px 0 rgba(150,205,255,.12);animation:acIn .22s ease}
+@keyframes acIn{from{opacity:0;transform:translate(-50%,-46%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.acct-x{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:8px;border:1px solid rgba(90,150,255,.25);background:rgba(12,34,74,.6);color:#b6cdea;font-size:12px;cursor:pointer}
+.acct-x:hover{color:#fff}
+.acct-hd{display:flex;align-items:center;gap:11px;margin-bottom:16px;padding-right:30px}
+.acct-logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:18px;font-weight:800;color:#041226;background:linear-gradient(160deg,#5bd2ff,#2b6bff);flex:0 0 auto;box-shadow:0 0 16px rgba(56,160,255,.35)}
+.acct-logo.big{width:50px;height:50px;font-size:21px;border-radius:14px}
+.acct-hd b{display:block;font-size:16px;color:#F2F8FF}
+.acct-hd small{display:block;font-size:11px;color:#7f9cc4;margin-top:2px}
+.acct-tabs{display:flex;gap:6px;background:rgba(4,18,44,.6);padding:4px;border-radius:9px;border:1px solid rgba(84,150,250,.16);margin-bottom:14px}
+.acct-tabs button{flex:1;height:30px;border:0;border-radius:6px;background:transparent;color:#8faad0;font:inherit;font-size:12.5px;cursor:pointer}
+.acct-tabs button.on{background:rgba(48,130,255,.24);color:#fff;font-weight:600}
+#acctForm label{display:block;font-size:11.5px;color:#8CACD2;margin:11px 0 6px;letter-spacing:.3px}
+#acctForm input{width:100%;height:36px;border-radius:9px;border:1px solid rgba(84,150,250,.26);background:rgba(4,20,48,.7);color:#EAF4FF;padding:0 11px;font:inherit;font-size:13px;outline:none}
+#acctForm input:focus{border-color:rgba(80,185,255,.7);box-shadow:0 0 0 2px rgba(56,150,255,.16)}
+.acct-roles{display:flex;gap:8px}
+.acct-roles button{flex:1;height:32px;border-radius:8px;border:1px solid rgba(84,150,250,.26);background:rgba(4,20,48,.55);color:#A9C2E2;font:inherit;font-size:12px;cursor:pointer}
+.acct-roles button.on{border-color:rgba(80,185,255,.65);background:rgba(48,130,255,.22);color:#fff;font-weight:600}
+.acct-err{min-height:18px;margin-top:9px;font-size:11.5px;line-height:1.5;color:#7f9cc4}
+.acct-err.bad{color:#ff7a88}
+.acct-submit{width:100%;height:36px;margin-top:8px;font-size:13px}
+.acct-card{display:flex;align-items:center;gap:12px;padding:12px;border-radius:11px;border:1px solid rgba(84,150,250,.2);background:rgba(255,255,255,.035);margin-bottom:10px}
+.acct-card b{display:block;font-size:15px;color:#F2F8FF;word-break:break-all}
+.acct-card small{display:block;font-size:11.5px;color:#2ce6a0;margin-top:2px}
+.acct-meta{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#8faad0;margin-bottom:14px}
+.acct-meta span{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(84,150,250,.12)}
+.acct-meta b{color:#CFE3FF;font-weight:600}
+.acct-note{font-size:10.5px;line-height:1.65;color:#6383ae;margin-top:14px;padding-top:10px;border-top:1px dashed rgba(90,150,255,.18)}
+@media (max-width:760px){
+  .top .acct-btn .avatar{display:grid}
+  .top .acct-btn{padding:0}
+  .top .acct-txt{display:none}
+  .acct-modal{padding:18px 16px 14px}
+}
+@media (max-width:520px){
+  .top{padding-left:14px;padding-right:14px;gap:8px}
+  .fsel .flt-txt{max-width:76px}
+}
+/* v5.3 手机端：KPI 卡片内的说明文字较长，隐藏副文案避免被裁切 */
+@media (max-width:640px){
+  .ovk .d{display:none}
+}
 </style>
 </head>
 <body>
@@ -1084,10 +1173,10 @@ body{background:linear-gradient(180deg,#061226 0%,#051029 55%,#040c1e 100%)}
   <div class="main">
     <header class="top">
       <div class="filters">
-        <span class="fsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>全国<i class="car">▾</i></span>
-        <span class="fsel">近24小时<i class="car">▾</i></span>
-        <span class="fsel">全部车辆<i class="car">▾</i></span>
-        <span class="fsel">全部状态<i class="car">▾</i></span>
+        <span class="fsel clickable" id="fltRegion" role="button" tabindex="0" title="按区域筛选"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg><span class="flt-txt" id="fltRegionTxt">全国</span><i class="car">▾</i></span>
+        <span class="fsel clickable" id="fltTime" role="button" tabindex="0" title="按时间范围筛选"><span class="flt-txt" id="fltTimeTxt">近24小时</span><i class="car">▾</i></span>
+        <span class="fsel clickable" id="fltVeh" role="button" tabindex="0" title="选择车辆"><span class="flt-txt" id="fltVehTxt">全部车辆</span><i class="car">▾</i></span>
+        <span class="fsel clickable" id="fltStatus" role="button" tabindex="0" title="按状态筛选"><span class="flt-txt" id="fltStatusTxt">全部状态</span><i class="car">▾</i></span>
       </div>
       <div class="spacer"></div>
       <div class="hstat" id="netPill" data-s="idle"><span class="dot"></span><span id="netTxt">未连接</span></div>
@@ -1096,7 +1185,9 @@ body{background:linear-gradient(180deg,#061226 0%,#051029 55%,#040c1e 100%)}
       <button class="btn ghost sm" id="btnConn" title="重新连接 MQTT">连接</button>
       <button class="btn ghost sm" id="btnDemo" title="演示数据（非真实读数）">演示</button>
       <button class="btn ghost sm" id="btnSet" title="连接与阈值设置">设置</button>
-      <div class="avatar">冷</div>
+      <button class="acct-btn" id="btnAcct" type="button" title="登录 / 注册账号">
+        <span class="avatar" id="acctAvatar">冷</span><span class="acct-txt" id="acctTxt">登录</span>
+      </button>
     </header>
 
     <main class="views">
@@ -1205,7 +1296,7 @@ body{background:linear-gradient(180deg,#061226 0%,#051029 55%,#040c1e 100%)}
                 温度趋势分析
               </h2>
               <div class="spacer"></div>
-              <span class="fsel sm">近24小时<i class="car">▾</i></span>
+              <span class="fsel sm clickable" id="ovTimeSel" role="button" tabindex="0" title="切换趋势时间范围"><span class="flt-txt" id="ovTimeTxt">近24小时</span><i class="car">▾</i></span>
             </div>
             <div class="olegend">
               <span><i class="sw-line"></i>平均温度</span>
@@ -1252,7 +1343,9 @@ body{background:linear-gradient(180deg,#061226 0%,#051029 55%,#040c1e 100%)}
           <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="13" height="11" rx="2.4"/><path d="M15.5 10.5l5-2.6v8.2l-5-2.6z"/></svg>实时监控</h2>
           <em>LIVE MONITOR</em>
           <div class="spacer"></div>
-          <div class="chip" id="devPill"><span class="dot" style="background:#38c8ff"></span><span id="devTxt">设备 --</span></div>
+          <button class="chip vsel clickable" id="devPill" type="button" title="点击切换要查看的车辆">
+            <span class="dot" id="devDot" style="background:#38c8ff"></span><span id="devTxt">车辆 --</span><i class="vs-caret">▾</i>
+          </button>
           <div class="chip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4v10.5a3.5 3.5 0 1 1-4 0V4a2 2 0 0 1 4 0z"/></svg>
             <span id="chipRange">温度阈值 --</span>
@@ -1397,7 +1490,8 @@ body{background:linear-gradient(180deg,#061226 0%,#051029 55%,#040c1e 100%)}
           <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.6"/></svg>定位监控</h2>
           <em>GPS / BEIDOU POSITIONING</em>
           <div class="spacer"></div>
-          <span class="fsel sm">定位模块 ATGM336H / NEO-6M<i class="car">▾</i></span>
+          <span class="fsel sm clickable" id="locVehSel" role="button" tabindex="0" title="切换要查看定位的车辆"><span class="flt-txt" id="locVehTxt">车辆：--</span><i class="car">▾</i></span>
+          <em>ATGM336H / NEO-6M</em>
         </div>
         <div class="loc-grid">
           <section class="ocard mapc loc-map">
@@ -1478,7 +1572,7 @@ body{background:linear-gradient(180deg,#061226 0%,#051029 55%,#040c1e 100%)}
           <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7h11v9h-11z"/><path d="M13.5 10h4l3.2 3.2V16h-7.2z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>运输任务</h2>
           <em>TRANSPORT TASKS</em>
           <div class="spacer"></div>
-          <span class="fsel sm">全部状态<i class="car">▾</i></span>
+          <span class="fsel sm clickable" id="taskStatusSel" role="button" tabindex="0" title="按状态筛选运输任务"><span class="flt-txt" id="taskStatusTxt">全部状态</span><i class="car">▾</i></span>
         </div>
         <div class="grid">
           <section class="ocard ovtasks span12" style="min-height:0">
@@ -1546,6 +1640,9 @@ body{background:linear-gradient(180deg,#061226 0%,#051029 55%,#040c1e 100%)}
           <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/></svg>设备管理</h2>
           <em>DEVICES &amp; SENSORS</em>
           <div class="spacer"></div>
+          <button class="chip vsel clickable" id="devVehSel" type="button" title="点击切换要查看的设备/车辆">
+            <span class="dot" style="background:#38c8ff"></span><span id="devVehTxt">车辆 --</span><i class="vs-caret">▾</i>
+          </button>
           <button class="btn primary sm" id="btnSet2">打开设置</button>
         </div>
         <div class="grid">
@@ -1755,6 +1852,7 @@ body{background:linear-gradient(180deg,#061226 0%,#051029 55%,#040c1e 100%)}
 <aside class="drawer" id="drawer">
   <h3>连接与阈值</h3>
   <div class="sub">配置保存在本机浏览器，刷新不丢</div>
+  <div class="sub" id="cfgVehNote" style="color:#6fc3ff;margin-top:5px">当前查看：--（在页面顶部「全部车辆」或各视图右上角切换）</div>
 
   <label>MQTT Broker（浏览器必须 wss）</label>
   <input id="cfgBroker" spellcheck="false">
@@ -1798,7 +1896,8 @@ body{background:linear-gradient(180deg,#061226 0%,#051029 55%,#040c1e 100%)}
   <div class="ai-msg" id="aiTestMsg"></div>
 
   <div class="hintbox">
-    板子与网页必须连同一个 broker。板子代码里 <code>MQTT_HOST="broker.emqx.io"</code>、端口 1883；网页填 <code>wss://broker.emqx.io:8084/mqtt</code>。定位模块请把 <code>lat/lon/spd/alt/sats</code> 一并写进 MQTT 的 JSON。
+    板子与网页必须连同一个 broker。板子代码里 <code>MQTT_HOST="broker.emqx.io"</code>、端口 1883；网页填 <code>wss://broker.emqx.io:8084/mqtt</code>。定位模块请把 <code>lat/lon/spd/alt/sats</code> 一并写进 MQTT 的 JSON。<br>
+    <b>多辆车接入：</b>所有车辆共用这一个 Broker 和通配主题 <code>coldchain/+/data</code>，每辆车用不同设备名发布即可（如 <code>coldchain/CAR01/data</code>、<code>coldchain/CAR02/data</code>），页面会自动按车辆区分，并在顶部「全部车辆」或各视图右上角切换查看，无需每辆车单独填 Broker。
   </div>
 
   <div class="foot">
@@ -1851,7 +1950,7 @@ var COL={temp:'#2DE2B8',hum:'#4E9BFF',lux:'#F5B942',tilt:'#A78BFA',red:'#FF5A6A'
 /* 配置 */
 var CFG_KEY='coldchain.dash.v2';
 var DEF={broker:'wss://broker.emqx.io:8084/mqtt',topic:'coldchain/+/data',cam:'',
-         tLow:15,tHigh:20,luxDark:150,tiltWarn:15,doorAlarm:30,
+         tLow:2,tHigh:8,luxDark:150,tiltWarn:15,doorAlarm:30,
          aiUrl:'https://api.deepseek.com/chat/completions',aiKey:'',aiModel:'deepseek-chat',aiAuto:true,aiEvery:60};
 var CFG=Object.assign({},DEF);
 try{ var raw=localStorage.getItem(CFG_KEY); if(raw) CFG=Object.assign(CFG,JSON.parse(raw)); }catch(e){}
@@ -2135,7 +2234,7 @@ function addEvent(level, text){
   el.className='ev'; el.setAttribute('data-l',level);
   el.innerHTML='<i></i><time>'+hms(new Date())+'</time><p></p>';
   el.querySelector('p').textContent=text;
-  S.evLog.unshift({l:level,t:text,ts:Date.now()});
+  S.evLog.unshift({l:level,t:text,ts:Date.now(),dev:arguments[2]||''});
   if(S.evLog.length>30) S.evLog.pop();
   if(typeof ovOnEvent==='function') ovOnEvent();
   list.insertBefore(el, list.firstChild);
@@ -2228,20 +2327,7 @@ function evaluate(d){
 }
 
 function onData(d, dev){
-  if(!d || typeof d!=='object') return;
-  S.packets++;
-  if(dev) S.dev=dev;
-  S.lastAt=Date.now();
-  S.last=d;
-  if(has(d.up)){
-    if(S.lastUp!==null && d.up>S.lastUp) S.interval=d.up-S.lastUp;
-    S.lastUp=d.up;
-  }
-  pushHist(d);
-  evaluate(d);
-  if(S.packets===1) addEvent('ok','收到首个数据包 · 设备 '+S.dev);
-  ovOnData(d, S.dev);
-  renderAll();
+  if(typeof ovOnPacket==='function'){ ovOnPacket(d, dev); return; }
 }
 
 /* ============ MQTT 连接 ============ */
@@ -2335,29 +2421,7 @@ function toggleDemo(){
   S.demo=!S.demo;
   q('#demoBadge').classList.toggle('on', S.demo);
   q('#btnDemo').classList.toggle('warn', S.demo);
-  if(S.demo){
-    addEvent('warn','已开启演示数据（随机生成，非真实读数）');
-    if(typeof ovSeedDemoAlerts==='function') ovSeedDemoAlerts();
-    var t0=Date.now();
-    S.demoTimer=setInterval(function(){
-      var el=(Date.now()-t0)/1000;
-      var base=CFG.tLow+(CFG.tHigh-CFG.tLow)*0.45;
-      var temp=base+Math.sin(el/14)*1.1+(el>42&&el<52? 3.2:0)+Math.random()*0.12;
-      var door=(el>18&&el<24)?1:0;
-      onData({
-        temp:+temp.toFixed(2),
-        hum:+(58+Math.sin(el/17)*3+(door?8:0)).toFixed(1),
-        lux:+(door? 420+Math.random()*40 : 18+Math.random()*7).toFixed(0),
-        tilt:+(4+Math.sin(el/9)*2+(el>70?14:0)).toFixed(1),
-        imp: el>60? (Math.random()<0.03?1:0):0,
-        door:door, lv:1, up:Math.round(el)
-      },'DEMO');
-    },1000);
-  }else{
-    clearInterval(S.demoTimer); S.demoTimer=null;
-    OV.devices={}; OV.trail=[]; OV.dist=0; OV.trailDev=''; OV.curGps=null;
-    addEvent('info','演示数据已停止');
-  }
+  if(typeof ovOnDemoToggle==='function') ovOnDemoToggle();
 }
 
 /* ============ 设置抽屉 ============ */
@@ -2492,7 +2556,7 @@ function renderSensors(){
 }
 
 /* ============ 总渲染 / 时钟 ============ */
-function renderAll(){ renderKPI(); renderRisk(); drawTrend(); renderSensors(); renderOverview(); }
+function renderAll(){ if(typeof ovSyncS==='function') ovSyncS(); renderKPI(); renderRisk(); drawTrend(); renderSensors(); renderOverview(); }
 
 setInterval(function(){
   q('#clock').textContent=vClock(new Date());
@@ -3821,6 +3885,1107 @@ function ovStart(){
   renderLocate();
   drawOvTrend();
 }
+
+/* ============ v5.3：多车选择 / 四维筛选 / 账号登录 ============ */
+OV.filters={region:'all',time:'24h',veh:'all',status:'all'};
+OV.demoDevs={}; OV.demoStart=0; OV.cfgBak=null; OV.fmenuFor='';
+OV.acctOpen=false; OV.acctMode='login'; OV.acctRole='值班员';
+/* 冷链温度阈值默认 2–8℃：把旧版沿用环境监测的 15–20℃ 旧缓存一次性迁移过来 */
+try{
+  if(CFG.tLow===15 && CFG.tHigh===20 && localStorage.getItem('coldchain.cfg.coldchainV1')!=='1'){
+    CFG.tLow=2; CFG.tHigh=8;
+    localStorage.setItem('coldchain.cfg.coldchainV1','1');
+    if(typeof saveCfg==='function') saveCfg();
+  }
+}catch(e){}
+
+var OV_TIME_OPTS=[
+  {v:'1h',label:'近1小时',ms:3600*1000},
+  {v:'6h',label:'近6小时',ms:6*3600*1000},
+  {v:'24h',label:'近24小时',ms:24*3600*1000},
+  {v:'7d',label:'近7天',ms:7*24*3600*1000}
+];
+var OV_REGIONS=['华北','东北','华东','华中','华南','西南','西北'];
+var OV_PROV_REGION={'北京':'华北','天津':'华北','河北':'华北','山西':'华北','内蒙古':'华北',
+  '辽宁':'东北','吉林':'东北','黑龙江':'东北',
+  '上海':'华东','江苏':'华东','浙江':'华东','安徽':'华东','福建':'华东','江西':'华东','山东':'华东',
+  '河南':'华中','湖北':'华中','湖南':'华中',
+  '广东':'华南','广西':'华南','海南':'华南','香港':'华南','澳门':'华南',
+  '重庆':'西南','四川':'西南','贵州':'西南','云南':'西南','西藏':'西南',
+  '陕西':'西北','甘肃':'西北','青海':'西北','宁夏':'西北','新疆':'西北',
+  '台湾':'华东'};
+var OV_CITY_REGION={'北京':'华北','天津':'华北','上海':'华东','南京':'华东','杭州':'华东','深圳':'华南','广州':'华南','济南':'华东','成都':'西南','武汉':'华中','长沙':'华中','西安':'西北','重庆':'西南'};
+var OV_CITY_PROV={'北京':'北京','上海':'上海','南京':'江苏','杭州':'浙江','深圳':'广东','济南':'山东','广州':'广东','成都':'四川','武汉':'湖北','长沙':'湖南','西安':'陕西','重庆':'重庆'};
+
+function ovProvClean(pn){ return String(pn||'').replace(/(壮族自治区|回族自治区|维吾尔自治区|自治区|特别行政区|省|市)$/,''); }
+function ovTimeOpt(v){ for(var i=0;i<OV_TIME_OPTS.length;i++){ if(OV_TIME_OPTS[i].v===v) return OV_TIME_OPTS[i]; } return OV_TIME_OPTS[2]; }
+function ovTimeLabel(v){ return ovTimeOpt(v).label; }
+function ovTimeMs(){ return ovTimeOpt(OV.filters.time).ms; }
+function ovStatusCodeLabel(c){ return {ok:'正常',warn:'预警',bad:'异常',off:'离线'}[c]||'全部状态'; }
+function ovAllKeys(){ if(S.demo) return OV_FLEET.map(function(v){ return v.plate; }); return Object.keys(OV.devices); }
+function ovGetState(k){ if(!k) return null; return S.demo? OV.demoDevs[k] : OV.devices[k]; }
+function ovVehicleBase(k){ for(var i=0;i<OV_FLEET.length;i++){ if(OV_FLEET[i].plate===k) return OV_FLEET[i]; } return null; }
+function ovVehRegion(k){
+  var st=ovGetState(k);
+  if(S.demo){ return (st&&st.region)||OV_CITY_REGION[(ovVehicleBase(k)||{}).from]||'华东'; }
+  if(!st || st.lat===null || st.lat===undefined || st.lon===null || st.lon===undefined) return '未知';
+  var pn=ovProvClean(ovNearestProvince(st.lat,st.lon));
+  return OV_PROV_REGION[pn]||'其他';
+}
+function ovVehStatus(k){
+  var st=ovGetState(k);
+  if(!st || !st.at) return {code:'off',text:'离线',disp:'离线',cls:'off'};
+  var now=Date.now();
+  if(!S.demo && now-st.at>20000) return {code:'off',text:'离线',disp:'离线',cls:'off'};
+  var d=st.d||{};
+  var t=ovNum(d,['temp']), door=ovNum(d,['door']), tilt=ovNum(d,['tilt']), lux=ovNum(d,['lux']);
+  var badT = t!==null && (t<CFG.tLow || t>CFG.tHigh);
+  var wDoor = door===1;
+  var wTilt = tilt!==null && Math.abs(tilt)>CFG.tiltWarn;
+  var wLux = door===0 && lux!==null && lux>CFG.luxDark;
+  if(badT) return {code:'bad',text:'异常',disp:'异常',cls:'bad'};
+  if(wDoor || wTilt || wLux || (S.demo && st.warnFlag)) return {code:'warn',text:'预警',disp:'预警',cls:'warn'};
+  return {code:'ok',text:'正常',disp:S.demo?'运输中':'监测中',cls:'ok'};
+}
+function ovKeyPass(k, ignoreVeh){
+  var f=OV.filters;
+  if(!ignoreVeh && f.veh!=='all' && k!==f.veh) return false;
+  if(f.region!=='all' && ovVehRegion(k)!==f.region) return false;
+  if(f.status!=='all' && ovVehStatus(k).code!==f.status) return false;
+  return true;
+}
+function ovKeyVisible(k){ return ovKeyPass(k,false); }
+function ovVisibleKeys(){ return ovAllKeys().filter(ovKeyVisible); }
+function ovActiveKey(){
+  var f=OV.filters;
+  if(f.veh!=='all' && ovGetState(f.veh)) return f.veh;
+  var v=ovVisibleKeys();
+  return v.length? v[0] : null;
+}
+function ovActiveTitle(k){
+  if(!k) return '未选择车辆';
+  return S.demo? ('车辆 '+k) : ('设备 '+k);
+}
+function ovSliceHist(hist){
+  var out={t:[],temp:[],hum:[],lux:[],tilt:[]};
+  if(!hist||!hist.t) return out;
+  var cut=Date.now()-ovTimeMs();
+  for(var i=0;i<hist.t.length;i++){
+    if(hist.t[i]>=cut){
+      out.t.push(hist.t[i]); out.temp.push(hist.temp[i]); out.hum.push(hist.hum[i]); out.lux.push(hist.lux[i]); out.tilt.push(hist.tilt[i]);
+    }
+  }
+  return out;
+}
+
+/* ---------- 把「当前查看的车辆」同步到旧版单设备状态 S，KPI / 风险环 / 传感器 / AI 全部跟着切 ---------- */
+function ovSyncS(){
+  var key=ovActiveKey();
+  var st=key? ovGetState(key):null;
+  S.dev=key||'--';
+  if(st){
+    S.last=st.d||{};
+    S.lastAt=st.at||0;
+    S.hist=ovSliceHist(st.hist);
+    S.packets=st.packets||0;
+    S.interval=st.interval;
+    S.level=st.level||0;
+    S.doorSince=st.doorSince||0;
+    S.lastUp=st.lastUp;
+  }else{
+    S.last={}; S.lastAt=0;
+    S.hist={t:[],temp:[],hum:[],lux:[],tilt:[]};
+    S.packets=0; S.interval=null; S.level=0; S.doorSince=0; S.lastUp=null;
+  }
+}
+/* 风险环仍以温度合规率填环，但副标题说明当前主导风险（车门/定位），避免「100% 正常」却车门开启的误读 */
+var _ovRenderRisk0 = renderRisk;
+renderRisk = function(){
+  _ovRenderRisk0();
+  var ak=ovActiveKey(), st=ak? ovGetState(ak):null, rs=q('#ringSub');
+  if(!rs || !st) return;
+  var d=st.d||{}, lvl=S.level||0;
+  var tempBad=has(d.temp) && (d.temp<CFG.tLow || d.temp>CFG.tHigh);
+  var tempTxt=has(d.temp) ? (tempBad?'温度超限':'温度达标') : '温度未上报';
+  if(lvl>=2 && !tempBad){
+    /* 非温度类风险：环心显示风险等级，下方写主导原因，副标题说明温度本身达标 */
+    var rn=q('#ringNum'), rl=q('#ringLv');
+    var door=ovNum(d,['door']);
+    var reason = door===1? (lvl>=3?'车门开启超时':'车门开启中') : ((S.demo && st.warnFlag)?'定位信号偏弱':'设备异常');
+    if(rn) rn.textContent = (door===1 && lvl>=3)? '超时' : (lvl>=3?'报警':'预警');
+    if(rl) rl.textContent = reason;
+    rs.textContent = tempTxt;
+  }else if(ovNum(d,['door'])===1){
+    rs.textContent = '车门开启中 · '+tempTxt;
+  }
+};
+
+/* ---------- 顶部四个筛选下拉 + 视图内车辆/时间/状态下拉 ---------- */
+function ovMenuClose(){ var m=q('#fmenu'); if(m && m.parentNode) m.parentNode.removeChild(m); OV.fmenuFor=''; }
+function ovRegionItems(){
+  var keys=ovAllKeys(), cnt={};
+  keys.forEach(function(k){ var r=ovVehRegion(k); cnt[r]=(cnt[r]||0)+1; });
+  var arr=[{v:'all',label:'全国',sub:keys.length+' 辆'}];
+  OV_REGIONS.forEach(function(r){ arr.push({v:r,label:r,sub:(cnt[r]||0)+' 辆'}); });
+  return arr;
+}
+function ovTimeItems(){ return OV_TIME_OPTS.map(function(o){ return {v:o.v,label:o.label}; }); }
+function ovVehItems(){
+  var keys=ovAllKeys();
+  var arr=[{v:'all',label:'全部车辆',sub:keys.length+' 辆'}];
+  keys.forEach(function(k){
+    var stt=ovVehStatus(k);
+    arr.push({v:k,label:(S.demo? k : '设备 '+k),sub:stt.text,cls:stt.cls});
+  });
+  return arr;
+}
+function ovStatusItems(){
+  var keys=ovAllKeys(), cnt={ok:0,warn:0,bad:0,off:0};
+  keys.forEach(function(k){ cnt[ovVehStatus(k).code]++; });
+  return [{v:'all',label:'全部状态',sub:keys.length+' 辆'},
+    {v:'ok',label:'正常',sub:cnt.ok+' 辆',cls:'ok'},
+    {v:'warn',label:'预警',sub:cnt.warn+' 辆',cls:'warn'},
+    {v:'bad',label:'异常',sub:cnt.bad+' 辆',cls:'bad'},
+    {v:'off',label:'离线',sub:cnt.off+' 辆',cls:'off'}];
+}
+function ovMenuShow(btn, items, cur, onPick, fid){
+  ovMenuClose();
+  OV.fmenuFor=fid||'';
+  var m=document.createElement('div'); m.className='fmenu'; m.id='fmenu'; m.setAttribute('data-for', fid||'');
+  items.forEach(function(it){
+    var b=document.createElement('button'); b.type='button';
+    b.className='fmi'+(String(it.v)===String(cur)?' on':'');
+    b.setAttribute('data-v', it.v);
+    var dot=it.cls? '<i class="fmdot '+it.cls+'"></i>' : '';
+    b.innerHTML='<span class="fml">'+dot+ovEsc(it.label)+'</span>'
+      + ((it.sub!==undefined && it.sub!==null && it.sub!=='')? '<em>'+ovEsc(it.sub)+'</em>':'')
+      + (String(it.v)===String(cur)? '<b>✓</b>':'');
+    b.addEventListener('click', function(ev){ ev.stopPropagation(); ovMenuClose(); onPick(it.v); });
+    m.appendChild(b);
+  });
+  document.body.appendChild(m);
+  var r=btn.getBoundingClientRect();
+  var mw=Math.min(248, Math.max(150, window.innerWidth-16));
+  m.style.width=mw+'px';
+  var left=Math.max(8, Math.min(r.left, window.innerWidth-mw-8));
+  m.style.left=left+'px';
+  m.style.top=(r.bottom+6)+'px';
+  var mh=m.offsetHeight||200;
+  if(r.bottom+22+mh>window.innerHeight-8) m.style.top=Math.max(8, r.top-6-mh)+'px';
+}
+function ovOpenFilter(btn, kind, fid){
+  if(OV.fmenuFor===fid && q('#fmenu')){ ovMenuClose(); return; }
+  var items = kind==='region'? ovRegionItems() : kind==='time'? ovTimeItems() : kind==='veh'? ovVehItems() : ovStatusItems();
+  ovMenuShow(btn, items, OV.filters[kind], function(val){ ovSetFilter(kind,val); }, fid);
+}
+function ovSetFilter(kind,val){
+  OV.filters[kind]=val;
+  if(kind==='veh' && val!=='all'){ OV.filters.region='all'; OV.filters.status='all'; }
+  if(kind==='region' || kind==='status'){
+    var f=OV.filters;
+    if(f.veh!=='all' && !ovKeyPass(f.veh,true)) f.veh='all';
+  }
+  ovAfterFilter();
+}
+function ovAfterFilter(){
+  if(OV.filters.veh!=='all' && !ovKeyVisible(OV.filters.veh)) OV.filters.veh='all';
+  if(OV.vdKey && !ovKeyVisible(OV.vdKey)) ovCloseVd();
+  ovSyncS();
+  try{ renderAll(); }catch(e){}
+  ovRenderMaps();
+  try{ drawOvTrend(); }catch(e){}
+  if(OV.view==='locate') renderLocate();
+  if(OV.vdKey) ovRefreshVd();
+}
+function ovBindFilterEl(el, kind, fid){
+  if(!el) return;
+  el.classList.add('clickable');
+  var open=function(e){ if(e){ e.preventDefault(); e.stopPropagation(); } ovOpenFilter(el,kind,fid); };
+  el.addEventListener('click', open);
+  el.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' '){ open(e); } });
+}
+function ovInitFilters(){
+  ovBindFilterEl(q('#fltRegion'),'region','fltRegion');
+  ovBindFilterEl(q('#fltTime'),'time','fltTime');
+  ovBindFilterEl(q('#fltVeh'),'veh','fltVeh');
+  ovBindFilterEl(q('#fltStatus'),'status','fltStatus');
+  ovBindFilterEl(q('#ovTimeSel'),'time','ovTimeSel');
+  ovBindFilterEl(q('#taskStatusSel'),'status','taskStatusSel');
+  ovBindFilterEl(q('#devPill'),'veh','devPill');
+  ovBindFilterEl(q('#devVehSel'),'veh','devVehSel');
+  ovBindFilterEl(q('#locVehSel'),'veh','locVehSel');
+  document.addEventListener('click', function(e){
+    var m=q('#fmenu'); if(!m) return;
+    if(e.target && e.target.closest && e.target.closest('#fmenu')) return;
+    ovMenuClose();
+  });
+  window.addEventListener('resize', ovMenuClose);
+  window.addEventListener('scroll', function(){ if(q('#fmenu')) ovMenuClose(); }, true);
+}
+function ovSyncHeaders(){
+  var f=OV.filters, ak=ovActiveKey();
+  function set(id,t){ var e=q('#'+id); if(e) e.textContent=t; }
+  set('fltRegionTxt', f.region==='all'? '全国' : f.region);
+  set('fltTimeTxt', ovTimeLabel(f.time));
+  set('ovTimeTxt', ovTimeLabel(f.time));
+  set('fltVehTxt', f.veh==='all'? '全部车辆' : (S.demo? f.veh : '设备 '+f.veh));
+  set('fltStatusTxt', f.status==='all'? '全部状态' : ovStatusCodeLabel(f.status));
+  set('taskStatusTxt', f.status==='all'? '全部状态' : ovStatusCodeLabel(f.status));
+  set('devTxt', ovActiveTitle(ak));
+  set('devVehTxt', ovActiveTitle(ak));
+  set('locVehTxt', ak? ((S.demo?'车辆：':'设备：')+ak) : '车辆：--');
+  var dot=q('#devDot');
+  if(dot){ var stt=ak? ovVehStatus(ak) : null; dot.style.background=!stt?'#5b789f':(stt.code==='bad'?'#ff5a6a':(stt.code==='warn'?'#ffb648':(stt.code==='off'?'#5b789f':'#2ce6a0'))); }
+  var cq=q('#cfgVehNote');
+  if(cq) cq.textContent='当前查看：'+(ak? ovActiveTitle(ak):'--')+'（在顶部「全部车辆」或各视图右上角切换）';
+}
+
+/* ---------- 多设备数据入口 ---------- */
+function ovEvalDevice(key, st, d, opts){
+  var issues=[], codes=[], lv=1, lab=key;
+  function push(code, needLv, text){ codes.push(code); if(needLv>lv) lv=needLv; issues.push(text); }
+  if(S.demo && st.warnFlag) lv=Math.max(lv,2);
+  if(has(d.temp)){
+    if(d.temp>CFG.tHigh) push('T_HIGH',3,'厢内温度 '+num(d.temp,1)+'℃ 高于上限 '+CFG.tHigh.toFixed(1)+'℃');
+    else if(d.temp<CFG.tLow) push('T_LOW',3,'厢内温度 '+num(d.temp,1)+'℃ 低于下限 '+CFG.tLow.toFixed(1)+'℃');
+  }
+  if(d.door===1){
+    if(!st.doorSince) st.doorSince=Date.now();
+    var sec=(Date.now()-st.doorSince)/1000;
+    if(sec>CFG.doorAlarm){ push('DOOR_ALARM',3,'车门开启 '+Math.floor(sec)+'s，超过 '+CFG.doorAlarm+'s'); }
+    else lv=Math.max(lv,2);
+  }else{ st.doorSince=0; }
+  if(has(d.tilt) && Math.abs(d.tilt)>CFG.tiltWarn) push('TILT',2,'箱体倾角 '+num(d.tilt,1)+'°，超过 '+CFG.tiltWarn+'°');
+  if(d.door===0 && has(d.lux) && d.lux>CFG.luxDark) push('LEAK',2,'舱门关闭但光照 '+num(d.lux,0)+'lx，疑似漏光');
+  if(has(d.door) && st.prevDoor!==null && st.prevDoor!==undefined && st.prevDoor!==d.door){
+    if(!opts.initial) addEvent(d.door===1?'warn':'ok', '['+lab+'] '+(d.door===1?'车门被打开':'车门已关闭，恢复密封'), key);
+  }
+  if(has(d.door)) st.prevDoor=d.door;
+  /* 用稳定的问题类型编号做签名：温度/秒数轻微变化不会反复刷同一条告警 */
+  var sig=codes.join('|');
+  if(!opts.initial && sig!==st.issueSig){
+    if(sig) addEvent(lv>=3?'alarm':'warn', '['+lab+'] '+issues[0]+(issues.length>1? '（另有 '+(issues.length-1)+' 项异常）':''), key);
+    else if(st.level>=2) addEvent('ok', '['+lab+'] 异常解除，状态恢复正常', key);
+  }
+  st.issueSig=sig;
+  st.level=lv;
+}
+function ovIngest(d, key, opts){
+  opts=opts||{};
+  var store=opts.demo? OV.demoDevs : OV.devices;
+  var st=store[key];
+  if(!st){
+    st=store[key]={lat:null,lon:null,spd:null,alt:null,sats:null,at:0,cityFrom:null,cityNow:null,gpsOk:false,
+      d:{},packets:0,count:0,hist:{t:[],temp:[],hum:[],lux:[],tilt:[]},lastUp:null,interval:null,
+      level:0,issueSig:'',doorSince:0,prevDoor:null,trail:[],dist:0,region:null};
+  }
+  var now=Date.now();
+  st.at=now; st.d=d;
+  st.packets=(st.packets||0)+1; st.count=st.packets;
+  var hh=st.hist||(st.hist={t:[],temp:[],hum:[],lux:[],tilt:[]});
+  hh.t.push(now);
+  ['temp','hum','lux','tilt'].forEach(function(kk){ hh[kk].push(ovNum(d,[kk])); });
+  if(hh.t.length>260){ hh.t.shift(); hh.temp.shift(); hh.hum.shift(); hh.lux.shift(); hh.tilt.shift(); }
+  if(has(d.up)){
+    if(st.lastUp!==null && st.lastUp!==undefined && d.up>st.lastUp) st.interval=d.up-st.lastUp;
+    st.lastUp=d.up;
+  }else if(opts.demo){ st.interval=1; }
+  var la=ovNum(d,['lat','latitude','la']), lo=ovNum(d,['lon','lng','longitude','lo']);
+  if(la!==null && lo!==null && Math.abs(la)<=90 && Math.abs(lo)<=180 && !(Math.abs(la)<0.01 && Math.abs(lo)<0.01)){
+    var had=!!st.gpsOk;
+    st.lat=la; st.lon=lo; st.gpsOk=true;
+    var sp=ovNum(d,['spd','speed','vel']); if(sp!==null) st.spd=sp;
+    var al=ovNum(d,['alt','altitude','ele']); if(al!==null) st.alt=al;
+    var sa=ovNum(d,['sats','sat','satellites']); if(sa!==null) st.sats=sa;
+    var nc=ovNearestCity(la,lo);
+    if(nc && !st.cityFrom) st.cityFrom=nc.name;
+    if(nc) st.cityNow=nc.name;
+    var tr=st.trail||(st.trail=[]);
+    var last=tr[tr.length-1];
+    var dk=last? ovHaversine(last.lat,last.lon,la,lo) : 0;
+    if(!last || dk>0.008){
+      if(last && dk>0.01 && dk<5) st.dist=(st.dist||0)+dk;
+      var xy=ovProj(lo,la);
+      tr.push({lat:la,lon:lo,x:xy.x,y:xy.y});
+      if(tr.length>160) tr.shift();
+    }
+    if(!had && !opts.demo && !opts.initial) addEvent('ok','['+key+'] 定位模块已定位：'+la.toFixed(4)+'°, '+lo.toFixed(4)+'°', key);
+  }
+  if(!opts.demo && st.packets===1) addEvent('ok','收到首个数据包 · 设备 '+key, key);
+  ovEvalDevice(key, st, d, opts);
+  if(!opts.silent) ovAfterIngest();
+}
+function ovAfterIngest(){
+  ovSyncS();
+  try{ renderAll(); }catch(e){}
+  var v=OV.view;
+  if(v==='overview'){ ovRenderMaps(); drawOvTrend(); }
+  else if(v==='locate'){ ovRenderMaps(); renderLocate(); }
+  else { ovRenderMaps(); }
+  if(OV.vdKey) ovRefreshVd();
+}
+function ovOnPacket(d, dev){
+  if(S.demo) return;
+  if(!d || typeof d!=='object') return;
+  ovIngest(d, dev||'--', {demo:false, silent:false});
+}
+
+/* ---------- 演示模式：5 辆车各自一条独立数据流 ---------- */
+function ovDemoSeedAlerts(){
+  addEvent('warn','浙A·Q9271 传感器离线（信号丢失约 3 分钟）','浙A·Q9271');
+  addEvent('warn','苏B·K3610 车门开启','苏B·K3610');
+  addEvent('alarm','京A·F7283 厢内温度 9.2℃（高于上限 8.0℃）','京A·F7283');
+}
+function ovDemoLiveData(v,i,el){
+  var ph=i*1.7, temp;
+  if(i===0){ temp=9.2+Math.sin(el/23)*0.16+Math.sin(el/7.1)*0.05; if(temp<8.15) temp=8.15; if(temp>9.8) temp=9.8; }
+  else temp=v.temp+Math.sin(el/29+ph)*0.22+Math.sin(el/11+ph)*0.07;
+  var hum=v.hum+Math.sin(el/31+ph)*2.2;
+  var lux=(i===1||v.door===1)? (415+Math.sin(el/13+ph)*38) : Math.max(3, v.lux+Math.sin(el/19+ph)*3);
+  var tilt=v.tilt+Math.sin(el/17+ph)*0.35;
+  return {temp:+temp.toFixed(2), hum:+hum.toFixed(1), lux:+lux.toFixed(0), tilt:+tilt.toFixed(1), imp:0, door:v.door, lv:1, up:Math.round(el)};
+}
+function ovDemoStep(initial){
+  OV.t=Date.now()/1000;
+  var el=(Date.now()-OV.demoStart)/1000;
+  OV_FLEET.forEach(function(v,i){
+    var st=OV.demoDevs[v.plate]; if(!st) return;
+    var d=ovDemoLiveData(v,i,el);
+    var p=ovFleetPos(i), ll=ovInvProj(p.x,p.y);
+    d.lat=+ll.lat.toFixed(5); d.lon=+ll.lon.toFixed(5);
+    d.spd=Math.max(0, Math.round(v.spd+Math.sin(el/17+i*1.7)*3.5));
+    d.alt=v.alt; d.sats=v.sats;
+    ovIngest(d, v.plate, {demo:true, silent:true, initial:!!initial});
+  });
+}
+function ovDemoSeed(){
+  var now=Date.now(), devs={};
+  OV_FLEET.forEach(function(v,i){
+    var st={key:v.plate, demo:true, at:now, d:{}, packets:0, count:0,
+      hist:{t:[],temp:[],hum:[],lux:[],tilt:[]}, lastUp:null, interval:1,
+      level:0, issueSig:'', doorSince:0, prevDoor:null,
+      lat:null, lon:null, spd:v.spd, alt:v.alt, sats:v.sats, gpsOk:false,
+      cityFrom:v.from, cityNow:v.from, trail:[], dist:0,
+      region:OV_CITY_REGION[v.from]||'华东', warnFlag:(i===2)};
+    for(var h=167; h>=1; h--){
+      var ts=now-h*3600*1000, t;
+      if(i===0){ t=9.15+Math.sin(h/24*Math.PI*2+i)*0.35+Math.sin(h*0.7)*0.12; if(t<8.15) t=8.15; if(t>9.8) t=9.8; }
+      else { t=v.temp+Math.sin(h/24*Math.PI*2+i*1.3)*0.55+Math.sin(h*0.63+i)*0.18; }
+      var hum=Math.max(40, Math.min(70, v.hum+Math.sin(h/24*Math.PI*2+i*0.8)*4));
+      var luxV=(i===1)? (410+Math.sin(h*0.5)*35) : Math.max(5, v.lux+Math.sin(h/24*Math.PI*2+i)*4);
+      var tiltV=v.tilt+Math.sin(h/24*Math.PI*2+i*2)*0.5;
+      st.hist.t.push(ts);
+      st.hist.temp.push(+t.toFixed(2)); st.hist.hum.push(+hum.toFixed(1));
+      st.hist.lux.push(+luxV.toFixed(0)); st.hist.tilt.push(+tiltV.toFixed(1));
+    }
+    devs[v.plate]=st;
+  });
+  OV.demoDevs=devs;
+  ovDemoStep(true);
+}
+function ovOnDemoToggle(){
+  if(OV.vdKey) ovCloseVd();
+  OV.sel=null;
+  if(S.demo){
+    OV.cfgBak={tLow:CFG.tLow,tHigh:CFG.tHigh,luxDark:CFG.luxDark,tiltWarn:CFG.tiltWarn,doorAlarm:CFG.doorAlarm};
+    CFG.tLow=2; CFG.tHigh=8; CFG.luxDark=150; CFG.tiltWarn=15; CFG.doorAlarm=30;
+    OV.demoDevs={}; OV.demoStart=Date.now(); OV.trail=[]; OV.dist=0; OV.trailDev=''; OV.curGps=null;
+    OV.filters.veh='all'; OV.filters.region='all'; OV.filters.status='all';
+    addEvent('warn','已开启演示数据（随机生成，非真实读数）');
+    ovDemoSeedAlerts();
+    ovDemoSeed();
+  }else{
+    if(OV.cfgBak){ CFG.tLow=OV.cfgBak.tLow; CFG.tHigh=OV.cfgBak.tHigh; CFG.luxDark=OV.cfgBak.luxDark; CFG.tiltWarn=OV.cfgBak.tiltWarn; CFG.doorAlarm=OV.cfgBak.doorAlarm; OV.cfgBak=null; }
+    OV.demoDevs={}; OV.demoStart=0; OV.trail=[]; OV.dist=0; OV.trailDev=''; OV.curGps=null;
+    OV.filters.veh='all'; OV.filters.region='all'; OV.filters.status='all';
+    addEvent('info','演示数据已停止');
+  }
+  ovAfterFilter();
+}
+
+/* ---------- 总览 KPI / 告警 / 任务（全部随筛选联动） ---------- */
+function ovCollectTemps(vis){
+  var arr=[];
+  vis.forEach(function(k){
+    var st=ovGetState(k); if(!st||!st.hist) return;
+    var h=ovSliceHist(st.hist);
+    for(var i=0;i<h.temp.length;i++){ if(has(h.temp[i])) arr.push(+h.temp[i]); }
+  });
+  return arr;
+}
+function ovRateSparkArr(vis){
+  var pts=[], cut=Date.now()-ovTimeMs();
+  vis.forEach(function(k){
+    var st=ovGetState(k); if(!st||!st.hist) return;
+    var h=st.hist;
+    for(var i=0;i<h.t.length;i++){ if(h.t[i]>=cut && has(h.temp[i])) pts.push({t:h.t[i], v:+h.temp[i]}); }
+  });
+  if(pts.length<2) return [];
+  pts.sort(function(a,b){ return a.t-b.t; });
+  var n=Math.min(24, pts.length), out=[], sz=pts.length/n;
+  for(var b=0;b<n;b++){
+    var s=Math.floor(b*sz), e=Math.floor((b+1)*sz); if(e<=s) e=s+1; if(e>pts.length) e=pts.length;
+    var ok=0, c=0;
+    for(var j=s;j<e;j++){ c++; if(pts[j].v>=CFG.tLow && pts[j].v<=CFG.tHigh) ok++; }
+    if(c) out.push(ok/c);
+  }
+  return out;
+}
+function ovEventDev(e){
+  if(!e) return '';
+  if(e.dev) return e.dev;
+  var t=String(e.t||'');
+  var pm=t.match(/[京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼][A-Z]·[A-Z0-9]{5}/);
+  if(pm) return pm[0];
+  var keys=ovAllKeys();
+  for(var i=0;i<keys.length;i++){ if(keys[i] && t.indexOf(keys[i])>=0) return keys[i]; }
+  return '';
+}
+function ovEvText(e){
+  /* 事件原文里带 [设备名] 前缀用于区分车辆，卡片标题已有归属，展示时去掉前缀 */
+  return String((e&&e.t)||'').replace(/^\[[^\]]+\]\s*/,'');
+}
+function ovEventVisible(e){
+  if(e.ts < Date.now()-ovTimeMs()) return false;
+  var f=OV.filters;
+  if(f.veh==='all' && f.region==='all' && f.status==='all') return true;
+  var k=ovEventDev(e); if(!k) return false;
+  return ovKeyPass(k,false);
+}
+ovUpdateGpsState = function(){
+  var now=Date.now(), ak=ovActiveKey(), st=ak? ovGetState(ak):null;
+  if(!st || st.lat===null || st.lat===undefined || st.lon===null || st.lon===undefined){ OV.curGps=null; return null; }
+  if(S.demo){
+    var d=st.d||{};
+    OV.curGps={cls:'on', st:'演示定位', txt:'演示 '+st.lat.toFixed(2)+','+st.lon.toFixed(2)+' · '+(has(d.sats)? (+d.sats).toFixed(0):'--')+'星'};
+    return OV.curGps;
+  }
+  var fresh=now-st.at<15000;
+  OV.curGps={cls:fresh?'on':'off', st:fresh?'已定位':'最后位置',
+    txt:st.lat.toFixed(2)+','+st.lon.toFixed(2)+' · '+((st.sats!==null && st.sats!==undefined)? (+st.sats).toFixed(0)+'星':'--星'),
+    dev:ak};
+  return OV.curGps;
+};
+renderOverview = function(){
+  if(!q('#okv-online')) return;
+  var demo=!!S.demo, now=Date.now();
+  ovUpdateGpsState();
+  ovSyncHeaders();
+  var vis=ovVisibleKeys(), all=ovAllKeys();
+  var online=vis.filter(function(k){ var st=ovGetState(k); return st && (demo || now-st.at<15000); }).length;
+  var tips=ovCollectTemps(vis);
+  var rate=tips.length? tips.filter(function(v){ return v>=CFG.tLow && v<=CFG.tHigh; }).length/tips.length*100 : null;
+  var cut=now-ovTimeMs();
+  var evs=(S.evLog||[]).filter(function(e){ return e.ts>=cut && ovEventVisible(e); });
+  var riskEvs=evs.filter(function(e){ return (e.l==='alarm'||e.l==='warn') && ovEventDev(e); });
+  var alarms=riskEvs.filter(function(e){ return e.l==='alarm'; }).length;
+  var warns=riskEvs.filter(function(e){ return e.l==='warn'; }).length;
+  var hot=alarms+warns;
+  var ab=q('#alertBadge');
+  if(ab){ ab.textContent=String(hot); ab.classList.toggle('zero', !hot); }
+
+  ovSet('okv-online', String(vis.length));
+  ovSetDelta('okd-online', vis.length? (demo? '筛选 '+vis.length+' 辆' : online+' 在线') : '筛选无车辆', vis.length? 'up':'flat');
+  var transporting=vis.filter(function(k){ return ovVehStatus(k).code!=='off'; }).length;
+  ovSet('okv-orders', String(transporting));
+  ovSetDelta('okd-orders', transporting? '在线运输中' : '待机', transporting? 'up':'flat');
+  ovSet('okv-rate', rate===null? '--' : rate.toFixed(1));
+  ovSetDelta('okd-rate', rate===null? '待数据' : ('近 '+tips.length+' 个样本'), rate===null? 'flat' : (rate>=90?'up':'down'));
+  ovSet('okv-alerts', pad2(hot));
+  ovSetDelta('okd-alerts', hot? ('告警 '+alarms+' · 预警 '+warns) : '当前无告警', hot? 'down':'flat');
+  var ah=q('#okpi-alerts'); if(ah) ah.setAttribute('data-hot', hot?'1':'0');
+
+  var spkMap={online:['online','#4fa8ff'],orders:['orders','#39c6ff'],rate:['rate','#2ce6a0'],alerts:['alerts','#ff5566']};
+  var rateSpk=ovRateSparkArr(vis);
+  Object.keys(spkMap).forEach(function(k){
+    var cv=q('.ospk[data-ospark="'+k+'"]'); if(!cv) return;
+    var arr;
+    if(k==='rate') arr=rateSpk;
+    else if(k==='online') arr=ovMkSpark(function(t){ return 0.45+0.25*Math.sin(t*8)+0.12*Math.sin(t*19+1)+0.12*t; },24);
+    else if(k==='orders') arr=ovMkSpark(function(t){ return 0.42+0.22*Math.sin(t*7+2)+0.1*Math.sin(t*17)+0.12*t; },24);
+    else arr=hot? ovMkSpark(function(t){ return 0.38+0.24*Math.sin(t*6+3)+0.14*Math.sin(t*13+1); },24) : [];
+    ovSparkDraw(cv, arr, spkMap[k][1]);
+  });
+
+  var provs={}, mile=0;
+  if(demo){
+    vis.forEach(function(k){
+      var v=ovVehicleBase(k)||{}, st=ovGetState(k);
+      var pn=OV_CITY_PROV[v.from]; if(pn) provs[pn]=1;
+      var fc=ovCity(v.from);
+      if(st && st.lat!==null && st.lat!==undefined && fc) mile+=ovHaversine(fc.lat,fc.lon,st.lat,st.lon);
+    });
+  }else{
+    vis.forEach(function(k){
+      var st=ovGetState(k); if(!st) return;
+      if(st.lat!==null && st.lat!==undefined && st.lon!==null && st.lon!==undefined){
+        var pn=ovProvClean(ovNearestProvince(st.lat,st.lon)); if(pn) provs[pn]=1;
+      }
+      mile+=(st.dist||0);
+    });
+  }
+  var pnN=Object.keys(provs).length;
+  ovSetMs('oms-provinces', vis.length? String(pnN) : '0', '个');
+  if(mile>=10000) ovSetMs('oms-mileage',(mile/10000).toFixed(1),'万公里');
+  else ovSetMs('oms-mileage', mile.toFixed(1), '公里');
+  var latest=[];
+  vis.forEach(function(k){ var st=ovGetState(k); var t=st&&st.d? ovNum(st.d,['temp']):null; if(t!==null) latest.push(t); });
+  var avg=latest.length? latest.reduce(function(a,b){ return a+b; },0)/latest.length : null;
+  ovSetMs('oms-temp', avg===null? '--' : avg.toFixed(1), '℃');
+  var bl=q('#ovBandLbl'); if(bl) bl.textContent='安全区间 ('+ovRangeLabel()+')';
+
+  renderOvNodes();
+  renderOvTasks();
+  renderOvAlerts();
+  ovRenderInfo();
+  ovRenderGpsRow();
+};
+
+renderOvAlerts = function(){
+  var box=q('#ovAlerts'); if(!box) return;
+  var cut=Date.now()-ovTimeMs();
+  var evs=(S.evLog||[]).filter(function(e){ return e.ts>=cut && ovEventVisible(e); });
+  var hotEv=evs.filter(function(e){ return (e.l==='alarm'||e.l==='warn') && ovEventDev(e); });
+  var items=(hotEv.length>=3? hotEv : hotEv.concat(evs.filter(function(e){ return (e.l!=='alarm'&&e.l!=='warn') || !ovEventDev(e); }))).slice(0,4);
+  if(!items.length){
+    var any=ovAllKeys().length;
+    box.innerHTML='<div class="ovempty">'+(any? '当前筛选条件下暂无告警':'暂无告警')+'<br>'+(any? '可切换顶部筛选条件查看其他车辆':'设备上报后自动显示')+'</div>';
+    return;
+  }
+  var h='';
+  items.forEach(function(e){
+    var c=ovClassify(e);
+    var k=ovEventDev(e);
+    var who=k? ((S.demo?'车辆 ':'设备 ')+ovEsc(k)) : (S.demo? '冷链车辆' : '系统');
+    h+='<div class="ova '+c.cls+'"><div class="ic">'+ovIcon(c.ic)+'</div>'
+      +'<b>【'+c.title+'】'+who+'</b>'
+      +'<p>'+ovEsc(ovEvText(e))+'</p>'
+      +'<time>'+hms(new Date(e.ts))+'</time>'
+      +'<span class="tag">'+c.tag+'</span></div>';
+  });
+  box.innerHTML=h;
+};
+
+renderOvTasks = function(){
+  var tb=q('#ovTaskBody'), tb2=q('#taskBody');
+  if(!tb) return;
+  var vis=ovVisibleKeys(), h='', h2='';
+  if(!vis.length){
+    var msg=ovAllKeys().length? '当前筛选条件下暂无车辆 · 调整顶部筛选条件' : '暂无任务 · 等待设备上报或开启演示';
+    h='<tr class="empty"><td colspan="5">'+msg+'</td></tr>';
+    h2='<tr class="empty"><td colspan="6">'+msg+'</td></tr>';
+  }else{
+    vis.forEach(function(key){
+      var st=ovGetState(key), d=(st&&st.d)||{};
+      var stt=ovVehStatus(key), bad=stt.code==='bad';
+      var sc=(OV.sel===key?' sel':'')+(OV.filters.veh===key?' cur':'');
+      var t=ovNum(d,['temp']);
+      if(S.demo){
+        var v=ovVehicleBase(key)||{};
+        var tTxt=t!==null? t.toFixed(1)+'℃' : '--';
+        h+='<tr data-key="'+ovEsc(key)+'" class="'+sc+'"><td class="plate">'+ovEsc(key)+'</td><td>'+ovEsc((v.from||'')+' → '+(v.to||''))+'</td>'
+          +'<td class="temp'+(bad?' bad':'')+'">'+tTxt+'</td>'
+          +'<td class="state '+stt.cls+'"><i></i>'+stt.disp+'</td><td class="eta">'+ovEsc(v.eta||'实时')+'</td></tr>';
+        h2+='<tr data-key="'+ovEsc(key)+'" class="'+sc+'"><td class="plate">'+ovEsc(key)+'</td><td>'+ovEsc((v.from||'')+' → '+(v.to||''))+'</td>'
+          +'<td class="temp'+(bad?' bad':'')+'">'+tTxt+'</td>'
+          +'<td class="state '+stt.cls+'"><i></i>'+stt.disp+'</td><td class="eta">实时</td><td class="eta">'+ovEsc((v.from||'')+' — '+(v.to||''))+'</td></tr>';
+      }else{
+        var age=Math.max(0, Math.round((Date.now()-(st.at||0))/1000));
+        var route=(st.cityFrom && st.cityNow)? (st.cityFrom+' → '+st.cityNow) : (st.cityNow||'—');
+        var eta=stt.code==='off'? (age>=120? Math.floor(age/60)+'m 前' : age+'s 前') : (age<3? '实时' : age+'s 前');
+        var gpsTxt=(st.lat!==null && st.lat!==undefined && st.lon!==null && st.lon!==undefined)? (st.lat.toFixed(2)+', '+st.lon.toFixed(2)) : '—';
+        h+='<tr data-key="'+ovEsc(key)+'" class="'+sc+'"><td class="plate">设备 '+ovEsc(key)+'</td><td>'+ovEsc(route)+'</td>'
+          +'<td class="temp'+(bad?' bad':'')+'">'+(t===null?'--':t.toFixed(1)+'℃')+'</td>'
+          +'<td class="state '+stt.cls+'"><i></i>'+stt.disp+'</td><td class="eta">'+eta+'</td></tr>';
+        h2+='<tr data-key="'+ovEsc(key)+'" class="'+sc+'"><td class="plate">设备 '+ovEsc(key)+'</td><td>'+ovEsc(route)+'</td>'
+          +'<td class="temp'+(bad?' bad':'')+'">'+(t===null?'--':t.toFixed(1)+'℃')+'</td>'
+          +'<td class="state '+stt.cls+'"><i></i>'+stt.disp+'</td><td class="eta">'+eta+'</td><td class="eta">'+ovEsc(gpsTxt)+'</td></tr>';
+      }
+    });
+  }
+  tb.innerHTML=h;
+  if(tb2) tb2.innerHTML=h2;
+};
+
+/* ---------- 总览温度趋势（按筛选后的车辆 + 时间窗聚合） ---------- */
+function ovTrendPoints(vis){
+  var cut=Date.now()-ovTimeMs(), pts=[];
+  vis.forEach(function(k){
+    var st=ovGetState(k); if(!st||!st.hist) return;
+    var h=st.hist;
+    for(var i=0;i<h.t.length;i++){ if(h.t[i]>=cut && has(h.temp[i])) pts.push({t:h.t[i], v:+h.temp[i]}); }
+  });
+  pts.sort(function(a,b){ return a.t-b.t; });
+  return pts;
+}
+function ovBinPoints(pts, maxN){
+  if(pts.length<=maxN) return pts;
+  var out=[], n=maxN, sz=pts.length/n;
+  for(var b=0;b<n;b++){
+    var s=Math.floor(b*sz), e=Math.floor((b+1)*sz); if(e<=s) e=s+1; if(e>pts.length) e=pts.length;
+    var sum=0, tsum=0, c=0;
+    for(var j=s;j<e;j++){ sum+=pts[j].v; tsum+=pts[j].t; c++; }
+    if(c) out.push({t:tsum/c, v:sum/c});
+  }
+  return out;
+}
+/* 按时间桶聚合：每个桶内先算每辆车的均值，再在车辆之间求平均，避免多车交替取点造成锯齿 */
+function ovTrendSeries(vis){
+  var cut=Date.now()-ovTimeMs(), series=[], minT=Infinity, maxT=-Infinity, maxLen=0;
+  vis.forEach(function(k){
+    var st=ovGetState(k); if(!st||!st.hist) return;
+    var h=st.hist, arr=[];
+    for(var i=0;i<h.t.length;i++){
+      if(h.t[i]>=cut && has(h.temp[i])){ var t=h.t[i], v=+h.temp[i]; arr.push({t:t,v:v}); if(t<minT) minT=t; if(t>maxT) maxT=t; }
+    }
+    arr.sort(function(a,b){ return a.t-b.t; });
+    if(arr.length){ series.push(arr); if(arr.length>maxLen) maxLen=arr.length; }
+  });
+  if(!series.length || maxT<=minT) return [];
+  var n=Math.min(96, Math.max(2, maxLen)), span=(maxT-minT)+1, out=[];
+  for(var b=0;b<n;b++){
+    var t0=minT+b*span/n, t1=minT+(b+1)*span/n, sumVeh=0, cntVeh=0;
+    series.forEach(function(arr){
+      var vs=0, vc=0;
+      for(var j=0;j<arr.length;j++){
+        var hit=arr[j].t>=t0 && (b===n-1? arr[j].t<=maxT : arr[j].t<t1);
+        if(hit){ vs+=arr[j].v; vc++; }
+      }
+      if(vc){ sumVeh+=vs/vc; cntVeh++; }
+    });
+    if(cntVeh) out.push({t:(t0+t1)/2, v:sumVeh/cntVeh});
+  }
+  return out;
+}
+drawOvTrend = function(){
+  var cv=q('#ovTrend'); if(!cv) return;
+  var W=cv.clientWidth, H=cv.clientHeight; if(!W||!H) return;
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
+  var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+  var P={l:38,r:12,t:10,b:24}, iw=W-P.l-P.r, ih=H-P.t-P.b;
+  var band=[CFG.tLow,CFG.tHigh];
+  var vis=ovVisibleKeys();
+  var pts=ovTrendSeries(vis);
+  var n=pts.length;
+  if(n<2){
+    var mn0=Math.min(band[0]-2, CFG.tLow-2), mx0=Math.max(band[1]+2, CFG.tHigh+2);
+    var st0=ovNiceStep(mx0-mn0), lo0=Math.floor(mn0/st0)*st0, hi0=Math.ceil(mx0/st0)*st0;
+    ctx.font='10px Consolas,monospace'; ctx.fillStyle='#6d8db8'; ctx.textAlign='right'; ctx.textBaseline='middle';
+    for(var vv=lo0; vv<=hi0+1e-6; vv+=st0){
+      var yy=P.t+ih-((vv-lo0)/(hi0-lo0))*ih;
+      ctx.strokeStyle='rgba(120,170,255,.10)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(P.l,yy); ctx.lineTo(W-P.r,yy); ctx.stroke();
+      ctx.fillText(vv.toFixed(0)+'°C', P.l-6, yy);
+    }
+    ctx.fillStyle='#6383ae'; ctx.font='12px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(vis.length? '暂无温度数据 · 等待上报' : '当前筛选条件下暂无车辆', W/2, P.t+ih/2);
+    return;
+  }
+  var raw=pts.map(function(p){ return p.v; });
+  var mn=Infinity, mx=-Infinity;
+  for(var a=0;a<n;a++){ if(has(raw[a])){ mn=Math.min(mn,raw[a]); mx=Math.max(mx,raw[a]); } }
+  mn=Math.min(mn,band[0]); mx=Math.max(mx,band[1]);
+  if(mx-mn<1) mx=mn+1;
+  var pad=(mx-mn)*0.16; mn-=pad; mx+=pad;
+  var step=ovNiceStep(mx-mn);
+  var lo=Math.floor(mn/step)*step, hi=Math.ceil(mx/step)*step;
+  if(hi-lo<step*3) hi=lo+step*3;
+  var X=function(i){ return P.l + (n>1? i/(n-1):0)*iw; };
+  var Y=function(v){ return P.t + ih - ((v-lo)/(hi-lo))*ih; };
+  ctx.font='10px Consolas,monospace'; ctx.textAlign='right'; ctx.textBaseline='middle';
+  for(var gv=lo; gv<=hi+1e-6; gv+=step){
+    var gy=Y(gv);
+    ctx.beginPath(); ctx.moveTo(P.l,gy); ctx.lineTo(W-P.r,gy);
+    ctx.strokeStyle='rgba(120,170,255,.10)'; ctx.lineWidth=1; ctx.stroke();
+    ctx.fillStyle='#6d8db8'; ctx.fillText(gv.toFixed(step<1?1:0)+'°C', P.l-6, gy);
+  }
+  var y1=Y(Math.min(hi,band[1])), y2=Y(Math.max(lo,band[0]));
+  ctx.fillStyle='rgba(44,230,160,.11)';
+  ctx.fillRect(P.l, Math.max(P.t,y1), iw, Math.min(P.t+ih,y2)-Math.max(P.t,y1));
+  ctx.save(); ctx.setLineDash([5,4]); ctx.strokeStyle='rgba(44,230,160,.6)'; ctx.lineWidth=1;
+  [band[0],band[1]].forEach(function(bv){
+    var by=Y(bv); if(by<P.t||by>P.t+ih) return;
+    ctx.beginPath(); ctx.moveTo(P.l,by); ctx.lineTo(W-P.r,by); ctx.stroke();
+  });
+  ctx.restore();
+  ctx.beginPath(); ctx.moveTo(X(0),Y(raw[0]));
+  for(var p1=1;p1<n;p1++) ctx.lineTo(X(p1),Y(raw[p1]));
+  var grad=ctx.createLinearGradient(0,P.t,0,P.t+ih);
+  grad.addColorStop(0,'rgba(63,208,255,.34)'); grad.addColorStop(1,'rgba(63,208,255,0)');
+  ctx.lineTo(X(n-1),P.t+ih); ctx.lineTo(X(0),P.t+ih); ctx.closePath();
+  ctx.fillStyle=grad; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(X(0),Y(raw[0]));
+  for(var p2=1;p2<n;p2++) ctx.lineTo(X(p2),Y(raw[p2]));
+  ctx.strokeStyle='#3fd0ff'; ctx.lineWidth=2.2; ctx.lineJoin='round'; ctx.lineCap='round';
+  ctx.shadowColor='rgba(63,208,255,.65)'; ctx.shadowBlur=9; ctx.stroke(); ctx.shadowBlur=0;
+  ctx.font='10px Consolas,monospace'; ctx.textBaseline='top';
+  var span=pts[n-1].t-pts[0].t;
+  var cnt=Math.min(6,n);
+  for(var k2=0;k2<cnt;k2++){
+    var idx=cnt===1? 0 : Math.round(k2/(cnt-1)*(n-1));
+    var dt=new Date(pts[idx].t);
+    var lb = span>=48*3600*1000 ? (pad2(dt.getMonth()+1)+'-'+pad2(dt.getDate())+' '+pad2(dt.getHours())+'时')
+      : (span<5*60*1000 ? (pad2(dt.getHours())+':'+pad2(dt.getMinutes())+':'+pad2(dt.getSeconds())) : (pad2(dt.getHours())+':'+pad2(dt.getMinutes())));
+    var px2=X(idx);
+    ctx.fillStyle='#6d8db8';
+    ctx.textAlign = k2===0? 'left' : (k2===cnt-1? 'right':'center');
+    ctx.fillText(lb, clamp(px2,P.l,W-P.r), P.t+ih+7);
+  }
+};
+
+/* ---------- 定位监控：始终显示当前选中车辆 ---------- */
+renderLocate = function(){
+  var stEl=q('#locState'); if(!stEl) return;
+  function set(id,v){ var e=q('#'+id); if(e) e.textContent=v; }
+  var ak=ovActiveKey(), st=ak? ovGetState(ak):null, now=Date.now();
+  var ln=q('#locNote');
+  if(!ak || !st){
+    stEl.className='st off'; stEl.innerHTML='<i></i>未接入';
+    q('#locCoord').innerHTML='<small>当前坐标（纬度 / 经度）</small>-- , --';
+    set('locLat','--'); set('locLon','--'); set('locSpd','-- km/h'); set('locAlt','-- m'); set('locSats','-- 颗');
+    set('locCity','--'); set('locTrailN','0 点'); set('locAt','--:--:--');
+    OV.copyText='';
+    if(ln) ln.textContent=ovAllKeys().length? '当前筛选条件下暂无车辆 · 调整顶部筛选条件' : '等待定位数据… 请先选择车辆或等待设备上报（定位字段 lat / lon）';
+    OV.curGps=null;
+    return;
+  }
+  var hasGps=(st.lat!==null && st.lat!==undefined && st.lon!==null && st.lon!==undefined);
+  if(!hasGps){
+    stEl.className='st off'; stEl.innerHTML='<i></i>未接入';
+    q('#locCoord').innerHTML='<small>当前坐标（纬度 / 经度）· 设备 '+ovEsc(ak)+'</small>-- , --';
+    set('locLat','--'); set('locLon','--'); set('locSpd','-- km/h'); set('locAlt','-- m'); set('locSats','-- 颗');
+    set('locCity','--'); set('locTrailN','0 点'); set('locAt', st.at? hms(new Date(st.at)) : '--:--:--');
+    OV.copyText='';
+    if(ln) ln.textContent='设备 '+ak+' 尚未上报 lat / lon · 请确认定位模块接线（D6/D7）与 MQTT JSON';
+    OV.curGps=null;
+    return;
+  }
+  var nc=ovNearestCity(st.lat,st.lon);
+  var fresh=S.demo || (now-st.at<15000);
+  if(S.demo){
+    var v=ovVehicleBase(ak)||{};
+    stEl.className='st demo'; stEl.innerHTML='<i></i>演示定位';
+    q('#locCoord').innerHTML='<small>当前坐标（纬度 / 经度）· 演示车辆 '+ovEsc(ak)+'</small>'+st.lat.toFixed(5)+' , '+st.lon.toFixed(5);
+    set('locLat',ovFmtLat(st.lat)); set('locLon',ovFmtLon(st.lon));
+    set('locSpd',(has(st.spd)? (+st.spd).toFixed(1):'--')+' km/h');
+    set('locAlt',(has(st.alt)? (+st.alt).toFixed(0):'--')+' m');
+    set('locSats',(has(st.sats)? (+st.sats).toFixed(0):'--')+' 颗');
+    set('locCity', nc? nc.name+'（约 '+(nc.km<1?'<1':nc.km.toFixed(0))+' km）':'--');
+    set('locTrailN',(st.trail? st.trail.length:0)+' 点');
+    set('locAt',hms(new Date(st.at)));
+    if(ln) ln.textContent='演示定位 · '+ak+' 沿 '+(v.from||'')+' → '+(v.to||'')+' 行驶（非真实坐标）';
+  }else{
+    stEl.className='st '+(fresh?'on':'off'); stEl.innerHTML='<i></i>'+(fresh?'已定位':'最后位置（离线）');
+    q('#locCoord').innerHTML='<small>当前坐标（纬度 / 经度）· 设备 '+ovEsc(ak)+'</small>'+st.lat.toFixed(5)+' , '+st.lon.toFixed(5);
+    set('locLat',ovFmtLat(st.lat)); set('locLon',ovFmtLon(st.lon));
+    set('locSpd',(has(st.spd)? (+st.spd).toFixed(1):'--')+' km/h');
+    set('locAlt',(has(st.alt)? (+st.alt).toFixed(0):'--')+' m');
+    set('locSats',(has(st.sats)? (+st.sats).toFixed(0):'--')+' 颗');
+    set('locCity', nc? nc.name+'（约 '+(nc.km<1?'<1':nc.km.toFixed(0))+' km）':'--');
+    set('locTrailN',(st.trail? st.trail.length:0)+' 点');
+    set('locAt',hms(new Date(st.at)));
+    if(ln) ln.textContent='实时定位 · 设备 '+ak+' · 累计轨迹 '+(st.trail? st.trail.length:0)+' 点';
+  }
+  OV.copyText=st.lat.toFixed(5)+','+st.lon.toFixed(5);
+  ovUpdateGpsState();
+};
+
+/* ---------- 地图：只显示筛选命中的车辆，当前查看车辆高亮 ---------- */
+ovRenderMap = function(svg){
+  if(!svg) return;
+  ovBuildMap(svg);
+  var routeL=svg.querySelector('.routes'), trailL=svg.querySelector('.trailayer'), marksL=svg.querySelector('.marks');
+  if(!routeL) return;
+  var demo=!!S.demo, active=ovActiveKey();
+  if(demo){
+    if(svg.getAttribute('data-mode')!=='demo') ovBuildDemoMap(svg);
+    var gs=marksL.querySelectorAll('.mk.truck[data-i]');
+    for(var i=0;i<gs.length;i++){
+      var g=gs[i], idx=+g.getAttribute('data-i'), key=OV_FLEET[idx].plate, p=ovFleetPos(idx);
+      g.setAttribute('transform','translate('+p.x.toFixed(1)+','+p.y.toFixed(1)+')');
+      var stt=ovVehStatus(key);
+      g.classList.toggle('hid', !ovKeyVisible(key));
+      g.classList.toggle('cur', key===active);
+      g.classList.remove('bad','warn');
+      if(stt.code==='bad') g.classList.add('bad'); else if(stt.code==='warn') g.classList.add('warn');
+      var core=g.querySelector('.core');
+      if(core) core.setAttribute('fill', stt.code==='bad'?'#ff6a78':(stt.code==='warn'?'#ffb648':'#43e0a0'));
+      var halo=g.querySelector('.halo');
+      if(halo) halo.setAttribute('fill', stt.code==='bad'?'rgba(255,90,106,.25)':(stt.code==='warn'?'rgba(255,182,72,.24)':'rgba(63,190,255,.24)'));
+    }
+    var ast0=active? ovGetState(active):null;
+    if(ast0 && ast0.trail && ast0.trail.length>1){
+      trailL.innerHTML='<polyline class="trail" points="'+ast0.trail.map(function(p){ return p.x.toFixed(1)+','+p.y.toFixed(1); }).join(' ')+'"/>';
+    }else trailL.innerHTML='';
+    ovSelMarks(svg);
+    var noteD=q('#ovMapNote'); if(noteD && svg.id==='ovMap') noteD.classList.remove('on');
+    return;
+  }
+  svg.setAttribute('data-mode','real');
+  routeL.innerHTML='';
+  var mh='', gpsCount=0, visCount=0;
+  Object.keys(OV.devices).forEach(function(dev){
+    var dv=OV.devices[dev]; if(!ovKeyVisible(dev)) return;
+    visCount++;
+    if(dv.lat===null || dv.lat===undefined || dv.lon===null || dv.lon===undefined) return;
+    gpsCount++;
+    var xy=ovProj(dv.lon,dv.lat);
+    var fresh=Date.now()-dv.at<15000;
+    var stt=ovVehStatus(dev);
+    mh+='<g class="mk real'+(dev===active?' cur':'')+(stt.code==='bad'?' bad':(stt.code==='warn'?' warn':''))+'" data-key="'+ovEsc(dev)+'" transform="translate('+xy.x.toFixed(1)+','+xy.y.toFixed(1)+')" opacity="'+(fresh?1:0.55)+'">'
+      +'<circle class="halo" r="14"/>'
+      +'<use href="#sym-truck" x="-13" y="-23" width="26" height="22" filter="url(#mkGlow)"/>'
+      +'<circle class="core" cx="13" cy="-19" r="3.6"/>'
+      +'<text class="mklabel" y="26">'+ovEsc(dev)+'</text></g>';
+  });
+  marksL.innerHTML=mh;
+  ovSelMarks(svg);
+  var ast=active? ovGetState(active):null;
+  if(ast && ast.trail && ast.trail.length>1){
+    trailL.innerHTML='<polyline class="trail" points="'+ast.trail.map(function(p){ return p.x.toFixed(1)+','+p.y.toFixed(1); }).join(' ')+'"/>';
+  }else trailL.innerHTML='';
+  var note=q('#ovMapNote');
+  if(note){
+    if(!visCount){ note.classList.add('on'); note.textContent='当前筛选条件下暂无车辆'; }
+    else if(gpsCount===0){ note.classList.add('on'); note.textContent='等待定位数据…（定位模块上报 lat / lon 后显示车辆位置）'; }
+    else note.classList.remove('on');
+  }
+};
+
+/* ---------- 演示车辆详情抽屉（读取该车实时模拟状态） ---------- */
+ovVdDemo = function(g){
+  var v=g.v, i=g.i, key=v.plate, st=ovGetState(key), d=(st&&st.d)||{};
+  var temp=ovNum(d,['temp']); if(temp===null) temp=v.temp;
+  var hum=ovNum(d,['hum']); if(hum===null) hum=v.hum;
+  var lux=ovNum(d,['lux']); if(lux===null) lux=v.lux;
+  var tilt=ovNum(d,['tilt']); if(tilt===null) tilt=v.tilt;
+  var door=ovNum(d,['door']); if(door===null) door=v.door;
+  var spd=ovNum(d,['spd']); if(spd===null) spd=v.spd;
+  var sats=ovNum(d,['sats']); if(sats===null) sats=v.sats;
+  var stt=ovVehStatus(key), bad=(stt.code==='bad'), warn=(stt.code==='warn');
+  var lat=(st && st.lat!==null && st.lat!==undefined)? st.lat : null;
+  var lon=(st && st.lon!==null && st.lon!==undefined)? st.lon : null;
+  if(lat===null || lon===null){ var p=ovFleetPos(i), ll=ovInvProj(p.x,p.y); lat=ll.lat; lon=ll.lon; }
+  var nc=ovNearestCity(lat,lon);
+  var okT=(temp>=CFG.tLow && temp<=CFG.tHigh);
+  var warnLux=lux>=CFG.luxDark;
+  var h='<div class="vd-sec"><h4>实时数据 <em>DEMO · 演示数据</em></h4><div class="vd-grid">';
+  h+=ovVdTile('厢内温度', temp.toFixed(1), '℃', '冷链区间 '+CFG.tLow.toFixed(1)+'–'+CFG.tHigh.toFixed(1)+'℃', okT?'':'bad');
+  h+=ovVdTile('相对湿度', hum.toFixed(0), '%', '参考区间 40–70%', (hum>=40&&hum<=70)?'':'warn');
+  h+=ovVdTile('舱内光照', lux.toFixed(0), 'lx', door===1? '车门开启 · 舱内有光' : (warnLux? '漏光预警' : '暗场正常（<'+CFG.luxDark+' lx）'), (warnLux&&door!==1)?'warn':'');
+  h+=ovVdTile('箱体倾角', tilt.toFixed(1), '°', '预警阈值 >'+CFG.tiltWarn+'°', Math.abs(tilt)>CFG.tiltWarn?'warn':'');
+  h+=ovVdTile('车门状态', door?'开启':'闭合', '', door? '干簧管门磁 · 异常':'干簧管门磁 · 正常', door?'warn':'');
+  h+=ovVdTile('当前车速', spd.toFixed(0), 'km/h', '定位模块推算', '');
+  h+=ovVdTile('卫星 / 海拔', String(sats), '颗', '海拔 '+(st&&st.alt!==null&&st.alt!==undefined? (+st.alt).toFixed(0):v.alt)+' m · GPS 已定位', '');
+  h+=ovVdTile('最近上报', '实时', '', '演示模拟 · 每秒刷新', '');
+  h+='</div></div>';
+  h+='<div class="vd-sec"><h4>当前定位</h4><div class="vd-pos"><span class="pin">'+ovIcon('gps')+'</span><div><b>'+lat.toFixed(4)+'° N , '+lon.toFixed(4)+'° E</b><small>'+(nc? '最近城市 '+nc.name+'（约 '+(nc.km<1?'<1':nc.km.toFixed(0))+' km）':'')+' · 线路 '+v.from+' → '+v.to+'</small></div></div></div>';
+  h+='<div class="vd-sec"><h4>该车温度变化</h4><div class="vd-chartbox"><canvas id="vdChart"></canvas></div></div>';
+  var evs=S.evLog.filter(function(e){ return ovEventDev(e)===key; }).slice(0,4)
+    .map(function(e){ return {l:e.l, t:ovEvText(e), ts:e.ts}; });
+  if(!evs.length && v.risk) evs.unshift({l:(bad?'alarm':(warn?'warn':'info')), t:'['+key+'] '+v.risk, ts:Date.now(), cur:true});
+  h+='<div class="vd-sec"><h4>该车告警 / 事件</h4>'+ovVdEventsHtml(evs,'该车暂无告警记录')+'</div>';
+  h+='<div class="vd-foot">演示数据 · 非真实读数（仅用于展示交互）</div>';
+  var series;
+  if(st && st.hist){
+    series=ovSliceHist(st.hist).temp.filter(has).slice(-30);
+    if(series.length<2) series=ovDemoSeries(i);
+  }else series=ovDemoSeries(i);
+  return {
+    title:'车辆 '+v.plate,
+    sub:v.from+' → '+v.to+' · '+(v.cargo||'冷链运输'),
+    pillCls:bad?'bad':(warn?'warn':'ok'),
+    pillTxt:bad?'异常':(warn?'预警':'运输中'),
+    tone:bad?'bad':(warn?'warn':'ok'),
+    html:h, series:series, band:[CFG.tLow,CFG.tHigh], color:bad?'#ff6472':(warn?'#ffb648':'#3fd0ff')
+  };
+};
+
+/* ---------- 定时刷新 & 启动 ---------- */
+ovTick = function(){
+  OV.t=Date.now()/1000;
+  if(S.demo && OV.demoStart) ovDemoStep(false);
+  ovSyncS();
+  try{ renderAll(); }catch(e){}
+  var v=OV.view;
+  if(v==='overview'){ ovRenderMaps(); drawOvTrend(); }
+  else if(v==='locate'){ renderLocate(); ovRenderMaps(); }
+  else { ovRenderMaps(); }
+  if(OV.vdKey) ovRefreshVd();
+};
+
+/* ---------- 账号：本机浏览器登录 / 注册 / 退出 ---------- */
+var OV_ACCT_USERS='coldchain.acct.users.v1', OV_ACCT_SESS='coldchain.acct.session.v1';
+function ovAcctUsers(){ try{ var s=localStorage.getItem(OV_ACCT_USERS); return s? (JSON.parse(s)||{}) : {}; }catch(e){ return {}; } }
+function ovAcctSaveUsers(u){ try{ localStorage.setItem(OV_ACCT_USERS, JSON.stringify(u)); }catch(e){} }
+function ovAcctSessGet(){ try{ var s=localStorage.getItem(OV_ACCT_SESS); return s? JSON.parse(s) : null; }catch(e){ return null; } }
+function ovAcctSetSess(s){ try{ localStorage.setItem(OV_ACCT_SESS, JSON.stringify(s)); }catch(e){} }
+function ovAcctHash(u,p){
+  var s=String(u)+'$coldchain$'+String(p), h1=5381, h2=52711;
+  for(var i=0;i<s.length;i++){ var c=s.charCodeAt(i); h1=((h1*33)^c)>>>0; h2=((h2*131)+c*7)>>>0; }
+  return ('00000000'+h1.toString(16)).slice(-8)+('00000000'+h2.toString(16)).slice(-8);
+}
+var ovAcctBuild = function(){
+  if(q('#acctWrap')) return;
+  var wrap=document.createElement('div'); wrap.id='acctWrap';
+  wrap.innerHTML='<div class="acct-mask" id="acctMask"></div>'
+    +'<div class="acct-modal" id="acctModal" role="dialog" aria-modal="true" aria-label="账号登录">'
+    +'<button class="acct-x" id="acctX" type="button" aria-label="关闭">✕</button>'
+    +'<div class="acct-hd"><span class="acct-logo">冷</span><div><b id="acctTitle">登录账号</b><small>智慧冷链物流监控平台 · 账号中心</small></div></div>'
+    +'<div class="acct-tabs" id="acctTabs"><button type="button" data-atab="login" class="on">登录</button><button type="button" data-atab="reg">注册</button></div>'
+    +'<div id="acctForm">'
+      +'<label>用户名</label><input id="acctUser" spellcheck="false" autocomplete="username" placeholder="2–16 位中文 / 字母 / 数字 / 下划线">'
+      +'<label>密码</label><input id="acctPass" type="password" autocomplete="current-password" placeholder="至少 6 位">'
+      +'<div id="acctRoleWrap" style="display:none"><label>账号角色</label><div class="acct-roles" id="acctRoles"><button type="button" data-role="值班员" class="on">值班员</button><button type="button" data-role="管理员">管理员</button></div></div>'
+      +'<div class="acct-err" id="acctErr"></div>'
+      +'<button class="btn primary acct-submit" id="acctSubmit" type="button">登录</button>'
+    +'</div>'
+    +'<div id="acctMe" style="display:none">'
+      +'<div class="acct-card"><span class="acct-logo big" id="acctMeAv">冷</span><div><b id="acctMeName">--</b><small id="acctMeRole">--</small></div></div>'
+      +'<div class="acct-meta" id="acctMeMeta"></div>'
+      +'<button class="btn ghost acct-submit" id="acctLogout" type="button">退出登录</button>'
+    +'</div>'
+    +'<div class="acct-note">账号仅保存在当前浏览器本机（localStorage），用于本页登录状态与角色展示，不会上传到服务器；换设备或清除浏览器数据后需重新注册。</div>'
+    +'</div>';
+  document.body.appendChild(wrap);
+  var mk=q('#acctMask'), xx=q('#acctX');
+  if(mk) mk.addEventListener('click', ovAcctClose);
+  if(xx) xx.addEventListener('click', ovAcctClose);
+  qa('#acctTabs button').forEach(function(b){ b.addEventListener('click', function(){ ovAcctSetTab(b.getAttribute('data-atab')); }); });
+  qa('#acctRoles button').forEach(function(b){ b.addEventListener('click', function(){ OV.acctRole=b.getAttribute('data-role'); qa('#acctRoles button').forEach(function(x){ x.classList.toggle('on', x===b); }); }); });
+  var sub=q('#acctSubmit'); if(sub) sub.addEventListener('click', ovAcctSubmit);
+  var lo=q('#acctLogout'); if(lo) lo.addEventListener('click', function(){ ovAcctLogout(); ovAcctClose(); });
+  ['acctUser','acctPass'].forEach(function(id){ var el=q('#'+id); if(el) el.addEventListener('keydown', function(e){ if(e.key==='Enter') ovAcctSubmit(); }); });
+};
+var ovAcctSetTab = function(tab){
+  OV.acctMode=(tab==='reg'?'reg':'login');
+  qa('#acctTabs button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-atab')===OV.acctMode); });
+  var rw=q('#acctRoleWrap'); if(rw) rw.style.display=OV.acctMode==='reg'? 'block':'none';
+  var sub=q('#acctSubmit'); if(sub) sub.textContent=OV.acctMode==='reg'? '注册并登录':'登录';
+  var tt=q('#acctTitle'); if(tt) tt.textContent=OV.acctMode==='reg'? '注册账号':'登录账号';
+  var pw=q('#acctPass'); if(pw) pw.setAttribute('autocomplete', OV.acctMode==='reg'? 'new-password':'current-password');
+  var er=q('#acctErr'); if(er){ er.textContent=''; er.className='acct-err'; }
+};
+var ovAcctRefresh = function(){
+  var s=ovAcctSessGet();
+  var av=q('#acctAvatar'), tx=q('#acctTxt'), btn=q('#btnAcct');
+  if(s && s.u){
+    var first=String(s.u).charAt(0)||'冷';
+    if(av) av.textContent=first.toUpperCase();
+    if(tx) tx.textContent=s.u;
+    if(btn){ btn.classList.add('on'); btn.title='已登录：'+s.u+'（'+(s.role||'值班员')+'）· 点击查看账号'; }
+  }else{
+    if(av) av.textContent='冷';
+    if(tx) tx.textContent='登录';
+    if(btn){ btn.classList.remove('on'); btn.title='点击登录 / 注册账号'; }
+  }
+};
+var ovAcctOpen = function(){
+  ovAcctBuild();
+  ovMenuClose();
+  var s=ovAcctSessGet();
+  var tabs=q('#acctTabs'), form=q('#acctForm'), me=q('#acctMe');
+  if(s && s.u){
+    var tt=q('#acctTitle'); if(tt) tt.textContent='我的账号';
+    if(tabs) tabs.style.display='none';
+    if(form) form.style.display='none';
+    if(me) me.style.display='block';
+    var av=q('#acctMeAv'); if(av) av.textContent=(String(s.u).charAt(0)||'冷').toUpperCase();
+    var nm=q('#acctMeName'); if(nm) nm.textContent=s.u;
+    var rl=q('#acctMeRole'); if(rl) rl.textContent=(s.role||'值班员')+' · 已登录';
+    var u=ovAcctUsers()[s.u];
+    var since=(u && u.createdAt)? new Date(u.createdAt).toLocaleDateString('zh-CN') : '--';
+    var meta=q('#acctMeMeta');
+    if(meta) meta.innerHTML='<span>登录状态：<b>在线</b></span><span>账号角色：<b>'+ovEsc(s.role||'值班员')+'</b></span><span>注册时间：<b>'+since+'</b></span><span>存储位置：<b>本机浏览器 localStorage</b></span>';
+  }else{
+    if(tabs) tabs.style.display='flex';
+    if(form) form.style.display='block';
+    if(me) me.style.display='none';
+    ovAcctSetTab('login');
+    var ui=q('#acctUser'), pw=q('#acctPass'); if(ui) ui.value=''; if(pw) pw.value='';
+  }
+  var w=q('#acctWrap'); if(w) w.classList.add('on');
+  OV.acctOpen=true;
+  setTimeout(function(){ if(!(s && s.u)){ var el=q('#acctUser'); if(el){ try{ el.focus(); }catch(e){} } } }, 60);
+};
+var ovAcctClose = function(){
+  var w=q('#acctWrap'); if(w) w.classList.remove('on');
+  OV.acctOpen=false;
+};
+var ovAcctSubmit = function(){
+  var mode=OV.acctMode||'login';
+  var ui=q('#acctUser'), pw=q('#acctPass'), err=q('#acctErr');
+  var u=ui? ui.value.trim():'', p=pw? pw.value:'';
+  function fail(msg){ if(err){ err.className='acct-err bad'; err.textContent=msg; } }
+  if(err){ err.textContent=''; err.className='acct-err'; }
+  if(!u){ fail('请输入用户名'); if(ui) ui.focus(); return; }
+  if(!/^[A-Za-z0-9_\u4e00-\u9fa5]{2,16}$/.test(u)){ fail('用户名需为 2–16 位中文、字母、数字或下划线'); if(ui) ui.focus(); return; }
+  if(!p || p.length<6){ fail('密码至少 6 位'); if(pw) pw.focus(); return; }
+  var users=ovAcctUsers();
+  if(mode==='reg'){
+    if(users[u]){ fail('该用户名已被注册，请直接登录或换一个用户名'); return; }
+    users[u]={pwd:ovAcctHash(u,p), role:OV.acctRole||'值班员', createdAt:Date.now()};
+    ovAcctSaveUsers(users);
+    ovAcctSetSess({u:u, role:users[u].role, at:Date.now()});
+    ovAcctRefresh(); ovAcctClose();
+  }else{
+    var rec=users[u];
+    if(!rec){ fail('账号不存在，请先点击上方「注册」创建账号'); return; }
+    if(rec.pwd!==ovAcctHash(u,p)){ fail('密码错误，请重新输入'); if(pw){ pw.value=''; pw.focus(); } return; }
+    ovAcctSetSess({u:u, role:rec.role||'值班员', at:Date.now()});
+    ovAcctRefresh(); ovAcctClose();
+  }
+};
+var ovAcctLogout = function(){
+  try{ localStorage.removeItem(OV_ACCT_SESS); }catch(e){}
+  ovAcctRefresh();
+};
+var ovInitAccount = function(){
+  ovAcctBuild();
+  ovAcctRefresh();
+  var b=q('#btnAcct');
+  if(b) b.addEventListener('click', function(e){ e.stopPropagation(); ovAcctOpen(); });
+};
+
+ovStart = function(){
+  qa('#snav a').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); showView(a.getAttribute('data-view')); });
+  });
+  qa('[data-goto]').forEach(function(b){
+    b.addEventListener('click', function(){ showView(b.getAttribute('data-goto')); });
+  });
+  var bs2=q('#btnSet2'); if(bs2) bs2.onclick=openDrawer;
+  var lc=q('#locCopy'); if(lc) lc.onclick=ovCopyCoord;
+  var lf=q('#locFit'); if(lf) lf.onclick=function(){
+    ovRenderMaps();
+    var n=q('#locNote');
+    if(n){ var old=n.textContent; n.textContent='已刷新当前定位点'; setTimeout(function(){ if(OV.view==='locate') renderLocate(); else n.textContent=old; },1500); }
+  };
+  ovEnsureVD();
+  document.addEventListener('click', ovDocClick);
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' || e.keyCode===27){
+      if(OV.acctOpen){ ovAcctClose(); return; }
+      if(q('#fmenu')){ ovMenuClose(); return; }
+      if(OV.vdKey) ovCloseVd();
+    }
+  });
+  ovAddTips();
+  ovInitFilters();
+  ovInitAccount();
+  setInterval(ovTick, 1000);
+  try{
+    if((/[?&]demo=1/.test(location.search) || location.hash==='#demo') && !S.demo){
+      var bd=q('#btnDemo'); if(bd) bd.click();
+    }
+  }catch(e){}
+  OV.t=Date.now()/1000;
+  ovSyncS();
+  ovRenderMaps();
+  renderOverview();
+  renderLocate();
+  drawOvTrend();
+};
 
 /* ============ 启动 ============ */
 q('#camUrl').value=CFG.cam;
