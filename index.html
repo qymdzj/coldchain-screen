@@ -896,6 +896,88 @@ body{background:linear-gradient(180deg,#061226 0%,#051029 55%,#040c1e 100%)}
 .top .btn.ghost{color:#9fb8dc;border-color:rgba(84,150,250,.25);background:rgba(12,34,74,.5)}
 .top .btn.ghost:hover{color:#fff;border-color:rgba(120,190,255,.5)}
 
+/* ---------- v5.2 车辆详情抽屉（点开不同车看各自数据） ---------- */
+.ochd .ov-tip{font-size:11px;color:#6f8db6;letter-spacing:.2px;white-space:nowrap;margin-right:2px}
+.ovmap .mk[data-key]{cursor:pointer}
+.ovmap .mk.sel .halo{animation:none;transform:scale(1.28);fill:rgba(255,210,80,.30)}
+.ovmap .mk.sel .core{fill:#ffd24d}
+.ovmap .mk.sel .mklabel{fill:#ffe08a}
+.otab tbody tr[data-key]{cursor:pointer}
+.otab tbody tr[data-key]:hover td{background:rgba(64,150,255,.07)}
+.otab tbody tr.sel td{background:rgba(64,150,255,.14)}
+.otab tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 #4fd0ff}
+#vd{position:fixed;inset:0;z-index:120;display:none}
+#vd.on{display:block}
+.vd-mask{position:absolute;inset:0;background:rgba(2,8,20,.62);backdrop-filter:blur(3px)}
+.vd-panel{position:absolute;top:0;right:0;bottom:0;width:420px;max-width:100%;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#0b2350 0%,#071733 100%);border-left:1px solid rgba(84,160,255,.35);
+  box-shadow:-20px 0 60px rgba(0,0,0,.55);animation:vdIn .26s ease}
+@keyframes vdIn{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+.vd-hd{display:flex;align-items:center;gap:11px;padding:15px 15px 12px;border-bottom:1px solid rgba(84,150,250,.16)}
+.vd-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;color:#4fa8ff;
+  background:rgba(56,145,255,.16);border:1px solid rgba(70,160,255,.35)}
+.vd-ic svg{width:24px;height:24px}
+.vd-ic.ok{color:#2ce6a0;background:rgba(44,230,160,.13);border-color:rgba(44,230,160,.35)}
+.vd-ic.bad{color:#ff6472;background:rgba(255,90,106,.16);border-color:rgba(255,90,106,.45)}
+.vd-ic.warn{color:#ffbe55;background:rgba(255,182,72,.13);border-color:rgba(255,182,72,.4)}
+.vd-ic.off{color:#8aa6cc;background:rgba(90,130,190,.12);border-color:rgba(90,130,190,.3)}
+.vd-tt{flex:1;min-width:0}
+.vd-tt b{display:block;font-size:16px;color:#F2F8FF;font-weight:700;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vd-tt small{display:block;font-size:11.5px;color:#8ea9cf;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vd-pill{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap;flex:0 0 auto}
+.vd-pill.ok{color:#2ce6a0;background:rgba(44,230,160,.14);border:1px solid rgba(44,230,160,.35)}
+.vd-pill.bad{color:#ff6472;background:rgba(255,90,105,.16);border:1px solid rgba(255,90,105,.45)}
+.vd-pill.warn{color:#ffbe55;background:rgba(255,182,72,.14);border:1px solid rgba(255,182,72,.4)}
+.vd-pill.off{color:#8aa6cc;background:rgba(90,130,190,.12);border:1px solid rgba(90,130,190,.3)}
+.vd-close{width:30px;height:30px;border-radius:8px;border:1px solid rgba(90,150,255,.25);background:rgba(12,34,74,.6);
+  color:#b6cdea;font-size:13px;line-height:1;cursor:pointer;flex:0 0 auto}
+.vd-close:hover{color:#fff;border-color:rgba(120,190,255,.5)}
+.vd-body{flex:1;overflow-y:auto;padding:12px 15px 22px;overscroll-behavior:contain}
+.vd-sec{margin-bottom:14px}
+.vd-sec h4{margin:0 0 8px;font-size:12px;font-weight:600;color:#7fa3d2;letter-spacing:.8px;display:flex;align-items:center;gap:6px}
+.vd-sec h4::before{content:"";width:3px;height:11px;border-radius:2px;background:#4fc3ff;box-shadow:0 0 8px #4fc3ff}
+.vd-sec h4 em{font-style:normal;font-size:10px;font-weight:600;color:#ffbe55;background:rgba(255,182,72,.12);
+  border:1px solid rgba(255,182,72,.3);padding:1px 6px;border-radius:99px;letter-spacing:0}
+.vd-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.vd-tile{border:1px solid rgba(84,150,250,.18);background:rgba(255,255,255,.035);border-radius:10px;padding:9px 11px;min-width:0}
+.vd-tile small{display:block;font-size:11px;color:#86a4cc;white-space:nowrap}
+.vd-tile b{display:block;font-size:19px;font-weight:800;color:#EEF6FF;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-family:"Bahnschrift","DIN Alternate",Consolas,monospace}
+.vd-tile b i{font-style:normal;font-size:11px;font-weight:400;color:#93aed3;margin-left:3px}
+.vd-tile span{display:block;font-size:10.5px;color:#6f8db6;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vd-tile.bad{border-color:rgba(255,90,105,.45);background:rgba(255,80,95,.10)}
+.vd-tile.bad b{color:#ff6472}
+.vd-tile.warn{border-color:rgba(255,182,72,.4);background:rgba(255,176,60,.08)}
+.vd-tile.warn b{color:#ffbe55}
+.vd-pos{display:flex;align-items:center;gap:10px;border:1px solid rgba(84,150,250,.18);background:rgba(4,20,48,.55);border-radius:10px;padding:10px 12px}
+.vd-pos .pin{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;color:#4fd0ff;background:rgba(63,208,255,.12);border:1px solid rgba(63,208,255,.3)}
+.vd-pos .pin svg{width:18px;height:18px}
+.vd-pos b{display:block;font-size:14px;color:#EAF4FF;font-family:Consolas,monospace;letter-spacing:.2px}
+.vd-pos small{display:block;font-size:11px;color:#7f9cc4;margin-top:3px}
+.vd-chartbox{border:1px solid rgba(84,150,250,.18);background:rgba(4,16,40,.55);border-radius:10px;padding:6px 6px 2px}
+.vd-chartbox canvas{display:block;width:100%;height:136px}
+.vd-events{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.vd-events li{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#C9DBF3;line-height:1.55;padding:7px 9px;border-radius:8px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(90,150,255,.12)}
+.vd-events li .dot{width:7px;height:7px;border-radius:50%;margin-top:5px;flex:0 0 auto;background:#4fa8ff}
+.vd-events li.alarm .dot{background:#ff5566;box-shadow:0 0 7px #ff5566}
+.vd-events li.warn .dot{background:#ffb648;box-shadow:0 0 7px #ffb648}
+.vd-events li.ok .dot{background:#2ce6a0}
+.vd-events li span{flex:1;min-width:0;word-break:break-word}
+.vd-events li time{font-size:10.5px;color:#6f8db6;font-family:Consolas,monospace;flex:0 0 auto;margin-top:2px}
+.vd-empty{font-size:12px;color:#6f8db6;padding:11px;text-align:center;border:1px dashed rgba(90,150,255,.22);border-radius:8px}
+.vd-foot{font-size:10.5px;color:#5f7ea8;text-align:center;margin-top:2px}
+@media (max-width:1100px){
+  .ochd .ov-tip{display:none}
+}
+@media (max-width:640px){
+  .ochd .ov-tip{display:none}
+  .vd-panel{top:auto;left:0;right:0;bottom:0;width:auto;height:84vh;border-left:0;border-top:1px solid rgba(84,160,255,.35);
+    border-radius:16px 16px 0 0;animation:vdUp .26s ease}
+  @keyframes vdUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  .vd-chartbox canvas{height:120px}
+}
+
 </style>
 </head>
 <body>
@@ -2665,14 +2747,14 @@ qa('#nav a').forEach(function(a){
 
 /* ============ v5：总览驾驶舱（1:1 模板）+ 定位模块 ============ */
 var OV={view:'overview', t:Date.now()/1000, devices:{}, trail:[], trailDev:'', dist:0, curGps:null,
-  spark:{online:[],orders:[],rate:[],alerts:[]}, copyText:''};
+  spark:{online:[],orders:[],rate:[],alerts:[]}, copyText:'', sel:null, vdKey:''};
 
 var OV_FLEET=[
-  {plate:'京A·F7283',from:'北京',to:'上海',temp:9.2,st:'异常',eta:'2h 15m',dur:64,ph:0.05},
-  {plate:'苏B·K3610',from:'南京',to:'广州',temp:3.8,st:'运输中',eta:'3h 40m',dur:74,ph:0.30},
-  {plate:'浙A·Q9271',from:'杭州',to:'成都',temp:5.1,st:'运输中',eta:'5h 20m',dur:82,ph:0.55},
-  {plate:'粤B·L2056',from:'深圳',to:'武汉',temp:4.0,st:'运输中',eta:'6h 10m',dur:76,ph:0.18},
-  {plate:'鲁A·D9832',from:'济南',to:'长沙',temp:6.7,st:'运输中',eta:'7h 05m',dur:70,ph:0.72}
+  {plate:'京A·F7283',from:'北京',to:'上海',temp:9.2,st:'异常',eta:'2h 15m',dur:64,ph:0.05,hum:62,lux:26,tilt:3.6,door:0,spd:68,alt:42,sats:10,cargo:'生鲜肉类 · 12.6 吨',risk:'厢内温度 9.2℃ 高于上限 8.0℃'},
+  {plate:'苏B·K3610',from:'南京',to:'广州',temp:3.8,st:'运输中',eta:'3h 40m',dur:74,ph:0.30,hum:58,lux:34,tilt:2.1,door:1,spd:54,alt:28,sats:9,cargo:'冷冻食品 · 8.4 吨',risk:'车门开启（干簧管门磁触发）'},
+  {plate:'浙A·Q9271',from:'杭州',to:'成都',temp:5.1,st:'运输中',eta:'5h 20m',dur:82,ph:0.55,hum:60,lux:21,tilt:1.8,door:0,spd:63,alt:36,sats:8,cargo:'乳制品 · 6.8 吨',risk:'定位信号弱（约 3 分钟未刷新）'},
+  {plate:'粤B·L2056',from:'深圳',to:'武汉',temp:4.0,st:'运输中',eta:'6h 10m',dur:76,ph:0.18,hum:59,lux:19,tilt:2.4,door:0,spd:58,alt:18,sats:11,cargo:'果蔬 · 5.2 吨',risk:''},
+  {plate:'鲁A·D9832',from:'济南',to:'长沙',temp:6.7,st:'运输中',eta:'7h 05m',dur:70,ph:0.72,hum:64,lux:29,tilt:2.6,door:0,spd:61,alt:26,sats:9,cargo:'速冻食品 · 9.0 吨',risk:''}
 ];
 
 var OV_ICONS={
@@ -2783,7 +2865,7 @@ function ovBuildDemoMap(svg){
     var c=ovCurve(a,b,bend);
     if(i>0) rh+='<path class="route2" d="M'+c.x1+','+c.y1+' Q'+c.cx.toFixed(1)+','+c.cy.toFixed(1)+' '+c.x2+','+c.y2+'"/>';
     var bad=v.st==='异常';
-    mh+='<g class="mk truck" data-i="'+i+'" transform="translate(0,0)">'
+    mh+='<g class="mk truck" data-i="'+i+'" data-key="'+ovEsc(v.plate)+'" transform="translate(0,0)">'
       +'<circle class="halo" r="14" fill="'+(bad?'rgba(255,90,106,.25)':'rgba(63,190,255,.24)')+'"/>'
       +'<use href="#sym-truck" x="-13" y="-23" width="26" height="22" filter="url(#mkGlow)"/>'
       +'<circle class="core" cx="13" cy="-19" r="3.6" fill="'+(bad?'#ff6a78':'#43e0a0')+'"/>'
@@ -2815,6 +2897,7 @@ function ovRenderMap(svg){
       gs[i].setAttribute('transform','translate('+p.x.toFixed(1)+','+p.y.toFixed(1)+')');
     }
     trailL.innerHTML='';
+    ovSelMarks(svg);
     var noteD=q('#ovMapNote'); if(noteD) noteD.classList.remove('on');
     return;
   }
@@ -2827,13 +2910,14 @@ function ovRenderMap(svg){
     gpsCount++;
     var xy=ovProj(dv.lon,dv.lat);
     var fresh=Date.now()-dv.at<15000;
-    mh+='<g class="mk real" transform="translate('+xy.x.toFixed(1)+','+xy.y.toFixed(1)+')" opacity="'+(fresh?1:0.55)+'">'
+    mh+='<g class="mk real" data-key="'+ovEsc(dev)+'" transform="translate('+xy.x.toFixed(1)+','+xy.y.toFixed(1)+')" opacity="'+(fresh?1:0.55)+'">'
       +'<circle class="halo" r="14"/>'
       +'<use href="#sym-truck" x="-13" y="-23" width="26" height="22" filter="url(#mkGlow)"/>'
       +'<circle class="core" cx="13" cy="-19" r="3.6"/>'
       +'<text class="mklabel" y="26">设备 '+ovEsc(dev)+'</text></g>';
   });
   marksL.innerHTML=mh;
+  ovSelMarks(svg);
   if(OV.trail.length>1){
     trailL.innerHTML='<polyline class="trail" points="'+OV.trail.map(function(p){ return p.x.toFixed(1)+','+p.y.toFixed(1); }).join(' ')+'"/>';
   }else{ trailL.innerHTML=''; }
@@ -2844,11 +2928,45 @@ function ovRenderMap(svg){
   }
 }
 
+/* 选中高亮：地图车辆标记 + 任务表行 */
+function ovSelMarks(svg){
+  if(!svg) return;
+  var ms=svg.querySelectorAll('.mk[data-key]');
+  for(var i=0;i<ms.length;i++) ms[i].classList.toggle('sel', ms[i].getAttribute('data-key')===OV.sel);
+}
+function ovSelMarksAll(){
+  ovSelMarks(q('#ovMap'));
+  ovSelMarks(q('#locMap'));
+  qa('#ovTaskBody tr[data-key], #taskBody tr[data-key]').forEach(function(tr){
+    tr.classList.toggle('sel', tr.getAttribute('data-key')===OV.sel);
+  });
+}
+function ovDemoSelIdx(){
+  if(OV.sel){ for(var i=0;i<OV_FLEET.length;i++){ if(OV_FLEET[i].plate===OV.sel) return i; } }
+  return 0;
+}
+function ovPickGpsDev(){
+  var dv0=OV.sel? OV.devices[OV.sel]:null;
+  if(dv0 && dv0.lat!==null && dv0.lon!==null) return OV.sel;
+  var best=null, bk='';
+  Object.keys(OV.devices).forEach(function(k){
+    var dv=OV.devices[k];
+    if(dv.lat!==null && dv.lon!==null && (!best || dv.at>best.at)){ best=dv; bk=k; }
+  });
+  return bk;
+}
+
 /* ---------- 数据写入 ---------- */
 function ovOnData(d, dev){
   var k=dev||S.dev||'--';
   var dv=OV.devices[k]||(OV.devices[k]={lat:null,lon:null,spd:null,alt:null,sats:null,at:0,cityFrom:null,cityNow:null});
   dv.at=Date.now(); dv.d=d;
+  dv.count=(dv.count||0)+1;
+  /* 每台设备各存最近 40 个上报点，供「车辆详情」画该车自己的温度曲线 */
+  var hh=dv.hist||(dv.hist={t:[],temp:[],hum:[],lux:[],tilt:[]});
+  hh.t.push(dv.at);
+  ['temp','hum','lux','tilt'].forEach(function(kk){ hh[kk].push(ovNum(d,[kk])); });
+  if(hh.t.length>40){ hh.t.shift(); hh.temp.shift(); hh.hum.shift(); hh.lux.shift(); hh.tilt.shift(); }
   var la=ovNum(d,['lat','latitude','la']), lo=ovNum(d,['lon','lng','longitude','lo']);
   if(la!==null && lo!==null && Math.abs(la)<=90 && Math.abs(lo)<=180 && !(Math.abs(la)<0.01 && Math.abs(lo)<0.01)){
     var had=!!dv.gpsOk;
@@ -2934,15 +3052,12 @@ var OV_SPK_DEMO={
 function ovUpdateGpsState(){
   var now=Date.now();
   if(S.demo){
-    var p=ovFleetPos(0), ll=ovInvProj(p.x,p.y);
-    OV.curGps={cls:'on',st:'演示定位',txt:'演示 '+ll.lat.toFixed(2)+','+ll.lon.toFixed(2)+' · 9星'};
+    var di=ovDemoSelIdx();
+    var p=ovFleetPos(di), ll=ovInvProj(p.x,p.y);
+    OV.curGps={cls:'on',st:'演示定位',txt:'演示 '+ll.lat.toFixed(2)+','+ll.lon.toFixed(2)+' · '+OV_FLEET[di].sats+'星'};
     return OV.curGps;
   }
-  var best=null, bk='';
-  Object.keys(OV.devices).forEach(function(k){
-    var dv=OV.devices[k];
-    if(dv.lat!==null && dv.lon!==null && (!best || dv.at>best.at)){ best=dv; bk=k; }
-  });
+  var bk=ovPickGpsDev(), best= bk? OV.devices[bk] : null;
   if(!best){ OV.curGps=null; return null; }
   var fresh=now-best.at<15000;
   OV.curGps={cls:fresh?'on':'off', st:fresh?'已定位':'最后位置',
@@ -3077,11 +3192,12 @@ function renderOvTasks(){
   if(S.demo){
     OV_FLEET.forEach(function(v){
       var bad=v.st==='异常';
-      h+='<tr><td class="plate">'+v.plate+'</td><td>'+v.from+' → '+v.to+'</td>'
+      var sc=(OV.sel===v.plate?' sel':'');
+      h+='<tr data-key="'+ovEsc(v.plate)+'" class="'+sc+'"><td class="plate">'+v.plate+'</td><td>'+v.from+' → '+v.to+'</td>'
         +'<td class="temp'+(bad?' bad':'')+'">'+v.temp.toFixed(1)+'℃</td>'
         +'<td class="state'+(bad?' bad':'')+'"><i></i>'+v.st+'</td>'
         +'<td class="eta">'+v.eta+'</td></tr>';
-      h2+='<tr><td class="plate">'+v.plate+'</td><td>'+v.from+' → '+v.to+'</td>'
+      h2+='<tr data-key="'+ovEsc(v.plate)+'" class="'+sc+'"><td class="plate">'+v.plate+'</td><td>'+v.from+' → '+v.to+'</td>'
         +'<td class="temp'+(bad?' bad':'')+'">'+v.temp.toFixed(1)+'℃</td>'
         +'<td class="state'+(bad?' bad':'')+'"><i></i>'+v.st+'</td><td class="eta">实时</td><td class="eta">'+v.from+'—'+v.to+'</td></tr>';
     });
@@ -3102,11 +3218,12 @@ function renderOvTasks(){
         var route=(dv.cityFrom && dv.cityNow)? (dv.cityFrom+' → '+dv.cityNow) : (dv.cityNow? dv.cityNow : '—');
         var eta=fresh? (age<3? '实时' : age+'s 前') : (age>=120? Math.floor(age/60)+'m 前' : age+'s 前');
         var gpsTxt=(dv.lat!==null && dv.lon!==null)? (dv.lat.toFixed(2)+', '+dv.lon.toFixed(2)) : '—';
-        h+='<tr><td class="plate">设备 '+ovEsc(dev)+'</td><td>'+route+'</td>'
+        var sc2=(OV.sel===dev?' sel':'');
+        h+='<tr data-key="'+ovEsc(dev)+'" class="'+sc2+'"><td class="plate">设备 '+ovEsc(dev)+'</td><td>'+route+'</td>'
           +'<td class="temp'+(bad?' bad':'')+'">'+(t===null? '--' : t.toFixed(1)+'℃')+'</td>'
           +'<td class="state'+stCls+'"><i></i>'+stTxt+'</td>'
           +'<td class="eta">'+eta+'</td></tr>';
-        h2+='<tr><td class="plate">设备 '+ovEsc(dev)+'</td><td>'+route+'</td>'
+        h2+='<tr data-key="'+ovEsc(dev)+'" class="'+sc2+'"><td class="plate">设备 '+ovEsc(dev)+'</td><td>'+route+'</td>'
           +'<td class="temp'+(bad?' bad':'')+'">'+(t===null? '--' : t.toFixed(1)+'℃')+'</td>'
           +'<td class="state'+stCls+'"><i></i>'+stTxt+'</td><td class="eta">'+eta+'</td><td class="eta">'+gpsTxt+'</td></tr>';
       });
@@ -3328,24 +3445,22 @@ function renderLocate(){
   function set(id,v){ var e=q('#'+id); if(e) e.textContent=v; }
   var now=Date.now();
   if(S.demo){
-    var p=ovFleetPos(0), ll=ovInvProj(p.x,p.y);
+    var di=ovDemoSelIdx(), fv=OV_FLEET[di];
+    var p=ovFleetPos(di), ll=ovInvProj(p.x,p.y);
     var nc=ovNearestCity(ll.lat,ll.lon);
     stEl.className='st demo'; stEl.innerHTML='<i></i>演示定位';
-    q('#locCoord').innerHTML='<small>当前坐标（纬度 / 经度）· 演示车辆 京A·F7283</small>'+ll.lat.toFixed(5)+' , '+ll.lon.toFixed(5);
+    q('#locCoord').innerHTML='<small>当前坐标（纬度 / 经度）· 演示车辆 '+ovEsc(fv.plate)+'</small>'+ll.lat.toFixed(5)+' , '+ll.lon.toFixed(5);
     set('locLat',ovFmtLat(ll.lat)); set('locLon',ovFmtLon(ll.lon));
-    set('locSpd','62.5 km/h'); set('locAlt','45 m'); set('locSats','9 颗');
+    set('locSpd',fv.spd.toFixed(1)+' km/h'); set('locAlt',fv.alt+' m'); set('locSats',fv.sats+' 颗');
     set('locCity', nc? nc.name+'（约 '+(nc.km<1?'<1':nc.km.toFixed(0))+' km）':'--');
     set('locTrailN','演示路线'); set('locAt',hms(new Date()));
     OV.copyText=ll.lat.toFixed(5)+','+ll.lon.toFixed(5);
-    var ln=q('#locNote'); if(ln) ln.textContent='演示定位 · 京A·F7283 沿 北京 → 上海 行驶（非真实坐标）';
-    OV.curGps={cls:'on', st:'演示定位', txt:'演示 '+ll.lat.toFixed(2)+','+ll.lon.toFixed(2)+' · 9星'};
+    var ln=q('#locNote'); if(ln) ln.textContent='演示定位 · '+fv.plate+' 沿 '+fv.from+' → '+fv.to+' 行驶（非真实坐标）';
+    OV.curGps={cls:'on', st:'演示定位', txt:'演示 '+ll.lat.toFixed(2)+','+ll.lon.toFixed(2)+' · '+fv.sats+'星'};
     return;
   }
-  var best=null, bk='';
-  Object.keys(OV.devices).forEach(function(k){
-    var dv=OV.devices[k];
-    if(dv.lat!==null && dv.lon!==null && (!best || dv.at>best.at)){ best=dv; bk=k; }
-  });
+  var bk=ovPickGpsDev();
+  var best= bk? OV.devices[bk] : null;
   if(!best){
     stEl.className='st off'; stEl.innerHTML='<i></i>未接入';
     q('#locCoord').innerHTML='<small>当前坐标（纬度 / 经度）</small>-- , --';
@@ -3388,6 +3503,250 @@ function ovFallbackCopy(txt){
   }catch(e){}
 }
 
+/* ---------- 车辆详情抽屉：点开任意车辆/设备，只看它自己的数据 ---------- */
+function ovEnsureVD(){
+  if(q('#vd')) return;
+  var d=document.createElement('div'); d.id='vd';
+  d.innerHTML='<div class="vd-mask" id="vdMask"></div>'
+    +'<aside class="vd-panel" id="vdPanel" role="dialog" aria-label="车辆详情">'
+    +'<div class="vd-hd">'
+    +'<span class="vd-ic" id="vdIc">'+OV_TRUCK+'</span>'
+    +'<div class="vd-tt"><b id="vdTitle">车辆详情</b><small id="vdSub">--</small></div>'
+    +'<span class="vd-pill off" id="vdPill">--</span>'
+    +'<button class="vd-close" id="vdClose" type="button" aria-label="关闭">✕</button>'
+    +'</div>'
+    +'<div class="vd-body" id="vdBody"></div>'
+    +'</aside>';
+  document.body.appendChild(d);
+  var mk=q('#vdMask'), cl=q('#vdClose');
+  if(mk) mk.addEventListener('click', ovCloseVd);
+  if(cl) cl.addEventListener('click', ovCloseVd);
+}
+function ovCloseVd(){
+  OV.vdKey=''; OV.sel=null;
+  var d=q('#vd'); if(d) d.classList.remove('on');
+  ovSelMarksAll();
+  try{ if(OV.view==='overview') renderOverview(); if(OV.view==='locate') renderLocate(); }catch(e){}
+  ovRenderMaps();
+}
+function ovVdGet(key){
+  if(!key) return null;
+  if(S.demo){
+    for(var i=0;i<OV_FLEET.length;i++){ if(OV_FLEET[i].plate===key) return {type:'demo', i:i, v:OV_FLEET[i]}; }
+    return null;
+  }
+  var dv=OV.devices[key];
+  return dv? {type:'real', dv:dv, key:key} : null;
+}
+function ovSelect(key){
+  ovEnsureVD();
+  var g=ovVdGet(key);
+  if(!g){ return; }
+  OV.sel=key; OV.vdKey=key;
+  var d=q('#vd'); if(d) d.classList.add('on');
+  var body=q('#vdBody'); if(body) body.scrollTop=0;
+  ovRefreshVd();
+  ovSelMarksAll();
+  try{
+    if(OV.view==='overview') renderOverview();
+    else if(OV.view==='locate') renderLocate();
+    else ovRenderMaps();
+  }catch(e){}
+}
+function ovVdTile(label,val,unit,sub,cls){
+  return '<div class="vd-tile'+(cls?' '+cls:'')+'"><small>'+label+'</small><b>'+val+(unit?'<i>'+unit+'</i>':'')+'</b><span>'+sub+'</span></div>';
+}
+function ovVdEventsHtml(list, emptyTxt){
+  if(!list || !list.length) return '<div class="vd-empty">'+ovEsc(emptyTxt||'暂无该车告警记录')+'</div>';
+  var h='<ul class="vd-events">';
+  list.forEach(function(e){
+    h+='<li class="'+(e.l||'info')+'"><i class="dot"></i><span>'+ovEsc(e.t)+'</span><time>'+(e.cur?'当前':hms(new Date(e.ts)))+'</time></li>';
+  });
+  return h+'</ul>';
+}
+/* 演示车辆：按车牌生成确定的温度曲线，末值等于该车当前温度（京A 车呈上扬超标形态） */
+function ovDemoSeries(i){
+  var v=OV_FLEET[i], n=26, arr=[], seed=i*1.7+0.5, amp=(i===0?1.0:0.45), drop=(i===0?2.4:0.7);
+  for(var k=0;k<n;k++){
+    var x=k/(n-1);
+    var wave=Math.sin(x*7.5+seed)*amp + Math.sin(x*17+seed*2)*amp*0.35;
+    arr.push(v.temp - (1-x)*drop + wave*(0.35+0.65*x));
+  }
+  arr[n-1]=v.temp;
+  return arr;
+}
+function ovVdDemo(g){
+  var v=g.v, i=g.i, bad=v.st==='异常';
+  var p=ovFleetPos(i), ll=ovInvProj(p.x,p.y), nc=ovNearestCity(ll.lat,ll.lon);
+  var t=v.temp, okT=(t>=2&&t<=8);
+  var h='<div class="vd-sec"><h4>实时数据 <em>DEMO · 演示数据</em></h4><div class="vd-grid">';
+  h+=ovVdTile('厢内温度', t.toFixed(1), '℃', '冷链区间 2.0–8.0℃', okT?'':'bad');
+  h+=ovVdTile('相对湿度', v.hum.toFixed(0), '%', '参考区间 40–70%', (v.hum>=40&&v.hum<=70)?'':'warn');
+  h+=ovVdTile('舱内光照', v.lux.toFixed(0), 'lx', v.lux<CFG.luxDark? '暗场正常（<'+CFG.luxDark+' lx）':'漏光预警', v.lux>=CFG.luxDark?'warn':'');
+  h+=ovVdTile('箱体倾角', v.tilt.toFixed(1), '°', '预警阈值 >'+CFG.tiltWarn+'°', Math.abs(v.tilt)>CFG.tiltWarn?'warn':'');
+  h+=ovVdTile('车门状态', v.door?'开启':'闭合', '', v.door?'干簧管门磁 · 异常':'干簧管门磁 · 正常', v.door?'warn':'');
+  h+=ovVdTile('当前车速', v.spd.toFixed(0), 'km/h', '定位模块推算', '');
+  h+=ovVdTile('卫星 / 海拔', String(v.sats), '颗', '海拔 '+v.alt+' m · GPS 已定位', '');
+  h+=ovVdTile('最近上报', '实时', '', '演示模拟 · 每秒刷新', '');
+  h+='</div></div>';
+  h+='<div class="vd-sec"><h4>当前定位</h4><div class="vd-pos"><span class="pin">'+ovIcon('gps')+'</span><div><b>'+ll.lat.toFixed(4)+'° N , '+ll.lon.toFixed(4)+'° E</b><small>'+(nc? '最近城市 '+nc.name+'（约 '+(nc.km<1?'<1':nc.km.toFixed(0))+' km）':'')+' · 线路 '+v.from+' → '+v.to+'</small></div></div></div>';
+  h+='<div class="vd-sec"><h4>该车温度变化</h4><div class="vd-chartbox"><canvas id="vdChart"></canvas></div></div>';
+  var evs=S.evLog.filter(function(e){ return String(e.t||'').indexOf(v.plate)>=0; }).slice(0,4)
+    .map(function(e){ return {l:e.l, t:e.t, ts:e.ts}; });
+  if(!evs.length && v.risk) evs.unshift({l:(bad?'alarm':'warn'), t:v.risk, ts:Date.now(), cur:true});
+  h+='<div class="vd-sec"><h4>该车告警 / 事件</h4>'+ovVdEventsHtml(evs,'该车暂无告警记录')+'</div>';
+  h+='<div class="vd-foot">演示数据 · 非真实读数（仅用于展示交互）</div>';
+  return {
+    title:'车辆 '+v.plate,
+    sub:v.from+' → '+v.to+' · '+(v.cargo||'冷链运输'),
+    pillCls:bad?'bad':'ok', pillTxt:bad?'异常':'运输中', tone:bad?'bad':'ok',
+    html:h, series:ovDemoSeries(i), band:[2,8], color:bad?'#ff6472':'#3fd0ff'
+  };
+}
+function ovVdReal(g){
+  var dv=g.dv, key=g.key, d=dv.d||{};
+  var now=Date.now(), age=Math.max(0, Math.round((now-dv.at)/1000)), fresh=age<20;
+  var t=ovNum(d,['temp']), hum=ovNum(d,['hum']), lux=ovNum(d,['lux']), tilt=ovNum(d,['tilt']), door=ovNum(d,['door']);
+  var badT=fresh && t!==null && (t<CFG.tLow||t>CFG.tHigh);
+  var warnH=fresh && hum!==null && (hum<40||hum>70);
+  var warnL=fresh && lux!==null && lux>=CFG.luxDark;
+  var warnTilt=fresh && tilt!==null && Math.abs(tilt)>CFG.tiltWarn;
+  var warnDoor=fresh && door===1;
+  var staleTxt=age>=120? Math.floor(age/60)+' 分钟前' : age+' 秒前';
+  var anyWarn=warnH||warnL||warnTilt||warnDoor;
+  var pillCls=!fresh?'off':(badT?'bad':(anyWarn?'warn':'ok'));
+  var pillTxt=!fresh?'离线':(badT?'异常':(anyWarn?'预警':'监测中'));
+  var gpsOk=dv.lat!==null && dv.lon!==null;
+  var route=(dv.cityFrom && dv.cityNow)? (dv.cityFrom===dv.cityNow? dv.cityNow+' 周边' : dv.cityFrom+' → '+dv.cityNow) : (dv.cityNow? dv.cityNow+' 周边' : '暂无定位');
+  var h='<div class="vd-sec"><h4>实时数据 <em>LIVE · 真实设备</em></h4><div class="vd-grid">';
+  h+=ovVdTile('厢内温度', t===null?'--':t.toFixed(1), '℃', '阈值 '+ovRangeLabel(), badT?'bad':'');
+  h+=ovVdTile('相对湿度', hum===null?'--':hum.toFixed(0), '%', '参考区间 40–70%', warnH?'warn':'');
+  h+=ovVdTile('舱内光照', lux===null?'--':lux.toFixed(0), 'lx', lux===null?'未上报':(lux<CFG.luxDark?'暗场正常（<'+CFG.luxDark+' lx）':'漏光预警'), warnL?'warn':'');
+  h+=ovVdTile('箱体倾角', tilt===null?'--':tilt.toFixed(1), '°', '预警阈值 >'+CFG.tiltWarn+'°', warnTilt?'warn':'');
+  h+=ovVdTile('车门状态', door===null?'--':(door===1?'开启':'闭合'), '', '干簧管门磁', warnDoor?'warn':'');
+  h+=ovVdTile('当前车速', (dv.spd!==null&&dv.spd!==undefined)? (+dv.spd).toFixed(0):'--', 'km/h', '定位模块推算', '');
+  h+=ovVdTile('卫星 / 海拔', (dv.sats!==null&&dv.sats!==undefined)? (+dv.sats).toFixed(0):'--', '颗',
+    gpsOk? ('海拔 '+(dv.alt!==null&&dv.alt!==undefined? (+dv.alt).toFixed(0):'--')+' m') : '未接入定位模块', '');
+  h+=ovVdTile('最近上报', fresh?'实时':staleTxt, '', '共 '+(dv.count||1)+' 个数据包', !fresh?'warn':'');
+  h+='</div></div>';
+  if(gpsOk){
+    var nc=ovNearestCity(dv.lat,dv.lon);
+    h+='<div class="vd-sec"><h4>当前定位</h4><div class="vd-pos"><span class="pin">'+ovIcon('gps')+'</span><div><b>'+dv.lat.toFixed(4)+'° N , '+dv.lon.toFixed(4)+'° E</b><small>'+(nc? '最近城市 '+nc.name+'（约 '+(nc.km<1?'<1':nc.km.toFixed(0))+' km）':'')+' · '+ovEsc(route)+'</small></div></div></div>';
+  }else{
+    h+='<div class="vd-sec"><h4>当前定位</h4><div class="vd-empty">该设备尚未上报 lat / lon，暂无定位</div></div>';
+  }
+  h+='<div class="vd-sec"><h4>该车温度变化</h4><div class="vd-chartbox"><canvas id="vdChart"></canvas></div></div>';
+  var evs=[];
+  if(fresh){
+    if(badT) evs.push({l:'alarm', t:'厢内温度 '+t.toFixed(1)+'℃ 超出阈值 '+ovRangeLabel(), ts:now, cur:true});
+    if(warnDoor) evs.push({l:'warn', t:'车门处于开启状态', ts:now, cur:true});
+    if(warnTilt) evs.push({l:'warn', t:'箱体倾角 '+tilt.toFixed(1)+'° 超过预警阈值 '+CFG.tiltWarn+'°', ts:now, cur:true});
+    if(warnL) evs.push({l:'warn', t:'舱内光照 '+lux.toFixed(0)+' lx 超过暗场阈值 '+CFG.luxDark+' lx', ts:now, cur:true});
+  }
+  S.evLog.filter(function(e){ return String(e.t||'').indexOf(key)>=0; }).slice(0,3).forEach(function(e){ evs.push({l:e.l, t:e.t, ts:e.ts}); });
+  if(evs.length>4) evs=evs.slice(0,4);
+  h+='<div class="vd-sec"><h4>该车告警 / 事件</h4>'+ovVdEventsHtml(evs,'该设备暂无告警记录')+'</div>';
+  h+='<div class="vd-foot">真实设备数据 · 设备 '+ovEsc(key)+' · 仅展示该设备自己的上报</div>';
+  var hist=(dv.hist && dv.hist.temp)? dv.hist.temp.filter(has) : [];
+  return {
+    title:'设备 '+key,
+    sub:route+' · '+(fresh?'在线':'离线（'+staleTxt+'）'),
+    pillCls:pillCls, pillTxt:pillTxt, tone:pillCls,
+    html:h, series:(hist.length>=2? hist:[]), band:[CFG.tLow,CFG.tHigh], color:badT?'#ff6472':'#3fd0ff'
+  };
+}
+function ovRefreshVd(){
+  if(!OV.vdKey) return;
+  var g=ovVdGet(OV.vdKey);
+  if(!g){ ovCloseVd(); return; }
+  var o=g.type==='demo'? ovVdDemo(g) : ovVdReal(g);
+  var title=q('#vdTitle'), sub=q('#vdSub'), pill=q('#vdPill'), body=q('#vdBody'), ic=q('#vdIc');
+  if(title) title.textContent=o.title;
+  if(sub) sub.textContent=o.sub;
+  if(pill){ pill.className='vd-pill '+o.pillCls; pill.textContent=o.pillTxt; }
+  if(ic) ic.className='vd-ic '+o.tone;
+  if(!body) return;
+  var sc=body.scrollTop;
+  body.innerHTML=o.html;
+  body.scrollTop=sc;
+  var cv=q('#vdChart'); if(cv) ovVdChart(cv, o.series, o.band, o.color);
+}
+/* 详情里的迷你温度曲线：带安全区间色带 + 末点高亮 */
+function ovVdChart(cv, arr, band, color){
+  if(!cv) return;
+  var W=cv.clientWidth, H=cv.clientHeight; if(!W||!H) return;
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
+  var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+  var P={l:34,r:10,t:10,b:8}, iw=W-P.l-P.r, ih=H-P.t-P.b;
+  var data=(arr||[]).filter(has);
+  var mn=band[0], mx=band[1];
+  if(data.length>=2){ mn=Math.min(mn, Math.min.apply(null,data)); mx=Math.max(mx, Math.max.apply(null,data)); }
+  if(mx-mn<1) mx=mn+1;
+  var pad=(mx-mn)*0.16; mn-=pad; mx+=pad;
+  var X=function(i){ return P.l + (data.length>1? i/(data.length-1):0.5)*iw; };
+  var Y=function(v){ return P.t + ih - ((v-mn)/(mx-mn))*ih; };
+  // 网格
+  ctx.strokeStyle='rgba(120,170,255,.10)'; ctx.lineWidth=1;
+  for(var g=0;g<=3;g++){ var gy=P.t+ih*g/3; ctx.beginPath(); ctx.moveTo(P.l,gy); ctx.lineTo(W-P.r,gy); ctx.stroke(); }
+  // 安全区间
+  var y1=Y(Math.min(band[1],mx)), y2=Y(Math.max(band[0],mn));
+  ctx.fillStyle='rgba(44,230,160,.12)'; ctx.fillRect(P.l, Math.max(P.t,y1), iw, Math.min(P.t+ih,y2)-Math.max(P.t,y1));
+  ctx.save(); ctx.setLineDash([4,3]); ctx.strokeStyle='rgba(44,230,160,.6)'; ctx.lineWidth=1;
+  [band[0],band[1]].forEach(function(bv){
+    var by=Y(bv); if(by<P.t||by>P.t+ih) return;
+    ctx.beginPath(); ctx.moveTo(P.l,by); ctx.lineTo(W-P.r,by); ctx.stroke();
+  });
+  ctx.restore();
+  ctx.font='9.5px Consolas,monospace'; ctx.fillStyle='#6d8db8'; ctx.textAlign='right'; ctx.textBaseline='middle';
+  ctx.fillText(band[1].toFixed(0)+'°', P.l-4, Math.max(P.t+6,y1));
+  ctx.fillText(band[0].toFixed(0)+'°', P.l-4, Math.min(P.t+ih-4,y2));
+  if(data.length<2){
+    ctx.fillStyle='#6383ae'; ctx.font='11.5px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('该设备上报点不足，持续上报后自动绘制曲线', P.l+iw/2, P.t+ih/2);
+    return;
+  }
+  // 面积
+  ctx.beginPath();
+  for(var k=0;k<data.length;k++){ var x=X(k), y=Y(data[k]); if(k===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+  ctx.lineTo(X(data.length-1),P.t+ih); ctx.lineTo(X(0),P.t+ih); ctx.closePath();
+  var grad=ctx.createLinearGradient(0,P.t,0,P.t+ih);
+  grad.addColorStop(0,rgba(color,.30)); grad.addColorStop(1,rgba(color,0));
+  ctx.fillStyle=grad; ctx.fill();
+  // 折线
+  ctx.beginPath();
+  for(var k2=0;k2<data.length;k2++){ var x2=X(k2), y2v=Y(data[k2]); if(k2===0) ctx.moveTo(x2,y2v); else ctx.lineTo(x2,y2v); }
+  ctx.strokeStyle=color; ctx.lineWidth=2; ctx.lineJoin='round'; ctx.lineCap='round';
+  ctx.shadowColor=rgba(color,.6); ctx.shadowBlur=6; ctx.stroke(); ctx.shadowBlur=0;
+  var lx=X(data.length-1), ly=Y(data[data.length-1]);
+  ctx.beginPath(); ctx.arc(lx,ly,4.5,0,Math.PI*2); ctx.fillStyle=rgba(color,.25); ctx.fill();
+  ctx.beginPath(); ctx.arc(lx,ly,2.4,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill();
+}
+/* 点击地图车辆标记 / 任务行 → 打开该车详情 */
+function ovDocClick(e){
+  var t=e.target; if(!t || !t.closest) return;
+  if(t.closest('#vd')) return;
+  var el=t.closest('.mk[data-key], #ovTaskBody tr[data-key], #taskBody tr[data-key]');
+  if(!el) return;
+  var key=el.getAttribute('data-key'); if(!key) return;
+  if(e.preventDefault) e.preventDefault();
+  ovSelect(key);
+}
+function ovAddTips(){
+  function addTip(host, txt){
+    if(!host) return;
+    var hd=host.querySelector('.ochd'); if(!hd || hd.querySelector('.ov-tip')) return;
+    var sp=hd.querySelector('.spacer');
+    var s=document.createElement('span'); s.className='ov-tip'; s.textContent=txt;
+    if(sp && sp.parentNode===hd) hd.insertBefore(s, sp); else hd.appendChild(s);
+  }
+  var a=q('#ovTaskBody'), b=q('#taskBody');
+  if(a && a.closest) addTip(a.closest('.ocard'), '点击行查看该车数据');
+  if(b && b.closest) addTip(b.closest('.ocard'), '点击行查看该车数据');
+  addTip(q('#ovMapCard'), '点击车辆标记查看数据');
+  var lm=q('#locMap'); if(lm && lm.closest) addTip(lm.closest('.ocard'), '点击车辆标记查看数据');
+}
+
 /* ---------- 视图切换 & 定时刷新 ---------- */
 function showView(name){
   var ok=false;
@@ -3414,6 +3773,7 @@ function ovTick(){
   if(v==='overview'){ renderOverview(); ovRenderMaps(); drawOvTrend(); }
   else if(v==='locate'){ renderLocate(); ovRenderMaps(); }
   else{ ovRenderMaps(); }
+  if(OV.vdKey) ovRefreshVd();
 }
 
 function exportAlertsCsv(){
@@ -3445,6 +3805,10 @@ function ovStart(){
     ovRenderMaps();
     var n=q('#locNote'); if(n){ var old=n.textContent; n.textContent='已刷新当前定位点'; setTimeout(function(){ if(OV.view==='locate') renderLocate(); else n.textContent=old; },1500); }
   };
+  ovEnsureVD();
+  document.addEventListener('click', ovDocClick);
+  document.addEventListener('keydown', function(e){ if((e.key==='Escape'||e.keyCode===27) && OV.vdKey) ovCloseVd(); });
+  ovAddTips();
   setInterval(ovTick, 1000);
   try{
     if((/[?&]demo=1/.test(location.search) || location.hash==='#demo') && !S.demo){
