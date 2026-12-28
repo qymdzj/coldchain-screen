@@ -1067,6 +1067,163 @@ button.fsel{font-family:inherit;line-height:1;appearance:none}
 @media (max-width:640px){
   .ovk .d{display:none}
 }
+/* ================= v6：多模态融合研判 + 趋势提前预警 ================= */
+.ov-fuse{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(370px,1fr);gap:0;
+  margin-bottom:16px;padding:12px 16px 12px 18px;
+  background:linear-gradient(135deg,rgba(13,43,94,.96) 0%,rgba(7,24,58,.96) 100%);
+  border-color:rgba(72,160,255,.34);
+  box-shadow:inset 0 1px 0 rgba(140,200,255,.12),0 18px 42px -30px rgba(0,0,0,.95)}
+.ov-fuse[data-l="2"]{border-color:rgba(255,182,72,.5);box-shadow:0 0 34px -18px rgba(255,180,70,.75),inset 0 1px 0 rgba(255,210,130,.14)}
+.ov-fuse[data-l="3"]{border-color:rgba(255,90,106,.55);box-shadow:0 0 36px -16px rgba(255,80,95,.8),inset 0 1px 0 rgba(255,150,160,.16)}
+.of-main{border-right:1px solid rgba(84,150,250,.16);padding-right:16px;min-width:0}
+.of-hd{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+.of-hd h2{margin:0;font-size:14.5px;font-weight:700;letter-spacing:.7px;color:#EDF6FF;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.of-hd h2 svg{width:18px;height:18px;color:#5ad8ff;filter:drop-shadow(0 0 7px rgba(70,200,255,.65));flex:0 0 auto}
+.of-hd em{font-style:normal;font-size:10px;letter-spacing:1.5px;color:#5d7ca6;text-transform:uppercase}
+.of-hd .spacer{flex:1}
+.of-target{font-size:11px;color:#A8C9F7;border:1px solid rgba(84,150,250,.28);padding:2px 8px;border-radius:99px;background:rgba(10,34,76,.65);white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.of-pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid;white-space:nowrap}
+.of-pill.idle,.of-pill.off{color:#8aa6cc;border-color:rgba(110,150,210,.32);background:rgba(90,130,190,.12)}
+.of-pill.ok{color:#2ce6a0;border-color:rgba(44,230,160,.4);background:rgba(44,230,160,.12)}
+.of-pill.warn{color:#ffbe55;border-color:rgba(255,182,72,.48);background:rgba(255,182,72,.13);box-shadow:0 0 14px -6px rgba(255,182,72,.8)}
+.of-pill.bad{color:#ff7a87;border-color:rgba(255,90,106,.52);background:rgba(255,90,106,.14);box-shadow:0 0 14px -6px rgba(255,90,106,.85)}
+.of-body{display:flex;align-items:center;gap:14px}
+.of-score{width:98px;flex:0 0 98px;text-align:center;padding:4px 0 5px;border-radius:10px;border:1px solid rgba(84,150,250,.18);background:rgba(5,20,48,.55)}
+.of-score b{display:block;font-size:36px;line-height:1.05;font-weight:800;letter-spacing:-.5px;color:#2ce6a0;font-family:"Bahnschrift","DIN Alternate","Segoe UI",Consolas,monospace;font-variant-numeric:tabular-nums;transition:color .25s}
+.of-score small{display:block;font-size:10px;color:#7f9cc4;margin-top:2px}
+.of-score small i{font-style:normal;color:#5f7ea8}
+.ov-fuse[data-l="2"] .of-score b{color:#ffbe55}
+.ov-fuse[data-l="3"] .of-score b{color:#ff6573}
+.ov-fuse[data-l="0"] .of-score b,.ov-fuse[data-l="off"] .of-score b{color:#7c93b5}
+.of-mid{flex:1;min-width:0}
+.of-bar{position:relative;height:8px;border-radius:99px;background:rgba(66,118,196,.24);overflow:hidden;border:1px solid rgba(84,150,250,.14)}
+.of-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2ce6a0,#5ad8ff);box-shadow:0 0 12px -2px rgba(44,230,160,.7);transition:width .35s ease}
+.ov-fuse[data-l="2"] .of-bar i{background:linear-gradient(90deg,#ffb648,#ffd27a);box-shadow:0 0 12px -2px rgba(255,182,72,.75)}
+.ov-fuse[data-l="3"] .of-bar i{background:linear-gradient(90deg,#ff4d5e,#ff8a95);box-shadow:0 0 12px -2px rgba(255,90,106,.8)}
+.of-bar span{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.38);pointer-events:none}
+.of-scale{display:flex;justify-content:space-between;font-size:9.5px;color:#6d8db8;margin-top:3px;letter-spacing:.2px}
+.of-forecast{font-size:12.5px;color:#D5E7FF;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.of-forecast.up{color:#ffce78}
+.of-evi{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;min-height:20px}
+.oevi{font-size:10.5px;line-height:1.35;padding:2px 7px;border-radius:5px;border:1px solid rgba(84,150,250,.22);background:rgba(12,38,82,.55);color:#AECBEF;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.oevi.ok{color:#83e3bf;border-color:rgba(44,230,160,.28);background:rgba(44,230,160,.07)}
+.oevi.warn{color:#ffd28a;border-color:rgba(255,182,72,.42);background:rgba(255,175,60,.11)}
+.oevi.bad{color:#ff9ca6;border-color:rgba(255,90,106,.46);background:rgba(255,80,95,.12)}
+.oevi.syn{color:#c9beff;border-color:rgba(157,140,255,.45);background:rgba(157,140,255,.12)}
+.of-mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-content:center;padding-left:16px}
+.fmod{position:relative;display:flex;flex-direction:column;gap:1px;padding:5px 7px 5px;border-radius:7px;
+  border:1px solid rgba(84,150,250,.18);background:rgba(9,29,66,.66);min-width:0;overflow:hidden}
+.fmod i{font-style:normal;font-size:9.5px;color:#7fa3d2;white-space:nowrap;letter-spacing:.2px}
+.fmod b{font-size:11.5px;font-weight:600;color:#D9E9FF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:22px}
+.fmod em{position:absolute;right:6px;top:5px;font-style:normal;font-size:9.5px;font-family:Consolas,monospace;color:#6d8db8}
+.fmod.warn{border-color:rgba(255,182,72,.42);background:rgba(255,175,60,.085)}
+.fmod.warn b{color:#ffd28a}.fmod.warn em{color:#ffbe55}
+.fmod.bad{border-color:rgba(255,90,106,.48);background:rgba(255,80,95,.11)}
+.fmod.bad b{color:#ff9ca6}.fmod.bad em{color:#ff7a87}
+.fmod.idle{opacity:.66}
+.fmod.idle b{color:#738fb8}
+
+/* 监控页风险卡：融合摘要 */
+.fuse-mini{padding:10px 16px 2px}
+.fuse-mini .fm-h{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:#8ea9cf;margin-bottom:5px}
+.fuse-mini .fm-h b{color:#dcecff;font-weight:600}
+.fuse-mini .fm-ev{display:flex;flex-wrap:wrap;gap:5px}
+.fuse-mini .fm-ev span{font-size:10.5px;line-height:1.35;padding:2px 6px;border-radius:5px;background:rgba(12,36,78,.55);border:1px solid rgba(84,150,250,.2);color:#b9d4f5;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fuse-mini .fm-ev span.ok{color:#83e3bf;border-color:rgba(44,230,160,.28)}
+.fuse-mini .fm-ev span.warn{color:#ffd28a;border-color:rgba(255,182,72,.4);background:rgba(255,175,60,.1)}
+.fuse-mini .fm-ev span.bad{color:#ff9ca6;border-color:rgba(255,90,106,.45);background:rgba(255,80,95,.11)}
+.fuse-mini .fm-ev span.syn{color:#c9beff;border-color:rgba(157,140,255,.42);background:rgba(157,140,255,.11)}
+.view .ringTxt{width:118px}
+.view .ringTxt span{line-height:1.5}
+
+/* 车辆详情抽屉：融合板块 */
+.vd-fuse{border:1px solid rgba(84,150,250,.24);border-radius:10px;padding:10px 11px;background:linear-gradient(180deg,rgba(14,44,92,.62),rgba(7,24,56,.62))}
+.vd-fuse-top{display:flex;align-items:center;gap:10px}
+.vd-fuse-top b{font-size:30px;line-height:1;font-weight:800;font-family:"Bahnschrift","DIN Alternate",Consolas,monospace;min-width:48px;text-align:center}
+.vd-fuse-top b.ok{color:#2ce6a0}.vd-fuse-top b.warn{color:#ffbe55}.vd-fuse-top b.bad{color:#ff6472}
+.vd-fuse-top strong{display:block;font-size:13px;font-weight:700}
+.vd-fuse-top small{display:block;font-size:10.5px;color:#86a4cc;margin-top:3px;line-height:1.45}
+.vd-fuse-forecast{margin-top:8px;font-size:11.5px;color:#cfe3ff;padding:6px 8px;border-radius:7px;background:rgba(5,18,44,.58);border-left:2px solid #4fc3ff;line-height:1.55}
+.vd-fuse-mods{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:8px}
+.vd-fuse-mods span{display:flex;align-items:center;gap:5px;font-size:10.5px;color:#9eb9dc;background:rgba(10,32,72,.62);border:1px solid rgba(84,150,250,.18);border-radius:6px;padding:4px 6px;min-width:0}
+.vd-fuse-mods span i{font-style:normal;color:#7fa3d2;flex:0 0 auto}
+.vd-fuse-mods span b{font-weight:600;color:#d5e7ff;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vd-fuse-mods span em{font-style:normal;font-size:9.5px;color:#6f8db6;font-family:Consolas,monospace;flex:0 0 auto}
+.vd-fuse-mods span.warn{border-color:rgba(255,182,72,.4);background:rgba(255,175,60,.08)}
+.vd-fuse-mods span.warn b,.vd-fuse-mods span.warn em{color:#ffd28a}
+.vd-fuse-mods span.bad{border-color:rgba(255,90,106,.45);background:rgba(255,80,95,.1)}
+.vd-fuse-mods span.bad b,.vd-fuse-mods span.bad em{color:#ff9ca6}
+.vd-fuse-evi{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.vd-fuse-evi li{font-size:11.5px;color:#c7dcf6;line-height:1.5;padding-left:11px;position:relative}
+.vd-fuse-evi li::before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%;background:#ffb648}
+.vd-fuse-evi li.bad::before{background:#ff5566}
+.vd-fuse-evi li.syn::before{background:#9d8cff}
+.vd-fuse-evi li i{font-style:normal;color:#ffbe55;font-family:Consolas,monospace;font-size:10.5px}
+.vd-fuse-ok{font-size:11.5px;color:#83e3bf;margin-top:8px}
+
+/* 模型说明弹窗 */
+.fuse-mask{position:fixed;inset:0;background:rgba(2,8,20,.72);backdrop-filter:blur(4px);z-index:120;display:none}
+.fuse-mask.on{display:block}
+.fuse-dialog{position:fixed;z-index:121;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,92vw);max-height:86vh;overflow-y:auto;
+  display:none;border:1px solid rgba(84,160,255,.36);border-radius:14px;background:linear-gradient(180deg,#0b2354 0%,#071a3d 100%);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(140,200,255,.14);padding:0}
+.fuse-dialog.on{display:block}
+.fuse-dlg-hd{display:flex;align-items:center;gap:10px;padding:16px 18px 13px;border-bottom:1px solid rgba(84,150,250,.18);position:sticky;top:0;background:linear-gradient(180deg,#0b2354 80%,rgba(11,35,84,.92));z-index:2}
+.fuse-dlg-hd>div{flex:1;min-width:0}
+.fuse-dlg-hd h2{margin:0;font-size:17px;color:#F1F8FF;letter-spacing:.6px}
+.fuse-dlg-hd em{font-style:normal;font-size:10px;letter-spacing:1.5px;color:#5f80ac;text-transform:uppercase}
+.fuse-dlg-body{padding:14px 18px 20px}
+.fuse-lead{font-size:13px;line-height:1.85;color:#C9DDF7;margin:0 0 11px}
+.fuse-lead b{color:#7ad8ff}
+.fuse-formula{font-size:13px;color:#EAF6FF;background:rgba(5,18,46,.68);border:1px solid rgba(84,150,250,.24);border-left:3px solid #4fc3ff;border-radius:8px;padding:10px 12px;line-height:1.7;font-family:Consolas,"Microsoft YaHei",monospace}
+.fuse-dlg-sec{margin-top:14px}
+.fuse-dlg-sec h3{margin:0 0 8px;font-size:13px;color:#8FD4FF;letter-spacing:.5px;display:flex;align-items:center;gap:6px}
+.fuse-dlg-sec h3::before{content:"";width:3px;height:12px;border-radius:2px;background:#4fc3ff;box-shadow:0 0 8px #4fc3ff}
+.fuse-dlg-sec p{font-size:12px;line-height:1.8;color:#B8D0EF;margin:0 0 6px}
+.fuse-dlg-sec p b{color:#FFD28A}
+.fuse-wgrid{display:flex;flex-direction:column;gap:6px}
+.fuse-wrow{display:grid;grid-template-columns:74px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:11.5px;color:#C7DCF6;position:relative;padding-bottom:5px}
+.fuse-wrow b{color:#EAF4FF}
+.fuse-wrow span{color:#8fa9cb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fuse-wrow em{font-style:normal;font-family:Consolas,monospace;color:#7ad8ff;text-align:right}
+.fuse-wrow i{position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:rgba(66,118,196,.25);overflow:hidden}
+.fuse-wrow i u{display:block;height:100%;background:linear-gradient(90deg,#2f7dff,#4fd0ff)}
+.fuse-note{font-size:11px;color:#7391ba;line-height:1.7;margin-top:8px!important}
+.fuse-rules{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.fuse-rules li{font-size:12px;line-height:1.65;color:#C1D7F3;padding-left:13px;position:relative}
+.fuse-rules li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:#4fc3ff}
+.fuse-rules li b{color:#EAF4FF}
+.fuse-rules li em{font-style:normal;color:#ffbe55;font-family:Consolas,monospace;margin-left:4px}
+
+@media (max-width:1500px){
+  .ov-fuse{grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr)}
+  .of-mods{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding-left:12px}
+  .fmod b{font-size:10.8px}
+}
+@media (max-width:1280px){
+  .ov-fuse{grid-template-columns:1fr}
+  .of-main{border-right:0;padding-right:0;margin-bottom:10px}
+  .of-mods{padding-left:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .of-hd em{display:none}
+  .of-target{max-width:140px}
+}
+@media (max-width:640px){
+  .ov-fuse{padding:11px 12px}
+  .of-hd{gap:6px}
+  .of-hd h2{font-size:13.5px}
+  .of-hd .lnk{font-size:11px;margin-left:auto}
+  .of-body{gap:10px}
+  .of-score{width:78px;flex-basis:78px}
+  .of-score b{font-size:29px}
+  .of-mods{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .of-forecast{white-space:normal;line-height:1.5}
+  .oevi{white-space:normal}
+  .fuse-dlg-body{padding:12px 14px 18px}
+  .fuse-wrow{grid-template-columns:64px minmax(0,1fr) 38px}
+}
+
 </style>
 </head>
 <body>
@@ -1237,6 +1394,33 @@ button.fsel{font-family:inherit;line-height:1;appearance:none}
             <canvas class="ospk" data-ospark="alerts"></canvas>
           </div>
         </div>
+
+        <!-- 多模态融合研判（核心创新：多模态加权 + 交叉证据 + 趋势提前预警） -->
+        <section class="ocard ov-fuse" id="ovFusionCard" data-l="0">
+          <div class="of-main">
+            <div class="of-hd">
+              <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M6.8 10.4 10.2 6.7M13.8 6.7l3.4 3.7M6.8 13.6l3.4 3.7M13.8 17.3l3.4-3.7M12 7.2v9.6"/></svg>
+                多模态融合风险研判
+              </h2>
+              <em>Multimodal Fusion</em>
+              <span class="of-target" id="fuseTarget">当前车辆 --</span>
+              <span class="of-pill idle" id="fusePill">等待数据</span>
+              <div class="spacer"></div>
+              <button class="lnk" id="fuseInfoBtn" type="button">融合模型说明 →</button>
+            </div>
+            <div class="of-body">
+              <div class="of-score"><b id="fuseScore">--</b><small>融合风险分 <i>/100</i></small></div>
+              <div class="of-mid">
+                <div class="of-bar"><i id="fuseBar"></i><span id="fuseWarnMark" style="left:10%"></span><span id="fuseAlarmMark" style="left:50%"></span></div>
+                <div class="of-scale"><span>正常</span><span id="fuseWarnLbl">预警 ≥10</span><span id="fuseAlarmLbl">报警 ≥50</span></div>
+                <div class="of-forecast" id="fuseForecast">等待设备上报后计算温度趋势…</div>
+                <div class="of-evi" id="fuseEvi"><span class="oevi ok">等待设备上报后开始多模态融合研判</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="of-mods" id="fuseMods"></div>
+        </section>
 
         <!-- 中部：地图 + 实时告警 -->
         <div class="ov-mid">
@@ -1449,9 +1633,9 @@ button.fsel{font-family:inherit;line-height:1;appearance:none}
             <div class="card-hd">
               <h2>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.6-3 8.2-7 9.5-4-1.3-7-4.9-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg>
-                风险状态
+                多模态融合风险
               </h2>
-              <em>Risk Score</em>
+              <em>Multimodal Risk Score</em>
             </div>
             <div class="ringWrap">
               <svg class="ring" viewBox="0 0 132 132">
@@ -1480,6 +1664,7 @@ button.fsel{font-family:inherit;line-height:1;appearance:none}
                 <div class="track"><div class="zone" id="bLuxZone" style="left:0;right:70%"></div><div class="mk" id="bLuxMk" style="left:0"></div></div>
               </div>
             </div>
+            <div class="fuse-mini" id="fuseMini"><div class="fm-h"><span>融合证据</span><b>--</b></div></div>
           </section>
         </div>
       </section>
@@ -1877,6 +2062,17 @@ button.fsel{font-family:inherit;line-height:1;appearance:none}
     <button class="btn ghost sm" data-preset="cold">冷链 2–8℃ 档</button>
   </div>
 
+  <h4>多模态融合研判</h4>
+  <div class="row2">
+    <div><label>预警分数阈值</label><input id="cfgFuseWarn" type="number" step="1" min="1" max="99"></div>
+    <div><label>报警分数阈值</label><input id="cfgFuseAlarm" type="number" step="1" min="2" max="100"></div>
+  </div>
+  <label>趋势预测窗口（分钟）</label>
+  <input id="cfgTrendHorizon" type="number" step="1" min="3" max="60">
+  <div class="hintbox" style="margin-top:8px">
+    融合模型综合 <b>温度、温升趋势、湿度、光照、姿态/冲击、门磁</b> 六类模态：加权证据 + 多模态交叉增强 + 趋势外推。单模态轻度越界只触发预警，多模态交叉确认或极端偏离才升级报警。
+  </div>
+
   <h4>AI 智能研判（OpenAI 兼容接口）</h4>
   <label>接口地址（POST，以 /chat/completions 结尾）</label>
   <input id="cfgAiUrl" spellcheck="false" placeholder="https://api.deepseek.com/chat/completions">
@@ -1951,6 +2147,7 @@ var COL={temp:'#2DE2B8',hum:'#4E9BFF',lux:'#F5B942',tilt:'#A78BFA',red:'#FF5A6A'
 var CFG_KEY='coldchain.dash.v2';
 var DEF={broker:'wss://broker.emqx.io:8084/mqtt',topic:'coldchain/+/data',cam:'',
          tLow:2,tHigh:8,luxDark:150,tiltWarn:15,doorAlarm:30,
+         fuseWarn:10,fuseAlarm:50,trendHorizon:10,
          aiUrl:'https://api.deepseek.com/chat/completions',aiKey:'',aiModel:'deepseek-chat',aiAuto:true,aiEvery:60};
 var CFG=Object.assign({},DEF);
 try{ var raw=localStorage.getItem(CFG_KEY); if(raw) CFG=Object.assign(CFG,JSON.parse(raw)); }catch(e){}
@@ -2438,6 +2635,9 @@ function openDrawer(){
   q('#cfgAiKey').value=CFG.aiKey||'';
   q('#cfgAiModel').value=CFG.aiModel||'';
   q('#cfgAiAuto').checked=!!CFG.aiAuto;
+  q('#cfgFuseWarn').value=CFG.fuseWarn;
+  q('#cfgFuseAlarm').value=CFG.fuseAlarm;
+  q('#cfgTrendHorizon').value=CFG.trendHorizon;
   var tm=q('#aiTestMsg'); if(tm){ tm.className='ai-msg'; tm.textContent=''; tm.style.display='none'; }
   q('#drawer').classList.add('on'); q('#mask').classList.add('on');
 }
@@ -2472,6 +2672,9 @@ q('#cfgSave').onclick=function(){
   CFG.aiKey=q('#cfgAiKey').value.trim();
   CFG.aiModel=q('#cfgAiModel').value.trim()||DEF.aiModel;
   CFG.aiAuto=!!q('#cfgAiAuto').checked;
+  CFG.fuseWarn=clamp(parseFloat(q('#cfgFuseWarn').value)||DEF.fuseWarn,1,99);
+  CFG.fuseAlarm=Math.max(CFG.fuseWarn+1,clamp(parseFloat(q('#cfgFuseAlarm').value)||DEF.fuseAlarm,2,100));
+  CFG.trendHorizon=clamp(parseFloat(q('#cfgTrendHorizon').value)||DEF.trendHorizon,3,60);
   AI.lastRun=0;
   saveCfg(); closeDrawer();
   q('#camUrl').value=CFG.cam;
@@ -2814,9 +3017,9 @@ var OV={view:'overview', t:Date.now()/1000, devices:{}, trail:[], trailDev:'', d
   spark:{online:[],orders:[],rate:[],alerts:[]}, copyText:'', sel:null, vdKey:''};
 
 var OV_FLEET=[
-  {plate:'京A·F7283',from:'北京',to:'上海',temp:9.2,st:'异常',eta:'2h 15m',dur:64,ph:0.05,hum:62,lux:26,tilt:3.6,door:0,spd:68,alt:42,sats:10,cargo:'生鲜肉类 · 12.6 吨',risk:'厢内温度 9.2℃ 高于上限 8.0℃'},
-  {plate:'苏B·K3610',from:'南京',to:'广州',temp:3.8,st:'运输中',eta:'3h 40m',dur:74,ph:0.30,hum:58,lux:34,tilt:2.1,door:1,spd:54,alt:28,sats:9,cargo:'冷冻食品 · 8.4 吨',risk:'车门开启（干簧管门磁触发）'},
-  {plate:'浙A·Q9271',from:'杭州',to:'成都',temp:5.1,st:'运输中',eta:'5h 20m',dur:82,ph:0.55,hum:60,lux:21,tilt:1.8,door:0,spd:63,alt:36,sats:8,cargo:'乳制品 · 6.8 吨',risk:'定位信号弱（约 3 分钟未刷新）'},
+  {plate:'京A·F7283',from:'北京',to:'上海',temp:9.2,st:'异常',eta:'2h 15m',dur:64,ph:0.05,hum:78,lux:26,tilt:3.6,door:0,spd:68,alt:42,sats:10,cargo:'生鲜肉类 · 12.6 吨',risk:'温度超限且持续上升 + 湿度偏高，多模态交叉确认'},
+  {plate:'苏B·K3610',from:'南京',to:'广州',temp:3.8,st:'运输中',eta:'3h 40m',dur:74,ph:0.30,hum:58,lux:34,tilt:2.1,door:1,spd:54,alt:28,sats:9,cargo:'冷冻食品 · 8.4 吨',risk:'车门开启 + 舱内光照 + 视觉异常交叉确认'},
+  {plate:'浙A·Q9271',from:'杭州',to:'成都',temp:5.1,st:'运输中',eta:'5h 20m',dur:82,ph:0.55,hum:60,lux:21,tilt:1.8,door:0,spd:63,alt:36,sats:3,cargo:'乳制品 · 6.8 吨',risk:'定位卫星仅 3 颗，GNSS 信号弱'},
   {plate:'粤B·L2056',from:'深圳',to:'武汉',temp:4.0,st:'运输中',eta:'6h 10m',dur:76,ph:0.18,hum:59,lux:19,tilt:2.4,door:0,spd:58,alt:18,sats:11,cargo:'果蔬 · 5.2 吨',risk:''},
   {plate:'鲁A·D9832',from:'济南',to:'长沙',temp:6.7,st:'运输中',eta:'7h 05m',dur:70,ph:0.72,hum:64,lux:29,tilt:2.6,door:0,spd:61,alt:26,sats:9,cargo:'速冻食品 · 9.0 吨',risk:''}
 ];
@@ -3244,9 +3447,9 @@ function ovClassify(e){
 
 function ovSeedDemoAlerts(){
   // 演示模式下预置 3 条与模板一致的告警（仅演示，非真实事件）
-  addEvent('warn','浙A·Q9271 传感器离线（信号丢失约 3 分钟）');
-  addEvent('warn','苏B·K3610 车门开启');
-  addEvent('alarm','京A·F7283 厢内温度 9.2℃（高于上限 8.0℃）');
+  addEvent('warn','浙A·Q9271 多模态融合预警：定位卫星仅 3 颗，GNSS 信号弱');
+  addEvent('warn','苏B·K3610 多模态融合预警：车门开启 + 舱内光照 + 视觉异常交叉确认');
+  addEvent('alarm','京A·F7283 多模态融合报警：温度超限且持续上升 + 湿度偏高交叉确认');
 }
 
 function renderOvTasks(){
@@ -3701,13 +3904,8 @@ function ovVdReal(g){
   }
   h+='<div class="vd-sec"><h4>该车温度变化</h4><div class="vd-chartbox"><canvas id="vdChart"></canvas></div></div>';
   var evs=[];
-  if(fresh){
-    if(badT) evs.push({l:'alarm', t:'厢内温度 '+t.toFixed(1)+'℃ 超出阈值 '+ovRangeLabel(), ts:now, cur:true});
-    if(warnDoor) evs.push({l:'warn', t:'车门处于开启状态', ts:now, cur:true});
-    if(warnTilt) evs.push({l:'warn', t:'箱体倾角 '+tilt.toFixed(1)+'° 超过预警阈值 '+CFG.tiltWarn+'°', ts:now, cur:true});
-    if(warnL) evs.push({l:'warn', t:'舱内光照 '+lux.toFixed(0)+' lx 超过暗场阈值 '+CFG.luxDark+' lx', ts:now, cur:true});
-  }
-  S.evLog.filter(function(e){ return String(e.t||'').indexOf(key)>=0; }).slice(0,3).forEach(function(e){ evs.push({l:e.l, t:e.t, ts:e.ts}); });
+  /* v6：告警/事件列表只读取融合事件流，不再按单个阈值临时生成“超出阈值即报警”条目 */
+  S.evLog.filter(function(e){ return String(e.t||'').indexOf(key)>=0 || ovEventDev(e)===key; }).slice(0,4).forEach(function(e){ evs.push({l:e.l, t:e.t, ts:e.ts}); });
   if(evs.length>4) evs=evs.slice(0,4);
   h+='<div class="vd-sec"><h4>该车告警 / 事件</h4>'+ovVdEventsHtml(evs,'该设备暂无告警记录')+'</div>';
   h+='<div class="vd-foot">真实设备数据 · 设备 '+ovEsc(key)+' · 仅展示该设备自己的上报</div>';
@@ -4232,18 +4430,21 @@ function ovOnPacket(d, dev){
 
 /* ---------- 演示模式：5 辆车各自一条独立数据流 ---------- */
 function ovDemoSeedAlerts(){
-  addEvent('warn','浙A·Q9271 传感器离线（信号丢失约 3 分钟）','浙A·Q9271');
-  addEvent('warn','苏B·K3610 车门开启','苏B·K3610');
-  addEvent('alarm','京A·F7283 厢内温度 9.2℃（高于上限 8.0℃）','京A·F7283');
+  addEvent('warn','浙A·Q9271 多模态融合预警：定位卫星仅 3 颗，GNSS 信号弱','浙A·Q9271');
+  addEvent('warn','苏B·K3610 多模态融合预警：车门开启 + 舱内光照异常 + 视觉异常交叉确认','苏B·K3610');
+  addEvent('alarm','京A·F7283 多模态融合报警：温度超限且持续上升 + 湿度偏高交叉确认','京A·F7283');
 }
 function ovDemoLiveData(v,i,el){
   var ph=i*1.7, temp;
-  if(i===0){ temp=9.2+Math.sin(el/23)*0.16+Math.sin(el/7.1)*0.05; if(temp<8.15) temp=8.15; if(temp>9.8) temp=9.8; }
+  if(i===0){ temp=8.72+Math.min(1.0,el*0.012)+Math.sin(el/23)*0.06+Math.sin(el/7.1)*0.025; }
+  else if(i===4){ temp=6.64+Math.min(0.95,el*0.004)+Math.sin(el/29+ph)*0.07; }
   else temp=v.temp+Math.sin(el/29+ph)*0.22+Math.sin(el/11+ph)*0.07;
   var hum=v.hum+Math.sin(el/31+ph)*2.2;
   var lux=(i===1||v.door===1)? (415+Math.sin(el/13+ph)*38) : Math.max(3, v.lux+Math.sin(el/19+ph)*3);
   var tilt=v.tilt+Math.sin(el/17+ph)*0.35;
-  return {temp:+temp.toFixed(2), hum:+hum.toFixed(1), lux:+lux.toFixed(0), tilt:+tilt.toFixed(1), imp:0, door:v.door, lv:1, up:Math.round(el)};
+  var out={temp:+temp.toFixed(2), hum:+hum.toFixed(1), lux:+lux.toFixed(0), tilt:+tilt.toFixed(1), imp:0, door:v.door, lv:1, up:Math.round(el)};
+  if(i===1) out.vis=+Math.min(0.95,0.78+Math.sin(el/13)*0.08).toFixed(2); /* 演示用视觉边缘识别结果；真实设备不发送 vis 时按“未接入”处理 */
+  return out;
 }
 function ovDemoStep(initial){
   OV.t=Date.now()/1000;
@@ -4269,7 +4470,8 @@ function ovDemoSeed(){
       region:OV_CITY_REGION[v.from]||'华东', warnFlag:(i===2)};
     for(var h=167; h>=1; h--){
       var ts=now-h*3600*1000, t;
-      if(i===0){ t=9.15+Math.sin(h/24*Math.PI*2+i)*0.35+Math.sin(h*0.7)*0.12; if(t<8.15) t=8.15; if(t>9.8) t=9.8; }
+      if(i===0){ t=5.9+(1-h/167)*2.8+Math.sin(h/24*Math.PI*2+i)*0.22+Math.sin(h*0.7)*0.08; }
+      else if(i===4){ t=5.4+(1-h/167)*1.25+Math.sin(h/24*Math.PI*2+i*1.3)*0.18+Math.sin(h*0.63+i)*0.06; }
       else { t=v.temp+Math.sin(h/24*Math.PI*2+i*1.3)*0.55+Math.sin(h*0.63+i)*0.18; }
       var hum=Math.max(40, Math.min(70, v.hum+Math.sin(h/24*Math.PI*2+i*0.8)*4));
       var luxV=(i===1)? (410+Math.sin(h*0.5)*35) : Math.max(5, v.lux+Math.sin(h/24*Math.PI*2+i)*4);
@@ -4277,6 +4479,18 @@ function ovDemoSeed(){
       st.hist.t.push(ts);
       st.hist.temp.push(+t.toFixed(2)); st.hist.hum.push(+hum.toFixed(1));
       st.hist.lux.push(+luxV.toFixed(0)); st.hist.tilt.push(+tiltV.toFixed(1));
+    }
+    /* 追加最近 145 秒的 5 秒级样本，让趋势回归和提前预警从打开演示起就立即可见 */
+    for(var r=29; r>=1; r--){
+      var ts2=now-r*5000, rt;
+      if(i===0) rt=8.72-r*5*0.012+Math.sin(r/4)*0.02;
+      else if(i===4) rt=6.64-r*5*0.004+Math.sin(r/5)*0.02;
+      else rt=v.temp+Math.sin(r/4+i)*0.12;
+      var hum2=Math.max(40,Math.min(70,v.hum+Math.sin(r/5+i)*1.8));
+      var lux2=(i===1)? (415+Math.sin(r/3)*25) : Math.max(3,v.lux+Math.sin(r/4+i)*2);
+      var tilt2=v.tilt+Math.sin(r/5+i)*0.2;
+      st.hist.t.push(ts2); st.hist.temp.push(+rt.toFixed(2)); st.hist.hum.push(+hum2.toFixed(1));
+      st.hist.lux.push(+lux2.toFixed(0)); st.hist.tilt.push(+tilt2.toFixed(1));
     }
     devs[v.plate]=st;
   });
@@ -4986,6 +5200,542 @@ ovStart = function(){
   renderLocate();
   drawOvTrend();
 };
+
+/* ============ v6：多模态融合研判 + 温度趋势提前预警 ============ */
+/* 核心思想：不靠单个阈值直接报警；6 类模态加权证据 + 交叉证据增强 + 趋势外推提前预警
+   温度 32 / 温升趋势 22 / 湿度 8 / 光照 14 / 姿态冲击 12 / 门磁 12 = 100
+   定位与视觉作为辅助交叉证据，不占基础权重。单模态轻度越界最高只能到“预警”，
+   只有多模态交叉确认（分数≥fuseAlarm）或极端偏离才升级“报警”。 */
+var FUSE_W={temp:32,trend:22,hum:8,lux:14,tilt:12,door:12};
+var FUSE_TREND_MIN=0.12;
+
+function fuseSlopeText(v){ return (v>0?'+':'')+(+v).toFixed(2)+'℃/min'; }
+
+function fuseRegress(st,key){
+  var h=st&&st.hist; if(!h||!h.t||!h.t.length) return {slope:0,n:0,span:0};
+  var now=Date.now(), cut=now-12*60*1000, xs=[], ys=[];
+  for(var i=h.t.length-1;i>=0 && xs.length<36;i--){
+    var tt=h.t[i], vv=h[key]?h[key][i]:null;
+    if(!has(vv)) continue;
+    if(tt<cut && xs.length>=4) break;
+    if(tt>now+60000) continue;
+    xs.push(+tt); ys.push(+vv);
+  }
+  xs.reverse(); ys.reverse();
+  var n=xs.length;
+  if(n<3) return {slope:0,n:n,span:0};
+  var t0=xs[0], span=(xs[n-1]-t0)/60000;
+  if(span<0.05) return {slope:0,n:n,span:span};
+  var sx=0,sy=0,sxy=0,sxx=0;
+  for(var j=0;j<n;j++){
+    var x=(xs[j]-t0)/60000;
+    sx+=x; sy+=ys[j]; sxy+=x*ys[j]; sxx+=x*x;
+  }
+  var den=n*sxx-sx*sx;
+  var slope=den>1e-9?(n*sxy-sx*sy)/den:0;
+  return {slope:+slope.toFixed(3), n:n, span:+span.toFixed(2)};
+}
+
+function fuseAnalyze(st,d){
+  st=st||{}; d=d||{};
+  var now=Date.now(), hist=st.hist||{t:[],temp:[],hum:[],lux:[],tilt:[]};
+  var t=ovNum(d,['temp']), hum=ovNum(d,['hum']), lux=ovNum(d,['lux']), tilt=ovNum(d,['tilt']),
+      imp=ovNum(d,['imp']), door=ovNum(d,['door']), lat=ovNum(d,['lat']), lon=ovNum(d,['lon','lng']),
+      sats=ovNum(d,['sats','sat']), spd=ovNum(d,['spd','speed']), vis=ovNum(d,['vis','vision']);
+  var tr=fuseRegress(st,'temp');
+  var span=Math.max(0.5, (+CFG.tHigh)-(+CFG.tLow));
+  var extrGap=Math.max(4,span);
+  var dataAny=has(t)||has(hum)||has(lux)||has(tilt)||has(imp)||has(door);
+  var mods=[], ev=[], syn=[], synBonus=0, auxScore=0;
+
+  /* 1. 温度模态 */
+  var tRisk=0, tState='idle', tTxt='--', tempBad=0, extremeTemp=false;
+  if(has(t)){
+    if(t>CFG.tHigh){
+      var ex=t-CFG.tHigh;
+      tRisk=0.68+0.32*Math.min(1,ex/4);
+      tempBad=ex>=extrGap?2:1;
+      if(ex>=extrGap) extremeTemp=true;
+      tState=tempBad===2?'bad':'warn';
+      tTxt=t.toFixed(1)+'℃ 超限';
+      ev.push({key:'temp',text:'箱温 '+t.toFixed(1)+'℃ 高于上限 '+CFG.tHigh.toFixed(1)+'℃（+'+ex.toFixed(1)+'℃）',pts:Math.round(tRisk*FUSE_W.temp),cls:tempBad===2?'bad':'warn'});
+    }else if(t<CFG.tLow){
+      var ex2=CFG.tLow-t;
+      tRisk=0.68+0.32*Math.min(1,ex2/4);
+      tempBad=ex2>=extrGap?2:1;
+      if(ex2>=extrGap) extremeTemp=true;
+      tState=tempBad===2?'bad':'warn';
+      tTxt=t.toFixed(1)+'℃ 偏低';
+      ev.push({key:'temp',text:'箱温 '+t.toFixed(1)+'℃ 低于下限 '+CFG.tLow.toFixed(1)+'℃（-'+ex2.toFixed(1)+'℃）',pts:Math.round(tRisk*FUSE_W.temp),cls:tempBad===2?'bad':'warn'});
+    }else{
+      var margin=Math.min(t-CFG.tLow, CFG.tHigh-t);
+      if(margin<Math.max(0.8,span*0.15)){
+        tRisk=0.15; tState='ok'; tTxt=t.toFixed(1)+'℃ 近限';
+        ev.push({key:'temp',text:'箱温 '+t.toFixed(1)+'℃ 临近上限 '+CFG.tHigh.toFixed(1)+'℃',pts:Math.round(tRisk*FUSE_W.temp),cls:'warn'});
+      }else{
+        tRisk=0; tState='ok'; tTxt=t.toFixed(1)+'℃';
+      }
+    }
+  }
+  mods.push({key:'temp',label:'温度',weight:FUSE_W.temp,state:tState,pts:Math.round(tRisk*FUSE_W.temp),txt:tTxt,risk:tRisk});
+
+  /* 2. 温升/温降趋势模态（提前预警核心） */
+  var trendRisk=0, trendState='idle', trendTxt='样本不足', forecast='趋势：等待连续样本（至少 3 帧）', ttl=null, tdir=0;
+  if(has(t)&&tr.n>=3){
+    var horizon=clamp(+CFG.trendHorizon||10,2,60), sl=tr.slope;
+    if(Math.abs(sl)<FUSE_TREND_MIN){
+      trendState='ok'; trendTxt=fuseSlopeText(sl); forecast='温度平稳（斜率 '+fuseSlopeText(sl)+'，预测窗口 '+horizon+' 分钟）';
+    }else if(sl>0){
+      tdir=1; var head=CFG.tHigh-t;
+      if(head<=0){
+        trendRisk=1; ttl=0; trendState='bad'; trendTxt='已越界仍上升';
+        forecast='温度 '+t.toFixed(1)+'℃ 已超上限，且仍以 '+fuseSlopeText(sl)+' 上升';
+      }else{
+        ttl=head/sl;
+        var timeRisk=clamp((horizon-ttl)/(horizon*0.7),0,1);
+        var slopeRisk=clamp((sl-FUSE_TREND_MIN)/0.85,0,1)*0.65;
+        trendRisk=Math.max(timeRisk,slopeRisk);
+        trendState=trendRisk>=0.6?'warn':'ok';
+        trendTxt='↑ '+fuseSlopeText(sl);
+        if(ttl<=horizon) forecast='温度上升 '+fuseSlopeText(sl)+'，预计 '+ttl.toFixed(1)+' 分钟后触及上限 '+CFG.tHigh.toFixed(1)+'℃（提前预警）';
+        else forecast='温度上升 '+fuseSlopeText(sl)+'，预计 '+ttl.toFixed(1)+' 分钟后触及上限（超出 '+horizon+' 分钟窗口）';
+      }
+      if(trendRisk>=0.3) ev.push({key:'trend',text:forecast,pts:Math.round(trendRisk*FUSE_W.trend),cls:trendRisk>=0.7?'bad':'warn'});
+    }else{
+      tdir=-1; var headL=t-CFG.tLow, slAbs=Math.abs(sl);
+      if(headL<=0){
+        trendRisk=1; ttl=0; trendState='bad'; trendTxt='已越界仍下降';
+        forecast='温度 '+t.toFixed(1)+'℃ 已低于下限，且仍以 '+fuseSlopeText(sl)+' 下降';
+      }else{
+        ttl=headL/slAbs;
+        var timeRisk2=clamp((horizon-ttl)/(horizon*0.7),0,1);
+        var slopeRisk2=clamp((slAbs-FUSE_TREND_MIN)/0.85,0,1)*0.65;
+        trendRisk=Math.max(timeRisk2,slopeRisk2);
+        trendState=trendRisk>=0.6?'warn':'ok';
+        trendTxt='↓ '+fuseSlopeText(sl);
+        if(ttl<=horizon) forecast='温度下降 '+fuseSlopeText(sl)+'，预计 '+ttl.toFixed(1)+' 分钟后触及下限 '+CFG.tLow.toFixed(1)+'℃（提前预警）';
+        else forecast='温度下降 '+fuseSlopeText(sl)+'，预计 '+ttl.toFixed(1)+' 分钟后触及下限（超出 '+horizon+' 分钟窗口）';
+      }
+      if(trendRisk>=0.3) ev.push({key:'trend',text:forecast,pts:Math.round(trendRisk*FUSE_W.trend),cls:trendRisk>=0.7?'bad':'warn'});
+    }
+  }
+  mods.push({key:'trend',label:'温度趋势',weight:FUSE_W.trend,state:trendState,pts:Math.round(trendRisk*FUSE_W.trend),txt:trendTxt,risk:trendRisk});
+
+  /* 3. 湿度模态 */
+  var humRisk=0, humState='idle', humTxt='--';
+  if(has(hum)){
+    if(hum>70){ humRisk=0.45+0.55*Math.min(1,(hum-70)/25); humState='warn'; humTxt=hum.toFixed(0)+'% 偏湿'; }
+    else if(hum<40){ humRisk=0.45+0.55*Math.min(1,(40-hum)/20); humState='warn'; humTxt=hum.toFixed(0)+'% 偏干'; }
+    else if(hum>64||hum<44){ humRisk=0.14; humState='ok'; humTxt=hum.toFixed(0)+'%'; }
+    else{ humState='ok'; humTxt=hum.toFixed(0)+'%'; }
+    if(humRisk>=0.35) ev.push({key:'hum',text:'湿度 '+hum.toFixed(0)+'% '+(hum>70?'偏高（>70%）':'偏低（<40%）'),pts:Math.round(humRisk*FUSE_W.hum),cls:'warn'});
+  }
+  mods.push({key:'hum',label:'湿度',weight:FUSE_W.hum,state:humState,pts:Math.round(humRisk*FUSE_W.hum),txt:humTxt,risk:humRisk});
+
+  /* 4. 光照模态 */
+  var luxRisk=0, luxState='idle', luxTxt='--';
+  if(has(lux)){
+    if(lux>=CFG.luxDark){
+      luxRisk=(door===1)?0.65:0.85; luxState='warn';
+      luxTxt=Math.round(lux)+' lx '+(door===1?'开门进光':'疑似漏光');
+      ev.push({key:'lux',text:(door===1?'车门开启、舱内光照 ':'车门关闭但光照 ')+Math.round(lux)+' lx，'+(door===1?'舱门暴露':'疑似漏光'),pts:Math.round(luxRisk*FUSE_W.lux),cls:'warn'});
+    }else{ luxState='ok'; luxTxt=Math.round(lux)+' lx'; }
+  }
+  mods.push({key:'lux',label:'光照',weight:FUSE_W.lux,state:luxState,pts:Math.round(luxRisk*FUSE_W.lux),txt:luxTxt,risk:luxRisk});
+
+  /* 5. 姿态/冲击模态 */
+  var tiltRisk=0, impRisk=0, motionRisk=0, motionState='idle', motionTxt='--', extremeTilt=false;
+  if(has(tilt)||has(imp)){
+    if(has(tilt)&&Math.abs(tilt)>CFG.tiltWarn){
+      tiltRisk=0.72+0.28*Math.min(1,(Math.abs(tilt)-CFG.tiltWarn)/20);
+      if(Math.abs(tilt)>Math.max(45,CFG.tiltWarn*2.5)) extremeTilt=true;
+    }
+    if(has(imp)&&imp>0) impRisk=Math.min(1,0.35+0.15*imp);
+    motionRisk=Math.max(tiltRisk,impRisk);
+    if(tiltRisk>0.3&&impRisk>0.3) motionRisk=Math.min(1,motionRisk+0.12);
+    motionTxt=(has(tilt)?tilt.toFixed(1)+'°':'--')+(has(imp)?' · 冲击'+Math.round(imp):'');
+    if(motionRisk>=0.35){
+      motionState=motionRisk>=0.8?'bad':'warn';
+      var mtext=[];
+      if(tiltRisk>0.3) mtext.push('倾角 '+tilt.toFixed(1)+'° 超过 '+CFG.tiltWarn+'°');
+      if(impRisk>0.3) mtext.push('冲击 '+Math.round(imp)+' 次');
+      ev.push({key:'tilt',text:'姿态/冲击异常：'+mtext.join('、'),pts:Math.round(motionRisk*FUSE_W.tilt),cls:motionState==='bad'?'bad':'warn'});
+    }else{ motionState='ok'; }
+  }
+  mods.push({key:'tilt',label:'姿态/冲击',weight:FUSE_W.tilt,state:motionState,pts:Math.round(motionRisk*FUSE_W.tilt),txt:motionTxt,risk:motionRisk});
+
+  /* 6. 门磁模态 */
+  var doorRisk=0, doorState='idle', doorTxt='--', doorOpen=(door===1), doorSec=0;
+  if(has(door)){
+    if(doorOpen){
+      if(!st.doorSince) st.doorSince=now;
+      doorSec=Math.max(0,(now-st.doorSince)/1000);
+      var ratio=clamp(doorSec/(CFG.doorAlarm||30),0,1);
+      doorRisk=0.65+0.35*ratio;
+      if(doorSec>CFG.doorAlarm) doorRisk=Math.min(1,0.86+0.14*Math.min(1,(doorSec-CFG.doorAlarm)/60));
+      doorState=doorSec>=CFG.doorAlarm?'warn':'warn';
+      doorTxt='开启 '+Math.round(doorSec)+'s';
+      ev.push({key:'door',text:'车门开启 '+Math.round(doorSec)+'s'+(doorSec>CFG.doorAlarm?'（超过 '+CFG.doorAlarm+'s 门磁阈值）':'（门磁触发，计时中）'),pts:Math.round(doorRisk*FUSE_W.door),cls:doorSec>CFG.doorAlarm?'bad':'warn'});
+    }else{
+      st.doorSince=0; doorState='ok'; doorTxt='闭合';
+    }
+  }
+  mods.push({key:'door',label:'门磁',weight:FUSE_W.door,state:doorState,pts:Math.round(doorRisk*FUSE_W.door),txt:doorTxt,risk:doorRisk});
+
+  /* 辅助模态：定位（不计基础权重，卫星弱给出辅助分） */
+  var gpsState='idle', gpsTxt='未接入', gpsPts=0;
+  if(has(lat)&&has(lon)){
+    if(has(sats)&&sats<5){
+      gpsPts=Math.max(0,Math.min(15,(5-sats)*5)); auxScore+=gpsPts;
+      gpsState='warn'; gpsTxt='卫星 '+Math.round(sats)+' 颗 · 弱';
+      ev.push({key:'gps',text:'定位卫星仅 '+Math.round(sats)+' 颗，GNSS 信号弱',pts:gpsPts,cls:'warn'});
+    }else{
+      gpsState='ok'; gpsTxt=has(sats)?('已定位 · '+Math.round(sats)+'星'):'已定位';
+    }
+  }
+  mods.push({key:'gps',label:'定位',weight:0,state:gpsState,pts:gpsPts,txt:gpsTxt,risk:0});
+
+  /* 辅助模态：视觉（预留 ESP32-CAM / 边缘视觉结果 vis=0~1，未接入不计分） */
+  var visState='idle', visTxt='未接入', visRisk=0, visPts=0;
+  if(has(vis)){
+    visRisk=clamp(vis,0,1);
+    if(visRisk>0.3){
+      visPts=Math.round(visRisk*10); auxScore+=visPts;
+      visState='warn'; visTxt='异常 '+visRisk.toFixed(2);
+      ev.push({key:'vis',text:'视觉模态异常（置信 '+visRisk.toFixed(2)+'）：疑似货物暴露/舱内异常',pts:visPts,cls:'warn'});
+    }else{ visState='ok'; visTxt='正常 '+visRisk.toFixed(2); }
+  }
+  mods.push({key:'vis',label:'视觉',weight:0,state:visState,pts:visPts,txt:visTxt,risk:visRisk});
+
+  /* 7. 多模态交叉证据增强（不是简单相加，而是联合确认） */
+  function addSyn(cond, text, bonus){
+    if(cond){ synBonus+=bonus; syn.push(text); ev.push({key:'syn',text:'交叉证据：'+text,pts:bonus,cls:'syn'}); }
+  }
+  var tempHot=(tRisk>=0.35)||(trendRisk>=0.4&&tdir>0);
+  addSyn(doorOpen && tempHot, '车门开启 + 温度异常/温升 → 冷气流失链', 6);
+  addSyn(doorOpen && luxRisk>=0.45, '车门开启 + 舱内光照 → 舱门暴露', 4);
+  addSyn(tRisk>=0.35 && humRisk>=0.35, '高温 + 高湿 → 微生物/变质风险', 4);
+  addSyn(tiltRisk>=0.35 && impRisk>=0.35, '倾角异常 + 冲击 → 剧烈颠簸/翻倒', 5);
+  addSyn(door===0 && luxRisk>=0.5 && humRisk>=0.3, '车门关闭 + 漏光 + 高湿 → 密封失效', 4);
+  addSyn(doorOpen && has(spd) && spd>5, '车辆行驶中车门开启 → 高危状态', 5);
+  addSyn(visRisk>0.3 && (doorOpen||luxRisk>=0.3||tRisk>=0.3), '视觉异常 + 环境异常 → 交叉确认', 4);
+  addSyn(gpsPts>0 && tempHot, '定位信号弱 + 温度异常 → 追踪能力下降', 2);
+
+  /* 8. 加权融合总分 */
+  var base=0;
+  for(var mi=0;mi<mods.length;mi++){
+    var mm=mods[mi]; if(mm.weight>0) base+=mm.risk*mm.weight;
+  }
+  var score=clamp(Math.round(base + synBonus + auxScore),0,100);
+  if(!has(t)&&!has(hum)&&!has(lux)&&!has(tilt)&&!has(imp)&&!has(door)){
+    score=0;
+  }
+  var evidenceCount=ev.filter(function(x){ return x.key!=='syn'&&x.key!=='gps'&&x.key!=='vis'; }).length;
+  var available=0;
+  if(has(t))available++; if(tr.n>=3)available++; if(has(hum))available++; if(has(lux))available++;
+  if(has(tilt)||has(imp))available++; if(has(door))available++;
+  var confidence=dataAny?Math.round(clamp(55+available*5+(evidenceCount>=2?12:0)+(tr.n>=3?5:0),55,99)):0;
+
+  var warnScore=clamp(+CFG.fuseWarn||10,1,99);
+  var alarmScore=Math.max(warnScore+1,clamp(+CFG.fuseAlarm||50,2,100));
+  var level=0;
+  if(dataAny){
+    if(extremeTemp||extremeTilt||score>=alarmScore) level=3;
+    else if(score>=warnScore) level=2;
+    else level=1;
+  }
+  if(extremeTemp) ev.unshift({key:'extreme',text:'极端温度偏离：'+t.toFixed(1)+'℃（超出安全边界 '+extrGap.toFixed(0)+'℃ 以上，极端保护升级报警）',pts:0,cls:'bad'});
+  if(extremeTilt) ev.unshift({key:'extreme',text:'极端倾角 '+tilt.toFixed(1)+'°（剧烈翻倒保护升级报警）',pts:0,cls:'bad'});
+
+  ev.sort(function(a,b){ return (b.key==='extreme'?999:b.pts)-(a.key==='extreme'?999:a.pts); });
+  var primary=ev.length?ev[0].text:'多模态指标均在正常区间';
+
+  var shortTag='多模态指标正常';
+  if(ev.length){
+    var top=ev[0];
+    if(top.key==='temp') shortTag='温度 '+t.toFixed(1)+'℃';
+    else if(top.key==='trend') shortTag='温度趋势 '+fuseSlopeText(tr.slope);
+    else if(top.key==='door') shortTag='车门开启';
+    else if(top.key==='lux') shortTag='光照异常';
+    else if(top.key==='tilt') shortTag='姿态/冲击异常';
+    else if(top.key==='hum') shortTag='湿度异常';
+    else if(top.key==='gps') shortTag='定位信号弱';
+    else if(top.key==='vis') shortTag='视觉异常';
+    else shortTag='多模态交叉证据';
+  }
+  return {
+    score:score, level:level, confidence:confidence, ts:now,
+    mods:mods, evidence:ev.slice(0,6), synergy:syn, forecast:forecast,
+    primary:primary, shortTag:shortTag, slope:tr.slope, trendN:tr.n, ttl:ttl, tdir:tdir,
+    trendRisk:trendRisk, base:Math.round(base), synBonus:synBonus, auxScore:auxScore,
+    extreme:extremeTemp||extremeTilt, warnScore:warnScore, alarmScore:alarmScore,
+    doorSec:doorSec
+  };
+}
+
+/* 覆盖评估：只用融合结果定级，不再按单阈值报警 */
+function ovEvalDevice(key, st, d, opts){
+  opts=opts||{};
+  var fu=fuseAnalyze(st,d);
+  st.fusion=fu;
+  st.level=fu.level;
+  var now=Date.now();
+  if(has(d.door)){
+    if(st.prevDoor!==null && st.prevDoor!==undefined && st.prevDoor!==+d.door && !opts.initial){
+      addEvent(+d.door===1?'warn':'ok', '['+key+'] '+(+d.door===1?'车门被打开':'车门已关闭，恢复密封'), key);
+    }
+    st.prevDoor=+d.door;
+  }
+  if(st.prevLv===undefined || st.prevLv===null) st.prevLv=-1;
+  var sig=fu.level>=2 ? (fu.level+'|'+fu.evidence.slice(0,3).map(function(e){return e.key;}).join(',')) : 'ok';
+  var changed = (st.lastSig!==sig);
+  if(!opts.initial && changed && sig!=='ok'){
+    var txt='['+key+'] 多模态融合'+(fu.level>=3?'报警':'预警')+' '+fu.score+'分：'+fu.primary+
+      (fu.evidence[1]?'；'+fu.evidence[1].text:'')+(fu.synergy.length?'；'+fu.synergy[0]:'');
+    addEvent(fu.level>=3?'alarm':'warn', txt, key);
+  }else if(!opts.initial && changed && sig==='ok' && st.lastLv>=2){
+    addEvent('ok', '['+key+'] 多模态融合风险解除，状态恢复正常（'+fu.score+'分）', key);
+  }
+  st.lastSig=sig; st.lastLv=fu.level;
+}
+
+/* 车辆状态：以融合等级为准 */
+function ovVehStatus(k){
+  var st=ovGetState(k);
+  if(!st || !st.at) return {code:'off',text:'离线',disp:'离线',cls:'off'};
+  if(!S.demo && Date.now()-st.at>20000) return {code:'off',text:'离线',disp:'离线',cls:'off'};
+  if(S.demo && st.warnFlag && (!st.fusion || st.fusion.level<2)) return {code:'warn',text:'预警',disp:'预警',cls:'warn'};
+  var fu=st.fusion;
+  if(!fu) return {code:'ok',text:'正常',disp:S.demo?'运输中':'监测中',cls:'ok'};
+  if(fu.level>=3) return {code:'bad',text:'异常',disp:'异常',cls:'bad'};
+  if(fu.level===2) return {code:'warn',text:'预警',disp:'预警',cls:'warn'};
+  return {code:'ok',text:'正常',disp:S.demo?'运输中':'监测中',cls:'ok'};
+}
+
+function ovFusePillText(fu, offline){
+  if(offline) return '离线 · 最后结果';
+  if(!fu || fu.level===0) return '等待数据';
+  return fu.level>=3?'融合报警':(fu.level===2?'融合预警':'融合正常');
+}
+
+/* 总览：多模态融合条 */
+function renderFusionStrip(){
+  var card=q('#ovFusionCard'); if(!card) return;
+  var ak=ovActiveKey(), st=ak?ovGetState(ak):null, fu=st&&st.fusion;
+  var offline=!!(st && !S.demo && st.at && Date.now()-st.at>20000);
+  var lv=fu?fu.level:0;
+  card.setAttribute('data-l', offline?'off':String(lv));
+  var tgt=q('#fuseTarget'); if(tgt) tgt.textContent= ak? ('当前车辆 '+ak):'未选择车辆';
+  var pill=q('#fusePill'); if(pill){
+    pill.textContent=ovFusePillText(fu,offline);
+    pill.className='of-pill '+(offline?'off':(lv>=3?'bad':lv===2?'warn':lv===1?'ok':'idle'));
+  }
+  var sc=q('#fuseScore'); if(sc){ sc.textContent=fu&&lv>0?fu.score:'--'; }
+  var bar=q('#fuseBar'); if(bar) bar.style.width=(fu&&lv>0?fu.score:0)+'%';
+  var s1=q('#fuseWarnMark'), s2=q('#fuseAlarmMark'), sl1=q('#fuseWarnLbl'), sl2=q('#fuseAlarmLbl');
+  if(s1){ s1.style.left=(clamp(+CFG.fuseWarn||10,1,99))+'%'; }
+  if(s2){ s2.style.left=(clamp(+CFG.fuseAlarm||50,2,100))+'%'; }
+  if(sl1) sl1.textContent='预警 ≥'+(+CFG.fuseWarn||10);
+  if(sl2) sl2.textContent='报警 ≥'+(+CFG.fuseAlarm||50);
+  var fc=q('#fuseForecast'); if(fc){
+    fc.textContent=fu? fu.forecast : '等待设备上报后计算温度趋势…';
+    fc.className='of-forecast'+(fu&&fu.trendRisk>=0.35?' up':'');
+  }
+  var evi=q('#fuseEvi'); if(evi){
+    if(!fu){
+      evi.innerHTML='<span class="oevi ok">等待设备上报后开始多模态融合研判</span>';
+    }else if(!fu.evidence.length){
+      evi.innerHTML='<span class="oevi ok">6 模态证据一致正常 · 置信度 '+fu.confidence+'%</span>';
+    }else{
+      evi.innerHTML=fu.evidence.slice(0,4).map(function(e){
+        return '<span class="oevi '+(e.cls||'warn')+'" title="贡献 '+e.pts+' 分">'+ovEsc(e.text)+(e.pts>0?' +'+e.pts:'')+'</span>';
+      }).join('');
+    }
+  }
+  var mods=q('#fuseMods'); if(mods){
+    var list=fu?fu.mods:[
+      {label:'温度',state:'idle',pts:0,txt:'--',weight:FUSE_W.temp,risk:0,key:'temp'},
+      {label:'温度趋势',state:'idle',pts:0,txt:'--',weight:FUSE_W.trend,risk:0,key:'trend'},
+      {label:'湿度',state:'idle',pts:0,txt:'--',weight:FUSE_W.hum,risk:0,key:'hum'},
+      {label:'光照',state:'idle',pts:0,txt:'--',weight:FUSE_W.lux,risk:0,key:'lux'},
+      {label:'姿态/冲击',state:'idle',pts:0,txt:'--',weight:FUSE_W.tilt,risk:0,key:'tilt'},
+      {label:'门磁',state:'idle',pts:0,txt:'--',weight:FUSE_W.door,risk:0,key:'door'},
+      {label:'定位',state:'idle',pts:0,txt:'--',weight:0,risk:0,key:'gps'},
+      {label:'视觉',state:'idle',pts:0,txt:'--',weight:0,risk:0,key:'vis'}
+    ];
+    mods.innerHTML=list.map(function(m){
+      var wtxt=m.weight?('权重 '+m.weight+'% · 风险 '+(+m.risk).toFixed(2)+' · 贡献 '+m.pts+' 分'):('辅助交叉证据 · 贡献 '+m.pts+' 分');
+      return '<div class="fmod '+(m.state||'idle')+'" title="'+ovEsc(wtxt)+'"><i>'+ovEsc(m.label)+'</i><b>'+ovEsc(m.txt)+'</b><em>'+(m.pts>0?'+'+m.pts:'0')+'</em></div>';
+    }).join('');
+  }
+}
+
+/* 监控页：风险环改为融合风险分 + 风险卡下方加入融合摘要 */
+var _ovRenderRiskBase=renderRisk;
+renderRisk=function(){
+  if(typeof _ovRenderRisk0==='function') _ovRenderRisk0();
+  var ak=ovActiveKey(), st=ak?ovGetState(ak):null, fu=st&&st.fusion;
+  var ringFg=q('#ringFg'), ringNum=q('#ringNum'), ringLv=q('#ringLv'), ringSub=q('#ringSub');
+  var mini=q('#fuseMini');
+  if(!fu){
+    if(ringFg){ ringFg.style.stroke='#7C93B5'; ringFg.style.color='#7C93B5'; ringFg.style.strokeDashoffset=String(2*Math.PI*56); }
+    if(ringNum){ ringNum.textContent='--'; ringNum.style.color='#7C93B5'; }
+    if(ringLv){ ringLv.textContent='等待数据'; ringLv.style.color='#7C93B5'; }
+    if(ringSub) ringSub.textContent='多模态融合 · 等待上报';
+    if(mini) mini.innerHTML='<div class="fm-h"><span>融合证据</span><b>--</b></div><div class="fm-ev"><span>等待设备上报后计算</span></div>';
+    return;
+  }
+  var lv=LV[fu.level]||LV[0];
+  if(ringFg){
+    ringFg.style.stroke=lv.c; ringFg.style.color=lv.c;
+    ringFg.style.strokeDasharray=String(2*Math.PI*56);
+    ringFg.style.strokeDashoffset=String(2*Math.PI*56*(1-clamp(fu.score,0,100)/100));
+  }
+  if(ringNum){ ringNum.textContent=fu.level===0?'--':String(fu.score); ringNum.style.color=lv.c; }
+  if(ringLv){ ringLv.textContent=lv.t; ringLv.style.color=lv.c; }
+  if(ringSub) ringSub.textContent = fu.level>=2 ? ('主导：'+fu.shortTag+' · '+fu.confidence+'%') : ('6 模态融合 · 置信度 '+fu.confidence+'%');
+  if(mini){
+    var tags=fu.evidence.length?fu.evidence.slice(0,3).map(function(e){
+      return '<span class="'+(e.cls||'warn')+'" title="'+ovEsc(e.text)+'">'+ovEsc(e.text.length>18?e.text.slice(0,18)+'…':e.text)+'</span>';
+    }).join(''):'<span class="ok">各模态证据一致正常</span>';
+    mini.innerHTML='<div class="fm-h"><span>融合证据 · 6 模态加权 + 交叉确认</span><b>置信度 '+fu.confidence+'%</b></div><div class="fm-ev">'+tags+'</div>';
+  }
+};
+
+/* 车辆详情抽屉：注入多模态融合板块 */
+function fuseDetailHtml(fu){
+  if(!fu) return '';
+  var lv=LV[fu.level]||LV[0];
+  var core=fu.mods.filter(function(m){return m.weight>0;});
+  var aux=fu.mods.filter(function(m){return !m.weight;});
+  var all=core.concat(aux);
+  return '<div class="vd-sec"><h4>多模态融合研判 <em>FUSION</em></h4>'+
+    '<div class="vd-fuse">'+
+      '<div class="vd-fuse-top"><b class="'+(fu.level>=3?'bad':fu.level===2?'warn':'ok')+'">'+fu.score+'</b>'+
+        '<div><strong style="color:'+lv.c+'">'+lv.t+' · 融合风险分</strong><small>置信度 '+fu.confidence+'% · 6 模态加权 + 交叉增强 + 趋势外推</small></div></div>'+
+      '<div class="vd-fuse-forecast">'+ovEsc(fu.forecast)+'</div>'+
+      '<div class="vd-fuse-mods">'+all.map(function(m){
+        return '<span class="'+(m.state||'idle')+'" title="'+ovEsc(m.weight?('权重 '+m.weight+'% · 风险 '+(+m.risk).toFixed(2)):'辅助证据')+'"><i>'+ovEsc(m.label)+'</i><b>'+ovEsc(m.txt)+'</b><em>+'+(m.pts||0)+'</em></span>';
+      }).join('')+'</div>'+
+      (fu.evidence.length?('<ul class="vd-fuse-evi">'+fu.evidence.slice(0,6).map(function(e){ return '<li class="'+(e.cls||'warn')+'">'+ovEsc(e.text)+(e.pts>0?' <i>+'+e.pts+'</i>':'')+'</li>'; }).join('')+'</ul>'):'<div class="vd-fuse-ok">全部模态证据正常，无交叉风险</div>')+
+    '</div></div>';
+}
+var _fuseVdRealPrev=ovVdReal;
+ovVdReal=function(g){
+  var o=_fuseVdRealPrev(g);
+  try{
+    var fu=g&&g.dv&&g.dv.fusion;
+    if(fu && o && o.html){
+      var sec=fuseDetailHtml(fu);
+      var anchor=o.html.indexOf('<div class="vd-sec"><h4>当前定位');
+      if(anchor>=0) o.html=o.html.slice(0,anchor)+sec+o.html.slice(anchor);
+      else o.html=o.html.replace('<div class="vd-foot"', sec+'<div class="vd-foot"');
+      var lv=LV[fu.level]||LV[0];
+      o.pillTxt=fu.level>=3?'融合报警':(fu.level===2?'融合预警':'融合正常');
+      o.pillCls=fu.level>=3?'bad':(fu.level===2?'warn':'ok');
+      o.icCls=o.pillCls;
+    }
+  }catch(e){}
+  return o;
+};
+var _fuseVdDemoPrev=ovVdDemo;
+ovVdDemo=function(g){
+  var o=_fuseVdDemoPrev(g);
+  try{
+    var st=g ? ovGetState(g.key || (g.v && g.v.plate)) : null; var fu=st&&st.fusion;
+    if(fu && o && o.html){
+      var sec=fuseDetailHtml(fu);
+      var anchor=o.html.indexOf('<div class="vd-sec"><h4>当前定位');
+      if(anchor>=0) o.html=o.html.slice(0,anchor)+sec+o.html.slice(anchor);
+      else o.html=o.html.replace('<div class="vd-foot"', sec+'<div class="vd-foot"');
+      if(!g.warnFlag || fu.level>=2){
+        var lv=LV[fu.level]||LV[0];
+        o.pillTxt=fu.level>=3?'融合报警':(fu.level===2?'融合预警':'融合正常');
+        o.pillCls=fu.level>=3?'bad':(fu.level===2?'warn':'ok');
+        o.icCls=o.pillCls;
+      }
+    }
+  }catch(e){}
+  return o;
+};
+
+/* 总览渲染结束时更新融合条 */
+var _fuseRenderOverviewPrev=renderOverview;
+renderOverview=function(){
+  var r=_fuseRenderOverviewPrev.apply(this,arguments);
+  renderFusionStrip();
+  return r;
+};
+
+/* 告警分类：加入融合/趋势关键词 */
+if(typeof ovClassify==='function'){
+  var _fuseClassifyPrev=ovClassify;
+  ovClassify=function(e){
+    var s=String((e&&e.t)||''), l=e&&e.l;
+    var cls=l==='alarm'?'alarm':(l==='warn'?'warn':(l==='ok'?'ok':'info'));
+    var tag=l==='alarm'?'紧急':(l==='warn'?'待处理':(l==='ok'?'正常':'信息'));
+    if(/融合|多模态|交叉证据/.test(s)) return {cls:cls,tag:tag,title:'多模态研判',ic:'ai'};
+    if(/趋势|温升|升温|降温|预计.*分钟后/.test(s)) return {cls:cls,tag:tag,title:'温升预警',ic:'thermo'};
+    return _fuseClassifyPrev(e);
+  };
+}
+
+/* AI 接口：把多模态融合结果一并喂给大模型，并修正系统提示词里的单阈值规则 */
+var _fuseAiPayloadPrev=buildAiPayload;
+buildAiPayload=function(){
+  var p=_fuseAiPayloadPrev();
+  var ak=ovActiveKey(), st=ak?ovGetState(ak):null, fu=st&&st.fusion;
+  if(fu){
+    p.fusion={
+      model:'6-modality weighted evidence fusion + cross-evidence synergy + linear trend extrapolation',
+      weights:FUSE_W, score:fu.score, level:LV[fu.level]?LV[fu.level].t:'待机', confidencePct:fu.confidence,
+      forecast:fu.forecast, trendSlopeCPerMin:fu.slope,
+      modalities:fu.mods.map(function(m){ return {name:m.label, weightPct:m.weight, risk:+(+m.risk).toFixed(2), contribution:m.pts, state:m.state, reading:m.txt}; }),
+      evidence:fu.evidence.map(function(e){ return e.text; }), synergy:fu.synergy,
+      note:'本系统不以单个阈值直接报警：单模态轻度越界仅为预警，多模态交叉确认或极端偏离才升级报警。'
+    };
+  }
+  return p;
+};
+AI_SYS='你是冷链物流断链风险研判专家。用户会给你一份冷链监测箱的实时数据 JSON（包含 reading 实时读数、thresholds 阈值、history 历史统计、fusion 多模态融合结果、localRuleLevel 本地融合等级、recentEvents 近期事件、deviceOnline 设备在线状态）。请以 fusion 的多模态融合结果为核心依据进行研判：系统采用 6 模态加权证据融合（温度、温度变化趋势、湿度、光照、姿态/冲击、门磁）+ 交叉证据增强 + 线性回归趋势外推；单模态轻度越界不等于报警，只有多模态交叉确认（如温度超限+持续温升+高湿/开门）或极端偏离才属于高风险。你要重点解读 fusion.evidence、fusion.forecast（预计多少分钟后越界）和 fusion.synergy，给出提前处置建议。只输出一个合法的 JSON 对象，不要输出任何解释文字，也不要用 Markdown 代码块。JSON 结构必须为：{"level":"低|中|高","score":0到100的整数,"summary":"一句话结论，不超过50字","findings":[{"title":"风险点标题","detail":"判断依据，要引用具体数值和融合证据","advice":"针对该风险点的处置建议"}],"actions":["按优先级排序的下一步动作，2到4条"]}。判定规则：1）设备离线或关键读数缺失，要在 findings 中指出数据不完整；2）融合等级为报警或存在极端偏离时 level 原则上为高；融合等级为预警时结合趋势预测给出中或高风险（临近越界可判高）；融合正常时 level 为低；3）重点指出提前预警趋势，例如温度仍在阈值内但预计 X 分钟后越界；4）读数都在范围内时 level=低，仍要给出至少 1 条 findings 逐项核对结论；5）score 表示断链风险分，越高越危险（正常 0-30，中风险 40-70，高风险 75-100）；6）全部使用简体中文，面向冷链值守人员，建议要具体可执行。';
+
+/* 模型说明弹窗 */
+function fuseEnsureInfo(){
+  if(q('#fuseInfoMask')) return;
+  var mk=document.createElement('div'); mk.id='fuseInfoMask'; mk.className='fuse-mask';
+  var dl=document.createElement('div'); dl.id='fuseInfoDialog'; dl.className='fuse-dialog';
+  document.body.appendChild(mk); document.body.appendChild(dl);
+  mk.addEventListener('click',fuseCloseInfo);
+  dl.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('[data-fuse-close]')) fuseCloseInfo(); });
+}
+function fuseCloseInfo(){
+  var mk=q('#fuseInfoMask'), dl=q('#fuseInfoDialog');
+  if(mk) mk.classList.remove('on'); if(dl) dl.classList.remove('on');
+}
+function fuseOpenInfo(){
+  fuseEnsureInfo();
+  var dl=q('#fuseInfoDialog'), mk=q('#fuseInfoMask');
+  var ws=[['温度','箱温偏离上限/下限程度与临近边界程度',FUSE_W.temp],['温度趋势','近 12 分钟线性回归斜率，外推到上限/下限的预计时间',FUSE_W.trend],['湿度','偏离 40–70% 参考区间的程度',FUSE_W.hum],['光照','暗场阈值上的漏光/开门进光',FUSE_W.lux],['姿态/冲击','倾角越限与冲击次数联动',FUSE_W.tilt],['门磁','开门状态与持续时间',FUSE_W.door]];
+  dl.innerHTML='<div class="fuse-dlg-hd"><div><h2>多模态融合研判模型</h2><em>MULTIMODAL EVIDENCE FUSION · v6</em></div><button class="vd-close" type="button" data-fuse-close>✕</button></div>'+
+    '<div class="fuse-dlg-body">'+
+      '<p class="fuse-lead">不再用单个阈值直接报警。系统把 6 类传感器模态转成 0–1 的证据风险度 <b>rᵢ</b>，按权重 <b>wᵢ</b> 加权融合为 0–100 的融合风险分，再叠加<b>交叉证据增强</b>与<b>温度趋势外推</b>：单模态轻度越界最高只到“预警”，多模态交叉确认或极端偏离才升级“报警”。</p>'+
+      '<div class="fuse-formula">融合风险分 = clamp( Σ wᵢ · rᵢ + Σ 交叉证据加分 + 辅助证据加分 , 0, 100 )</div>'+
+      '<div class="fuse-dlg-sec"><h3>模态权重（基础权重合计 100%）</h3><div class="fuse-wgrid">'+ws.map(function(x){
+        return '<div class="fuse-wrow"><b>'+x[0]+'</b><span>'+x[1]+'</span><em>'+x[2]+'%</em><i><u style="width:'+x[2]+'%"></u></i></div>';
+      }).join('')+'</div><p class="fuse-note">定位（GNSS 卫星数）与视觉（ESP32-CAM 边缘识别结果 vis）作为辅助交叉证据，不占基础权重；未接入时标为“未接入”，不计分。</p></div>'+
+      '<div class="fuse-dlg-sec"><h3>温度趋势提前预警</h3><p>对最近 12 分钟内、最多 36 个样本做最小二乘线性回归，得到斜率 <b>k（℃/min）</b>；当 |k| ≥ 0.12 ℃/min 时，按 <b>预计越界时间 = 剩余温区 / |k|</b> 外推。即使当前温度仍在 2–8℃ 内，只要预计会在预测窗口（当前 '+CFG.trendHorizon+' 分钟）内越界，就提前给出“预警”，而不是等到越界才报警。</p><p>当前示例阈值：预警分 ≥ <b>'+(+CFG.fuseWarn||10)+'</b>，报警分 ≥ <b>'+(+CFG.fuseAlarm||50)+'</b>；单模态最高权重为温度 32 分，因此任何单一非极端模态都无法单独达到报警分。</p></div>'+
+      '<div class="fuse-dlg-sec"><h3>多模态交叉证据增强</h3><ul class="fuse-rules"><li><b>车门开启 + 温度异常/温升</b> → 冷气流失链 <em>+6</em></li><li><b>车门开启 + 舱内光照</b> → 舱门暴露 <em>+4</em></li><li><b>高温 + 高湿</b> → 微生物/变质风险 <em>+4</em></li><li><b>倾角异常 + 冲击</b> → 剧烈颠簸/翻倒 <em>+5</em></li><li><b>车门关闭 + 漏光 + 高湿</b> → 密封失效 <em>+4</em></li><li><b>视觉异常 + 环境异常</b> → 交叉确认 <em>+4</em></li></ul></div>'+
+      '<div class="fuse-dlg-sec"><h3>升级规则（为什么不是单阈值报警）</h3><ul class="fuse-rules"><li>融合分 0–'+(+CFG.fuseWarn-1)+'：正常；'+(+CFG.fuseWarn)+'–'+(+CFG.fuseAlarm-1)+'：预警；≥'+(+CFG.fuseAlarm)+'：报警。</li><li>单模态轻度越界（例如箱温 8.5℃ 稳定、其他模态正常）只进入“预警”，必须有多模态交叉证据或持续温升才升级“报警”。</li><li>仅保留两个极端保护：温度偏离超过安全边界（阈值 + max(4℃, 温区宽度)）或倾角极端翻倒，直接报警。</li></ul></div>'+
+    '</div>';
+  mk.classList.add('on'); dl.classList.add('on');
+}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t&&t.closest&&t.closest('#fuseInfoBtn')){ fuseOpenInfo(); }
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape') fuseCloseInfo();
+});
 
 /* ============ 启动 ============ */
 q('#camUrl').value=CFG.cam;
